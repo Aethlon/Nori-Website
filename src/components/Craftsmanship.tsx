@@ -21,7 +21,7 @@ const principles = [
     metric: "Your model",
     title: "Model-flexible",
     explanation:
-      "OpenAI, Anthropic, Google, DeepSeek, OpenCode Go, or a custom endpoint. The workspace does not depend on one vendor or one billing account.",
+      "OpenCode Go or an OpenAI-compatible API key today, with ChatGPT next. Direct Claude Code, Codex, and similar CLIs are not wired in: they are agent harnesses with their own loops, not model providers. The workspace does not depend on one vendor or one billing account.",
   },
 ];
 

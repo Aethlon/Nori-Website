@@ -23,7 +23,7 @@ const fadeUp = {
   visible: { opacity: 1, y: 0, transition: springStiff },
 };
 
-const proof = ["Pure Rust harness", "Isolated worktrees", "Bring your own model"];
+const proof = ["Pure Rust harness", "Isolated worktrees", "OpenCode Go + OpenAI"];
 
 export function Hero() {
   return (

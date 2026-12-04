@@ -31,7 +31,7 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <SiteLayout landingLight>
+    <SiteLayout landingLight footer={false}>
       <Hero />
       <Thesis />
       <Principles />

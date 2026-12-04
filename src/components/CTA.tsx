@@ -3,17 +3,48 @@ import { ArrowRight } from "lucide-react";
 import { PixelWordmark } from "./PixelWordmark";
 
 const status = [
-  { label: "Haru preview", value: "In development" },
   { label: "Nori terminal", value: "Available now" },
-  { label: "Platforms", value: "Windows · macOS · Linux" },
+  { label: "Haru preview", value: "In development" },
+  { label: "ChatGPT", value: "Coming soon" },
+  { label: "Cloud agents + SCM", value: "Vanta Origin · soon" },
+];
+
+type FooterLink = { label: string; href: string; external?: boolean };
+
+const columns: { title: string; links: FooterLink[] }[] = [
+  {
+    title: "Product",
+    links: [
+      { label: "Capabilities", href: "/#features" },
+      { label: "How it works", href: "/#how-it-works" },
+      { label: "Vision", href: "/#vision" },
+      { label: "Download", href: "/download" },
+    ],
+  },
+  {
+    title: "Resources",
+    links: [
+      { label: "Docs", href: "/docs" },
+      { label: "Changelog", href: "/changelog" },
+      { label: "Feedback", href: "/feedback" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { label: "GitHub", href: "https://github.com/Aethlon/Nori", external: true },
+      { label: "Email", href: "mailto:hello@aethlon.dev" },
+      { label: "Nori", href: "/download" },
+    ],
+  },
 ];
 
 export function CTA() {
   return (
-    <section id="cta" className="relative overflow-hidden py-32 sm:py-48">
+    <section id="cta" className="relative overflow-hidden pt-32 sm:pt-48">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[80%]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[70%]"
         style={{
           background: "radial-gradient(52% 64% at 50% 110%, rgba(36,71,255,0.12), transparent 70%)",
         }}
@@ -45,10 +76,10 @@ export function CTA() {
               {status.map((row) => (
                 <div
                   key={row.label}
-                  className="flex items-baseline justify-between gap-6 border-b border-ink/10 py-4"
+                  className="flex items-baseline justify-between gap-6 border-b border-ink/10 py-3.5"
                 >
                   <dt className="text-[13px] text-muted-foreground">{row.label}</dt>
-                  <dd className="text-right font-mono text-[10px] uppercase tracking-[0.14em] text-ink/70">
+                  <dd className="text-right font-mono text-[10px] uppercase tracking-[0.12em] text-ink/70">
                     {row.value}
                   </dd>
                 </div>
@@ -75,12 +106,51 @@ export function CTA() {
           </div>
         </div>
 
-        <div className="mt-24 flex flex-col gap-8 border-t border-ink/10 pt-10 sm:mt-32 sm:flex-row sm:items-end sm:justify-between">
-          <PixelWordmark size={104} className="text-cobalt" />
-          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground/70 sm:text-right">
-            Aethlon · built on Nori
-          </p>
-        </div>
+        {/* Closing footer — the CTA and the site footer are one surface. */}
+        <footer className="mt-28 border-t border-ink/10 pt-14 sm:mt-40">
+          <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_0.7fr_0.7fr_0.7fr] lg:gap-16">
+            <div>
+              <PixelWordmark size={30} className="text-cobalt" />
+              <p className="mt-5 max-w-xs text-[13.5px] leading-relaxed text-muted-foreground">
+                The agentic coding studio. Local-first, built on Nori&apos;s Rust core.
+              </p>
+              <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-ink/15 px-3 py-1.5">
+                <span className="size-1.5 rounded-full bg-cobalt" />
+                <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground">
+                  In active development
+                </span>
+              </div>
+            </div>
+
+            {columns.map((column) => (
+              <div key={column.title}>
+                <h3 className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground/60">
+                  {column.title}
+                </h3>
+                <ul className="mt-5 space-y-3">
+                  {column.links.map((link) => (
+                    <li key={link.label}>
+                      <a
+                        href={link.href}
+                        target={link.external ? "_blank" : undefined}
+                        rel={link.external ? "noreferrer" : undefined}
+                        className="text-[13.5px] text-ink/70 transition-colors hover:text-cobalt"
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-16 flex flex-col gap-3 border-t border-ink/10 py-6 text-[10px] font-mono uppercase tracking-[0.12em] text-muted-foreground/50 sm:flex-row sm:items-center sm:justify-between">
+            <span>© 2026 Aethlon</span>
+            <span>Windows · macOS · Linux</span>
+            <span>Pure Rust · Local-first</span>
+          </div>
+        </footer>
       </div>
     </section>
   );

@@ -14,10 +14,12 @@ export function SiteLayout({
   children,
   forceDark = false,
   landingLight = false,
+  footer = true,
 }: {
   children: React.ReactNode;
   forceDark?: boolean;
   landingLight?: boolean;
+  footer?: boolean;
 }) {
   const mainRef = useRef<HTMLDivElement>(null);
   useReveal();
@@ -68,24 +70,17 @@ export function SiteLayout({
           }}
         />
       )}
-      {landingLight && (
-        <div aria-hidden className="pointer-events-none fixed inset-0 z-0">
+      {landingLight ? (
+        <div aria-hidden className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
           <div
             className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(60% 46% at 12% 0%, rgba(36,71,255,0.075), transparent 62%), radial-gradient(46% 38% at 92% 8%, rgba(11,11,12,0.055), transparent 64%), radial-gradient(58% 44% at 50% 108%, rgba(36,71,255,0.05), transparent 66%)",
-            }}
-          />
-          <div
-            className="absolute inset-0 opacity-[0.05] mix-blend-multiply"
-            style={{
-              backgroundImage:
-                "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E\")",
+                "radial-gradient(58% 42% at 12% 0%, rgba(36,71,255,0.055), transparent 64%), radial-gradient(46% 36% at 92% 8%, rgba(11,11,12,0.045), transparent 64%), radial-gradient(54% 42% at 50% 100%, rgba(36,71,255,0.045), transparent 68%)",
             }}
           />
         </div>
-      )}
+      ) : null}
 
       <div
         aria-hidden
@@ -99,7 +94,7 @@ export function SiteLayout({
       <SmoothScroll />
       <Nav showThemeToggle={!forceDark && !landingLight} />
       <main className="relative z-10">{children}</main>
-      <Footer />
+      {footer && <Footer />}
     </div>
   );
 }

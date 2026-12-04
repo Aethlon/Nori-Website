@@ -6,8 +6,8 @@ const horizons = [
   },
   {
     label: "Next",
-    title: "The team",
-    body: "Deeper multi-agent orchestration, remote and headless runs, and project memory shared across people and machines.",
+    title: "Cloud agents + SCM",
+    body: "Vanta Origin is coming: hosted runs that keep going after the laptop closes, with source control that understands the agent's work.",
   },
   {
     label: "The goal",

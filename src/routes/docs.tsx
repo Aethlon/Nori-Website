@@ -69,7 +69,7 @@ const faqGroups = [
       },
       {
         q: "Which models can I use?",
-        a: "OpenAI, Anthropic, Google, DeepSeek, OpenCode Go, and custom OpenAI-compatible endpoints. Model choice is per thread; credentials are encrypted and stay on your machine.",
+        a: "OpenCode Go and OpenAI-compatible API keys today. ChatGPT integration is coming soon. We deliberately do not wrap Claude Code, Codex, or similar CLIs: they are agent harnesses with their own loops, and Haru runs its own Rust harness. A model API is all it needs.",
       },
       {
         q: "What is Vanta?",

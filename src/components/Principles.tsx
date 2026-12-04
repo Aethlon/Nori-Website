@@ -1,3 +1,5 @@
+import { useEffect, useRef, useState } from "react";
+
 const principles = [
   {
     label: "Hands",
@@ -22,6 +24,35 @@ const principles = [
 ];
 
 export function Principles() {
+  const [active, setActive] = useState(0);
+  const items = useRef<(HTMLElement | null)[]>([]);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const center = window.innerHeight / 2;
+      let best = 0;
+      let bestDistance = Number.POSITIVE_INFINITY;
+      items.current.forEach((item, index) => {
+        if (!item) return;
+        const rect = item.getBoundingClientRect();
+        const distance = Math.abs(rect.top + rect.height / 2 - center);
+        if (distance < bestDistance) {
+          bestDistance = distance;
+          best = index;
+        }
+      });
+      setActive((current) => (current === best ? current : best));
+    };
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
   return (
     <section id="product" className="relative scroll-mt-24 py-32 sm:py-44">
       <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12">
@@ -40,10 +71,17 @@ export function Principles() {
           </div>
 
           <div className="flex flex-col gap-3">
-            {principles.map((principle) => (
+            {principles.map((principle, index) => (
               <article
                 key={principle.label}
-                className="grid gap-3 rounded-2xl border border-border bg-white/60 px-5 py-6 transition-colors hover:border-ink/20 hover:bg-white sm:grid-cols-[110px_1fr] sm:gap-6"
+                ref={(node) => {
+                  items.current[index] = node;
+                }}
+                className={`grid gap-3 rounded-2xl border px-5 py-6 transition-colors duration-500 sm:grid-cols-[110px_1fr] sm:gap-6 ${
+                  index === active
+                    ? "border-cobalt/30 bg-cobalt/[0.07]"
+                    : "border-border bg-white/60 hover:bg-white"
+                }`}
               >
                 <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground/70">
                   {principle.label}

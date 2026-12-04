@@ -24,13 +24,13 @@ export function SmoothScroll() {
       // A lower lerp makes the wheel glide instead of stepping. Keep the
       // duration out of it: when both are set Lenis prefers the lerp, and one
       // source of truth is easier to tune.
-      lerp: 0.085,
+      lerp: 0.065,
       smoothWheel: true,
       // Touch keeps the platform's native momentum; forcing Lenis on touch
       // makes phones feel laggy.
       syncTouch: false,
       touchMultiplier: 1.2,
-      wheelMultiplier: 0.95,
+      wheelMultiplier: 0.9,
       gestureOrientation: "vertical",
       // Nav links land softly instead of snapping a full section.
       anchors: { offset: -80 },

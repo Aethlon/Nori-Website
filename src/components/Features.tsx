@@ -64,11 +64,11 @@ const features: Feature[] = [
   },
   {
     title: "Model providers",
-    desc: "Pick the model per thread. Credentials stay encrypted, and switching does not reset the workspace.",
+    desc: "OpenCode Go and OpenAI-compatible API keys today. More direct integrations are on the way, and ChatGPT is next.",
     details: [
-      "OpenAI, Anthropic, Google, DeepSeek, OpenCode Go, and custom endpoints.",
-      "Per-thread model choice, not an account-wide default.",
-      "Retries and fallbacks are typed, visible, and cancelable.",
+      "OpenCode Go and OpenAI-compatible keys, chosen per thread.",
+      "ChatGPT integration is coming soon.",
+      "No Claude Code, Codex, or other CLIs: they are agent harnesses, not model providers. Haru runs its own Rust loop and only needs model access.",
     ],
   },
   {
@@ -143,12 +143,14 @@ export function Features() {
       >
         <div className="sticky top-0 flex h-screen items-center">
           <div className="mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-12">
-            <div className="grid grid-cols-[48px_minmax(0,1.06fr)_minmax(0,0.94fr)] gap-10 xl:gap-24">
-              <div
-                aria-hidden
-                className="self-start pt-4 font-mono text-[11px] tracking-[0.18em] text-cobalt"
-              >
-                {String(active + 1).padStart(2, "0")}
+            <div className="grid grid-cols-[76px_minmax(0,1.12fr)_minmax(0,0.88fr)] gap-10 xl:gap-20">
+              <div aria-hidden className="self-start pt-2">
+                <div className="font-mono text-[clamp(2.2rem,3vw,3.1rem)] font-light leading-none tracking-[-0.06em] text-cobalt tabular-nums">
+                  {String(active + 1).padStart(2, "0")}
+                </div>
+                <div className="mt-2 font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground/50">
+                  / 08
+                </div>
               </div>
 
               <div className="min-w-0">
@@ -177,17 +179,17 @@ export function Features() {
                     exit={{ opacity: 0, y: -6 }}
                     transition={{ duration: 0.3, ease }}
                   >
-                    <p className="text-[clamp(1.05rem,1.5vw,1.3rem)] leading-[1.55] text-ink/70">
+                    <p className="text-[clamp(1.15rem,1.6vw,1.45rem)] leading-[1.55] text-ink/70">
                       {selected.desc}
                     </p>
 
-                    <ul className="mt-12">
+                    <ul className="mt-14">
                       {selected.details.map((detail, index) => (
                         <li
                           key={detail}
-                          className="flex gap-4 border-t border-ink/10 py-4 text-[13.5px] leading-relaxed text-ink/65"
+                          className="flex gap-4 border-t border-ink/10 py-5 text-[14.5px] leading-relaxed text-ink/65"
                         >
-                          <span className="mt-0.5 font-mono text-[9px] tracking-[0.1em] text-cobalt">
+                          <span className="mt-0.5 font-mono text-[10px] tracking-[0.1em] text-cobalt">
                             {String(index + 1).padStart(2, "0")}
                           </span>
                           {detail}
