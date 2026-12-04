@@ -1,19 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import {
-  Bot,
-  Brain,
-  Code2,
-  GitPullRequest,
-  PanelsTopLeft,
-  Plug,
-  Server,
-  Terminal,
-  type LucideIcon,
-} from "lucide-react";
 
 type Feature = {
-  icon: LucideIcon;
   title: string;
   desc: string;
   details: string[];
@@ -21,121 +9,86 @@ type Feature = {
 
 const features: Feature[] = [
   {
-    icon: Bot,
     title: "Agent runtime",
-    desc: "A pure Rust harness owns the turn: it plans, calls tools, checks its own work, and stops with evidence instead of a guess.",
+    desc: "The turn loop is Rust, start to finish. It plans, calls tools, checks the result, and stops when the work is proven.",
     details: [
-      "A pure Rust harness with no external agent runtime underneath",
-      "Steering, approvals, and cancellation while a turn is in flight",
-      "Token, time, and tool budgets that fail visibly instead of silently",
-      "Every run leaves a durable thread, run, and checkpoint trail",
+      "No external agent runtime underneath. The loop is ours.",
+      "Steer, approve, or cancel while it is still running.",
+      "Budgets stop a runaway turn instead of hiding it.",
     ],
   },
   {
-    icon: PanelsTopLeft,
     title: "Agent window",
-    desc: "The agent is the primary surface. Start a thread, watch the run, and keep the whole task in one place.",
+    desc: "The agent gets its own window. Threads, runs, diffs, and review live there, not in a sidebar bolted onto an editor.",
     details: [
-      "Threads group follow-up runs without losing the original context",
-      "A live queue for fresh tasks, steers, and background continuations",
-      "Run status, changed files, checkpoints, and review in the same window",
-      "Open the IDE when you need it, not because the agent needs a sidebar",
+      "Follow-ups stay in the same thread with the same context.",
+      "A queue holds new work while the current run finishes.",
+      "The IDE is one click away when you want it.",
     ],
   },
   {
-    icon: Code2,
     title: "Editor and language intelligence",
-    desc: "Monaco, LSP diagnostics, definitions, references, and refactors share the same project as the agent.",
+    desc: "The same Monaco and LSP servers serve you and the agent. Diagnostics do not stop at the file you happen to have open.",
     details: [
-      "Diagnostics after edits, not just in the editor you happen to have open",
-      "TypeScript, Rust, Python, Go, Java, and more through managed LSP servers",
-      "Hover, go-to-definition, find references, and document symbols",
-      "The agent uses the same language intelligence you do",
+      "Managed servers for TypeScript, Rust, Python, Go, and Java.",
+      "Diagnostics land after edits, in every file the run touched.",
+      "Definitions, references, and symbols feed the agent too.",
     ],
   },
   {
-    icon: Terminal,
     title: "Terminal",
-    desc: "A native terminal with real PTY sessions, multiple shells, and background jobs that keep running.",
+    desc: "A real PTY, several shells, and jobs that survive the turn. The terminal Nori built, now one pane among others.",
     details: [
-      "bash, zsh, fish, PowerShell, and custom shells",
-      "Foreground commands yield to a steer instead of blocking the run",
-      "Background jobs stream to a log and wake the agent when they finish",
-      "The terminal Nori built, now one pane of a larger workspace",
+      "bash, zsh, fish, PowerShell, or your own shell.",
+      "A steer moves a running command to the background.",
+      "Finished jobs wake the agent with their output.",
     ],
   },
   {
-    icon: GitPullRequest,
     title: "Review and worktrees",
-    desc: "Work happens in an isolated checkout, with checkpoints, diffs, and a merge path back to your branch.",
+    desc: "Each thread gets its own checkout. Review the diff, run the checks, merge back when it is actually ready.",
     details: [
-      "One worktree per thread, so parallel work cannot collide",
-      "Pre-edit checkpoints built from git trees, not stash entries",
-      "Review the full diff, run the checks, then merge or rebase back",
-      "PR descriptions and review notes built from the actual change",
+      "One worktree per thread, so parallel work cannot collide.",
+      "Checkpoints are git trees, pinned without touching HEAD.",
+      "Merge, rebase, or abort with the conflicts still in front of you.",
     ],
   },
   {
-    icon: Brain,
     title: "Project memory",
-    desc: "Vanta keeps code-aware memory and notes attached to the repository, so the next run starts with context.",
+    desc: "Vanta keeps decisions and code knowledge with the repository. The next thread starts informed.",
     details: [
-      "Scoped memory with provenance, file links, and soft retraction",
-      "Notes that live in the database and export to .vanta/notes",
-      "Lexical recall over decisions, plans, and code knowledge",
-      "Memory stays with the project, not inside one conversation",
+      "Scoped memory with provenance and file links.",
+      "Notes export to .vanta/notes and sync back.",
+      "Old facts can be retracted without deleting history.",
     ],
   },
   {
-    icon: Plug,
     title: "Model providers",
-    desc: "Bring the model you trust. Haru connects to the provider and model that fit the task, not the other way around.",
+    desc: "Pick the model per thread. Credentials stay encrypted, and switching does not reset the workspace.",
     details: [
-      "OpenAI, Anthropic, Google, DeepSeek, OpenCode Go, and custom endpoints",
-      "Per-thread provider and model, with encrypted credentials",
-      "Fallbacks and retries that are typed, visible, and cancelable",
-      "Switch models without changing the workspace or losing the thread",
+      "OpenAI, Anthropic, Google, DeepSeek, OpenCode Go, and custom endpoints.",
+      "Per-thread model choice, not an account-wide default.",
+      "Retries and fallbacks are typed, visible, and cancelable.",
     ],
   },
   {
-    icon: Server,
     title: "Remote and CLI",
-    desc: "The same harness runs beyond the desktop: over an authenticated loopback API, SSH, or a headless server.",
+    desc: "The harness is not tied to the desktop window. Drive it from a terminal, a remote console, or a headless box.",
     details: [
-      "Remote console and PWA for a run you started on the desktop",
-      "SSH profiles with pinned host keys and encrypted credentials",
-      "A terminal CLI that drives the same loop, not a second runtime",
-      "A headless deployment path for PR and bug agents",
+      "A CLI that streams the same loop over the local API.",
+      "SSH profiles with pinned keys and encrypted credentials.",
+      "A headless deployment path for PR and bug agents.",
     ],
   },
 ];
 
-const swap = {
-  initial: { opacity: 0, y: 22 },
-  animate: { opacity: 1, y: 0 },
-  exit: { opacity: 0, y: -16 },
-  transition: { duration: 0.38, ease: [0.16, 1, 0.3, 1] as const },
-};
+const ease = [0.22, 1, 0.36, 1] as const;
 
 export function Features() {
   const [active, setActive] = useState(0);
   const activeRef = useRef(0);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const reducedMotion = useReducedMotion();
-
-  const goTo = useCallback(
-    (index: number) => {
-      const track = trackRef.current;
-      if (!track) return;
-      const total = track.offsetHeight - window.innerHeight;
-      const top = track.getBoundingClientRect().top + window.scrollY;
-      window.scrollTo({
-        top: top + ((index + 0.08) / features.length) * total,
-        behavior: reducedMotion ? "auto" : "smooth",
-      });
-    },
-    [reducedMotion],
-  );
 
   useEffect(() => {
     const onScroll = () => {
@@ -145,10 +98,10 @@ export function Features() {
       const total = rect.height - window.innerHeight;
       if (total <= 0) return;
       const progress = Math.min(1, Math.max(0, -rect.top / total));
-      const next = Math.min(features.length - 1, Math.floor(progress * features.length));
-      if (next !== activeRef.current) {
-        activeRef.current = next;
-        setActive(next);
+      const index = Math.min(features.length - 1, Math.floor(progress * features.length));
+      if (index !== activeRef.current) {
+        activeRef.current = index;
+        setActive(index);
       }
     };
 
@@ -162,164 +115,123 @@ export function Features() {
   }, []);
 
   const selected = features[active];
-  const SelectedIcon = selected.icon;
 
   return (
-    <section id="features" className="relative scroll-mt-24 border-t border-border py-24 sm:py-32">
+    <section id="features" className="relative scroll-mt-24 border-t border-border py-32 sm:py-44">
       <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12">
-        <div className="grid gap-8 border-b border-border pb-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-16">
+        <div className="grid gap-10 border-b border-border pb-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-16">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-muted-foreground">
               Capabilities
             </p>
-            <h2 className="mt-4 text-4xl font-medium leading-[1.02] tracking-[-0.045em] text-balance text-foreground sm:text-5xl lg:text-6xl">
+            <h2 className="mt-5 text-4xl font-medium leading-[1.02] tracking-[-0.045em] text-balance text-ink sm:text-5xl lg:text-6xl">
               One workspace.
               <br />
               The whole loop.
             </h2>
           </div>
           <p className="max-w-md text-[15px] leading-relaxed text-muted-foreground lg:ml-auto">
-            Haru connects every surface a change passes through, so context doesn&apos;t get lost
-            between them. Scroll to move through the loop.
+            Every surface a change passes through, in one place. Scroll to move through the loop.
           </p>
         </div>
       </div>
 
-      {/* Pinned walkthrough: the left title and right explanation swap as the
-          reader scrolls through the track. */}
       <div
         ref={trackRef}
-        className="relative mt-2 hidden lg:block"
-        style={{ height: `${features.length * 72}vh` }}
+        className="relative hidden lg:block"
+        style={{ height: `${features.length * 82}vh` }}
       >
         <div className="sticky top-0 flex h-screen items-center">
           <div className="mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-12">
-            <div className="grid grid-cols-[0.92fr_1.08fr] items-center gap-16 xl:gap-24">
-              <div className="min-w-0">
-                <div className="flex items-center gap-4 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-                  <span className="text-cobalt">{String(active + 1).padStart(2, "0")}</span>
-                  <span className="h-px w-10 bg-ink/15" />
-                  <span>08</span>
-                </div>
+            <div className="grid grid-cols-[48px_minmax(0,1.06fr)_minmax(0,0.94fr)] gap-10 xl:gap-24">
+              <div
+                aria-hidden
+                className="self-start pt-4 font-mono text-[11px] tracking-[0.18em] text-cobalt"
+              >
+                {String(active + 1).padStart(2, "0")}
+              </div>
 
-                <div className="relative mt-6 min-h-[3.2em]">
-                  <AnimatePresence mode="wait" initial={false}>
+              <div className="min-w-0">
+                <div className="relative flex min-h-[8.5rem] items-start overflow-hidden">
+                  <AnimatePresence initial={false} mode="sync">
                     <motion.h3
                       key={selected.title}
-                      {...swap}
-                      className="max-w-xl text-[clamp(2.6rem,4.4vw,4.4rem)] font-medium leading-[0.98] tracking-[-0.05em] text-ink"
+                      initial={reducedMotion ? { opacity: 0 } : { y: "110%", opacity: 0.4 }}
+                      animate={{ y: "0%", opacity: 1 }}
+                      exit={reducedMotion ? { opacity: 0 } : { y: "-110%", opacity: 0.4 }}
+                      transition={{ duration: 0.55, ease }}
+                      className="absolute inset-x-0 top-0 w-full text-[clamp(2.6rem,4.2vw,4rem)] font-medium leading-[0.98] tracking-[-0.055em] text-ink"
                     >
                       {selected.title}
                     </motion.h3>
                   </AnimatePresence>
                 </div>
-
-                <nav className="mt-10 max-w-md border-t border-ink/10">
-                  {features.map((feature, index) => (
-                    <button
-                      key={feature.title}
-                      type="button"
-                      onClick={() => goTo(index)}
-                      className={`group flex w-full items-center gap-4 border-b border-ink/10 py-2.5 text-left transition-colors ${
-                        index === active ? "text-cobalt" : "text-muted-foreground hover:text-ink"
-                      }`}
-                    >
-                      <span className="w-5 font-mono text-[9px] tracking-[0.1em] opacity-60">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                      <span className="text-[12.5px] leading-none">{feature.title}</span>
-                      <span
-                        className={`ml-auto h-px transition-all duration-300 ${
-                          index === active ? "w-10 bg-cobalt" : "w-3 bg-ink/15 group-hover:w-6"
-                        }`}
-                      />
-                    </button>
-                  ))}
-                </nav>
               </div>
 
-              <div className="relative isolate min-w-0">
+              <div className="min-w-0 max-w-lg">
                 <AnimatePresence mode="wait" initial={false}>
-                  <motion.div key={selected.title} {...swap}>
-                    <div className="flex items-center justify-between border-b border-ink/10 pb-5">
-                      <span className="grid size-12 place-items-center border border-ink/15 bg-white">
-                        <SelectedIcon className="size-5 text-ink" strokeWidth={1.4} />
-                      </span>
-                      <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-cobalt">
-                        capability {String(active + 1).padStart(2, "0")}
-                      </span>
-                    </div>
-
-                    <p className="mt-8 max-w-2xl text-[clamp(1.1rem,1.6vw,1.45rem)] font-normal leading-[1.5] tracking-[-0.01em] text-ink/80">
+                  <motion.div
+                    key={selected.title}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.3, ease }}
+                  >
+                    <p className="text-[clamp(1.05rem,1.5vw,1.3rem)] leading-[1.55] text-ink/70">
                       {selected.desc}
                     </p>
 
-                    <ul className="mt-10 grid gap-x-10 gap-y-4 sm:grid-cols-2">
-                      {selected.details.map((detail) => (
+                    <ul className="mt-12">
+                      {selected.details.map((detail, index) => (
                         <li
                           key={detail}
-                          className="flex gap-3 border-t border-ink/10 pt-3 text-[13px] leading-relaxed text-ink/65"
+                          className="flex gap-4 border-t border-ink/10 py-4 text-[13.5px] leading-relaxed text-ink/65"
                         >
-                          <span className="mt-[7px] size-1 shrink-0 bg-cobalt" aria-hidden />
+                          <span className="mt-0.5 font-mono text-[9px] tracking-[0.1em] text-cobalt">
+                            {String(index + 1).padStart(2, "0")}
+                          </span>
                           {detail}
                         </li>
                       ))}
                     </ul>
-
-                    <div className="mt-12 flex items-center gap-3 font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground/50">
-                      <span className="h-px flex-1 bg-ink/10" />
-                      scroll to continue
-                    </div>
                   </motion.div>
                 </AnimatePresence>
-
-                <span
-                  aria-hidden
-                  className="pointer-events-none absolute -right-6 -top-16 -z-10 select-none text-[10rem] font-semibold leading-none tracking-[-0.06em] text-ink/[0.03] xl:text-[12rem]"
-                >
-                  {String(active + 1).padStart(2, "0")}
-                </span>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Stacked fallback below the pinned breakpoint. */}
-      <div className="mx-auto mt-12 max-w-[1600px] px-5 sm:px-8 lg:hidden">
-        <div className="flex flex-col">
-          {features.map((feature, index) => {
-            const Icon = feature.icon;
-            return (
-              <article key={feature.title} className="border-b border-border py-10 last:border-b-0">
-                <div className="flex items-center justify-between gap-4">
-                  <span className="grid size-11 place-items-center border border-border bg-card">
-                    <Icon className="size-5 text-ink" strokeWidth={1.4} />
-                  </span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-                    {String(index + 1).padStart(2, "0")} / 08
-                  </span>
-                </div>
-                <h3 className="mt-6 text-2xl font-semibold tracking-[-0.03em] text-ink">
-                  {feature.title}
-                </h3>
-                <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
-                  {feature.desc}
-                </p>
-                <ul className="mt-6 grid gap-3">
-                  {feature.details.map((detail) => (
-                    <li
-                      key={detail}
-                      className="flex gap-2.5 border-t border-border pt-2.5 text-[13px] leading-relaxed text-ink/70"
-                    >
-                      <span className="mt-2 size-1 shrink-0 bg-cobalt" aria-hidden />
-                      {detail}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            );
-          })}
+      <div className="mx-auto mt-16 max-w-[1600px] px-5 sm:px-8 lg:hidden">
+        <div className="flex flex-col gap-5">
+          {features.map((feature, index) => (
+            <article key={feature.title} className="rounded-2xl border border-ink/10 bg-white p-6">
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-[10px] tracking-[0.14em] text-cobalt">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground/50">
+                  / 08
+                </span>
+              </div>
+              <h3 className="mt-6 text-2xl font-semibold leading-[1.05] tracking-[-0.035em] text-ink">
+                {feature.title}
+              </h3>
+              <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground">
+                {feature.desc}
+              </p>
+              <ul className="mt-6">
+                {feature.details.map((detail) => (
+                  <li
+                    key={detail}
+                    className="border-t border-ink/10 py-2.5 text-[13px] leading-relaxed text-ink/65"
+                  >
+                    {detail}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
         </div>
       </div>
     </section>

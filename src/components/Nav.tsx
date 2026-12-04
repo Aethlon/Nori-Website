@@ -80,7 +80,7 @@ export function Nav({ showThemeToggle = true }: { showThemeToggle?: boolean }) {
                 <a
                   key={item.href}
                   href={item.href}
-                  className={`px-4 py-1.5 rounded-none text-sm transition-colors duration-200 font-normal ${
+                  className={`rounded-full px-4 py-1.5 text-sm font-normal transition-colors duration-200 ${
                     active
                       ? "text-foreground bg-muted"
                       : "text-muted-foreground hover:text-foreground"
@@ -103,7 +103,7 @@ export function Nav({ showThemeToggle = true }: { showThemeToggle?: boolean }) {
               <motion.button
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="hidden md:inline-flex items-center justify-center rounded-none bg-foreground text-background px-4 py-1.5 text-xs font-normal transition-transform hover:bg-foreground/90"
+                className="hidden items-center justify-center rounded-full bg-foreground px-4 py-1.5 text-xs font-normal text-background transition-transform hover:bg-foreground/90 md:inline-flex"
               >
                 Join preview
               </motion.button>
@@ -112,7 +112,7 @@ export function Nav({ showThemeToggle = true }: { showThemeToggle?: boolean }) {
             <button
               aria-label="Toggle menu"
               onClick={() => setOpen((v) => !v)}
-              className="md:hidden size-9 grid place-items-center rounded-none text-muted-foreground hover:text-foreground"
+              className="grid size-9 place-items-center rounded-lg text-muted-foreground hover:bg-ink/[0.05] hover:text-foreground md:hidden"
             >
               {open ? <X size={16} strokeWidth={1.2} /> : <Menu size={16} strokeWidth={1.2} />}
             </button>
@@ -128,7 +128,7 @@ export function Nav({ showThemeToggle = true }: { showThemeToggle?: boolean }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ type: "spring", stiffness: 400, damping: 30 }}
-            className="md:hidden bg-background border-b border-border"
+            className="mx-4 mt-2 rounded-2xl border border-border bg-background shadow-[0_24px_60px_-30px_rgba(11,11,12,0.35)] md:hidden"
           >
             <nav className="mx-auto max-w-[1600px] px-5 py-4 flex flex-col gap-1">
               {navItems.map((item) => {
@@ -141,7 +141,7 @@ export function Nav({ showThemeToggle = true }: { showThemeToggle?: boolean }) {
                     key={item.href}
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className={`flex items-center min-h-[44px] px-4 py-2.5 rounded-none text-sm transition-all font-normal ${
+                    className={`flex min-h-[44px] items-center rounded-xl px-4 py-2.5 text-sm font-normal transition-all ${
                       active ? "text-foreground bg-muted" : "text-muted-foreground"
                     }`}
                   >
@@ -150,7 +150,7 @@ export function Nav({ showThemeToggle = true }: { showThemeToggle?: boolean }) {
                 );
               })}
               <Link to="/feedback" onClick={() => setOpen(false)} className="mt-2">
-                <button className="w-full flex items-center justify-center rounded-none bg-foreground text-background min-h-[44px] py-2.5 text-sm font-normal">
+                <button className="flex min-h-[44px] w-full items-center justify-center rounded-full bg-foreground py-2.5 text-sm font-normal text-background">
                   Join preview
                 </button>
               </Link>

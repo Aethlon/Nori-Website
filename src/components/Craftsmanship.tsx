@@ -59,7 +59,7 @@ export function Craftsmanship() {
     <section
       ref={sectionRef}
       id="foundation"
-      className="relative scroll-mt-24 border-t border-border bg-background py-28 sm:py-36"
+      className="relative scroll-mt-24 border-t border-border py-32 sm:py-44"
     >
       <div className="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12">
         <div className="mb-16 max-w-2xl select-none sm:mb-20">
@@ -87,7 +87,7 @@ export function Craftsmanship() {
 
 function PrincipleCard({ principle, index }: { principle: (typeof principles)[0]; index: number }) {
   return (
-    <article className="craft-card group relative p-7 sm:p-8 rounded-none border border-border bg-card hover:bg-muted hover:border-ink/20 transition-colors duration-300 cursor-default">
+    <article className="craft-card group relative p-7 sm:p-8 rounded-2xl border border-border bg-card hover:border-ink/20 hover:bg-muted transition-colors duration-300 cursor-default">
       <div className="flex items-center justify-between mb-8">
         <span className="text-xs font-mono uppercase tracking-[0.22em] text-muted-foreground/70">
           0{index + 1}

@@ -3,7 +3,7 @@ import { PixelWordmark } from "./PixelWordmark";
 
 export function Footer() {
   return (
-    <footer className="relative bg-background py-12">
+    <footer className="relative bg-background py-16">
       <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-3">

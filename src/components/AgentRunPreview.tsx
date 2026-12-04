@@ -48,10 +48,10 @@ export function AgentRunPreview() {
     <div className="relative min-w-0">
       <div
         aria-hidden
-        className="absolute -inset-6 rounded-none bg-[radial-gradient(circle_at_70%_20%,rgba(36,71,255,0.16),transparent_58%)] blur-2xl"
+        className="absolute -inset-6 rounded-[32px] bg-[radial-gradient(circle_at_70%_20%,rgba(36,71,255,0.16),transparent_58%)] blur-2xl"
       />
 
-      <div className="relative min-w-0 overflow-hidden rounded-none border border-white/12 bg-[#0B0B0E] shadow-[10px_10px_0_0_rgba(11,11,12,0.16)]">
+      <div className="relative min-w-0 overflow-hidden rounded-2xl border border-white/12 bg-[#0B0B0E] shadow-[0_36px_90px_-40px_rgba(11,11,12,0.65)]">
         {/* title bar */}
         <div className="flex items-center gap-3 border-b border-white/[0.08] px-4 py-2.5">
           <div className="flex items-center gap-1.5">
@@ -67,11 +67,11 @@ export function AgentRunPreview() {
           <span className="truncate text-[11.5px] text-white/40">Retry webhooks</span>
           <div className="ml-auto flex items-center gap-2">
             <span className="hidden items-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 px-2.5 py-1 text-[9px] font-medium text-white/45 sm:flex">
-              <span className="size-1.5 rounded-full bg-cobalt-light" />
+              <span className="size-1.5 rounded-full bg-cobalt-bright" />
               sonnet 4.5
             </span>
-            <span className="flex items-center gap-1.5 whitespace-nowrap rounded-full bg-cobalt/15 px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.1em] text-cobalt-light">
-              <span className="size-1.5 animate-pulse rounded-full bg-cobalt-light" />
+            <span className="flex items-center gap-1.5 whitespace-nowrap rounded-full bg-cobalt/15 px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.1em] text-cobalt-bright">
+              <span className="size-1.5 animate-pulse rounded-full bg-cobalt-bright" />
               running
             </span>
           </div>
@@ -96,7 +96,7 @@ export function AgentRunPreview() {
                 >
                   <span
                     className={`size-1 shrink-0 rounded-full ${
-                      thread.active ? "bg-cobalt-light" : "bg-white/20"
+                      thread.active ? "bg-cobalt-bright" : "bg-white/20"
                     }`}
                   />
                   <span className="truncate">{thread.title}</span>
@@ -107,20 +107,20 @@ export function AgentRunPreview() {
             <div className="mt-5 border-t border-white/[0.07] pt-3">
               <div className="flex items-center justify-between px-1 text-[9px] text-white/25">
                 <span>Worktree</span>
-                <span className="text-cobalt-light/80">isolated</span>
+                <span className="text-cobalt-bright/80">isolated</span>
               </div>
               <div className="mt-2 truncate rounded-sm bg-white/[0.03] px-2 py-1.5 font-mono text-[9px] text-white/40">
                 feat/webhook-retry
               </div>
             </div>
 
-            <div className="mt-5 rounded-sm border border-white/[0.07] p-2">
+            <div className="mt-5 rounded-lg border border-white/[0.07] p-2">
               <div className="flex items-center justify-between text-[9px] text-white/30">
                 <span>Context</span>
                 <span className="text-white/55">38%</span>
               </div>
               <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-white/[0.06]">
-                <div className="h-full w-[38%] bg-cobalt-light/80" />
+                <div className="h-full w-[38%] bg-cobalt-bright/80" />
               </div>
             </div>
           </aside>
@@ -129,8 +129,8 @@ export function AgentRunPreview() {
           <div className="flex min-w-0 flex-col">
             <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-2 sm:hidden">
               <span className="text-[10px] text-white/40">Retry webhooks</span>
-              <span className="flex items-center gap-1.5 text-[9px] uppercase tracking-[0.1em] text-cobalt-light">
-                <span className="size-1.5 animate-pulse rounded-full bg-cobalt-light" />
+              <span className="flex items-center gap-1.5 text-[9px] uppercase tracking-[0.1em] text-cobalt-bright">
+                <span className="size-1.5 animate-pulse rounded-full bg-cobalt-bright" />
                 running
               </span>
             </div>
@@ -145,7 +145,7 @@ export function AgentRunPreview() {
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2 text-[10px] text-white/35">
                   <span className="grid size-4 place-items-center bg-cobalt/20">
-                    <span className="size-1 bg-cobalt-light" />
+                    <span className="size-1 bg-cobalt-bright" />
                   </span>
                   haru
                   <span className="text-white/15">·</span>
@@ -167,7 +167,7 @@ export function AgentRunPreview() {
                               {step.label}
                             </span>
                             {step.meta && (
-                              <span className="ml-auto font-mono text-[9px] text-cobalt-light/80">
+                              <span className="ml-auto font-mono text-[9px] text-cobalt-bright/80">
                                 {step.meta}
                               </span>
                             )}
@@ -182,7 +182,7 @@ export function AgentRunPreview() {
 
                   <div className="flex items-center gap-2.5 px-3 py-2">
                     <Loader2
-                      className="size-3 shrink-0 animate-spin text-cobalt-light"
+                      className="size-3 shrink-0 animate-spin text-cobalt-bright"
                       strokeWidth={1.8}
                     />
                     <span className="text-[10px] font-medium text-white/65">Running tests</span>
@@ -204,7 +204,7 @@ export function AgentRunPreview() {
                 <span className="truncate text-[10.5px] text-white/30">
                   Steer the run, or ask a question…
                 </span>
-                <span className="grid size-6 shrink-0 place-items-center bg-cobalt">
+                <span className="grid size-6 shrink-0 place-items-center rounded-md bg-cobalt">
                   <Send className="size-3 text-white" strokeWidth={1.8} />
                 </span>
               </div>
@@ -227,21 +227,21 @@ export function AgentRunPreview() {
               </span>
             </div>
 
-            <div className="mt-3 overflow-hidden rounded-sm border border-white/[0.07]">
+            <div className="mt-3 overflow-hidden rounded-lg border border-white/[0.07]">
               <div className="flex items-center gap-1.5 border-b border-white/[0.07] bg-white/[0.03] px-2 py-1.5">
                 <FileCode2 className="size-2.5 text-white/35" strokeWidth={1.6} />
                 <span className="truncate font-mono text-[8.5px] text-white/45">sender.ts</span>
-                <span className="ml-auto font-mono text-[8.5px] text-cobalt-light/80">+42</span>
+                <span className="ml-auto font-mono text-[8.5px] text-cobalt-bright/80">+42</span>
               </div>
               <div className="bg-[#08080B] px-2 py-2 font-mono text-[8.5px] leading-[1.7]">
                 <div className="truncate text-white/25">{"  await sendOnce(event)"}</div>
                 <div className="truncate bg-rose-400/[0.07] text-rose-300/70">
                   {"- await sendOnce(event)"}
                 </div>
-                <div className="truncate bg-cobalt/[0.12] text-cobalt-light/90">
+                <div className="truncate bg-cobalt/[0.12] text-cobalt-bright/90">
                   {"+ await withRetry(sendOnce, {"}
                 </div>
-                <div className="truncate bg-cobalt/[0.12] text-cobalt-light/90">
+                <div className="truncate bg-cobalt/[0.12] text-cobalt-bright/90">
                   {"+   attempts: 3, backoff: 'exp'"}
                   {"\u00a0"}
                 </div>
@@ -253,7 +253,7 @@ export function AgentRunPreview() {
               {checks.map((check) => (
                 <div key={check.label} className="flex items-center gap-2 px-0.5">
                   {check.state === "pass" ? (
-                    <Check className="size-3 text-cobalt-light" strokeWidth={2} />
+                    <Check className="size-3 text-cobalt-bright" strokeWidth={2} />
                   ) : check.state === "running" ? (
                     <Loader2 className="size-3 animate-spin text-white/40" strokeWidth={1.8} />
                   ) : (
@@ -274,8 +274,8 @@ export function AgentRunPreview() {
               ))}
             </div>
 
-            <div className="mt-3 flex items-center gap-1.5 rounded-sm border border-white/[0.07] px-2 py-1.5 text-[9px] text-white/30">
-              <ShieldCheck className="size-3 text-cobalt-light/80" strokeWidth={1.6} />
+            <div className="mt-3 flex items-center gap-1.5 rounded-lg border border-white/[0.07] px-2 py-1.5 text-[9px] text-white/30">
+              <ShieldCheck className="size-3 text-cobalt-bright/80" strokeWidth={1.6} />
               review before merge
               <ChevronDown className="ml-auto size-2.5 text-white/20" />
             </div>
@@ -292,7 +292,7 @@ export function AgentRunPreview() {
           <span>2 files changed</span>
           <span className="ml-auto flex items-center gap-1.5">
             checkpoint saved
-            <Check className="size-2.5 text-cobalt-light/70" strokeWidth={2.2} />
+            <Check className="size-2.5 text-cobalt-bright/70" strokeWidth={2.2} />
           </span>
         </div>
       </div>

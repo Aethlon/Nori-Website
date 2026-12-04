@@ -12,13 +12,13 @@ export const Route = createFileRoute("/feedback")({
       {
         name: "description",
         content:
-          "Send feedback for the Nori terminal emulator. Report bugs, suggest features, or share your thoughts with the development team.",
+          "Send feedback for Haru and Nori. Report bugs, suggest features, or share what your workflow needs next.",
       },
       { property: "og:title", content: "Send Feedback — Nori Terminal Emulator" },
       {
         property: "og:description",
         content:
-          "Send feedback for the Nori terminal emulator. Report bugs, suggest features, or share your thoughts.",
+          "Send feedback for Haru and Nori. Report bugs, suggest features, or share what your workflow needs next.",
       },
     ],
   }),
@@ -80,9 +80,9 @@ function FeedbackPage() {
   };
 
   return (
-    <SiteLayout>
+    <SiteLayout landingLight>
       <section className="relative pt-32 pb-24">
-        <div className="mx-auto max-w-7xl px-6 sm:px-10">
+        <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12">
           {/* Eyebrow */}
           <div className="reveal flex items-center justify-between gap-4 mb-10">
             <p className="text-xs font-mono uppercase tracking-[0.28em] text-muted-foreground flex items-center gap-2">
@@ -96,7 +96,7 @@ function FeedbackPage() {
 
           {/* Giant editorial headline */}
           <h1 className="reveal font-medium tracking-[-0.06em] leading-[0.85] text-[clamp(4rem,16vw,16rem)] text-foreground">
-            SAY <span className="font-serif italic text-muted-foreground">it.</span>
+            SAY <span className="italic text-muted-foreground">it.</span>
           </h1>
 
           {/* Two-column body */}
@@ -106,13 +106,13 @@ function FeedbackPage() {
               <div className="reveal">
                 <p className="text-lg text-foreground/90 leading-relaxed max-w-sm">
                   Tell us what's working, what isn't, and what's missing. Short answers are fine.
-                  Every note reaches the team that builds Nori.
+                  Every note reaches the team that builds Haru and Nori.
                 </p>
               </div>
 
               <Meta label="Direct">
                 <a href="mailto:hello@aethlon.dev" className="link-underline text-foreground">
-                  preview@nori.dev
+                  hello@aethlon.dev
                 </a>
               </Meta>
 
@@ -121,7 +121,7 @@ function FeedbackPage() {
               </Meta>
 
               <Meta label="Latest build">
-                <span className="font-mono">v1.0.2 · darwin-arm64</span>
+                <span className="font-mono">Haru ? preview wave 01</span>
               </Meta>
 
               <Meta label="What lands fastest">
@@ -156,7 +156,7 @@ function FeedbackPage() {
                   </div>
                   <div>
                     <h3 className="text-4xl md:text-5xl font-medium tracking-[-0.04em] text-foreground">
-                      Received<span className="font-serif italic text-muted-foreground">.</span>
+                      Received<span className="italic text-muted-foreground">.</span>
                     </h3>
                     <p className="mt-3 text-muted-foreground max-w-sm">
                       Your note is in. We read each one personally — expect a reply within two
@@ -239,7 +239,7 @@ function FeedbackPage() {
                         By sending you allow us to contact you about this note.
                       </p>
                       {rateLimited && (
-                        <p className="text-xs font-mono text-amber-400 mt-1">
+                        <p className="text-xs font-mono text-cobalt mt-1">
                           Please wait a moment before sending again.
                         </p>
                       )}

@@ -20,13 +20,13 @@ export function Vision() {
   return (
     <section
       id="vision"
-      className="relative scroll-mt-24 overflow-hidden border-t border-border py-28 sm:py-36"
+      className="relative scroll-mt-24 overflow-hidden border-t border-border py-32 sm:py-44"
     >
       <div
         aria-hidden
         className="pointer-events-none absolute -right-40 top-1/3 size-[36rem] rounded-full opacity-[0.05]"
         style={{
-          background: "radial-gradient(circle, rgba(168,85,247,0.9), transparent 65%)",
+          background: "radial-gradient(circle, rgba(36,71,255,0.5), transparent 65%)",
           filter: "blur(90px)",
         }}
       />
@@ -51,11 +51,11 @@ export function Vision() {
             </blockquote>
           </div>
 
-          <div className="border-t border-border">
+          <div className="flex flex-col gap-3">
             {horizons.map((horizon) => (
               <article
                 key={horizon.label}
-                className="grid gap-3 border-b border-border py-7 sm:grid-cols-[90px_1fr] sm:gap-6"
+                className="grid gap-3 rounded-2xl border border-border bg-white/60 px-5 py-6 sm:grid-cols-[90px_1fr] sm:gap-6"
               >
                 <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-cobalt">
                   {horizon.label}

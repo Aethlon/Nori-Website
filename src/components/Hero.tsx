@@ -32,11 +32,11 @@ export function Hero() {
       whileInView="visible"
       viewport={{ once: true, margin: "-100px" }}
       variants={staggerContainer}
-      className="relative min-h-screen overflow-hidden bg-background pb-24 pt-32 sm:pb-32 sm:pt-40"
+      className="relative min-h-screen overflow-hidden pb-28 pt-32 sm:pb-40 sm:pt-40"
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-24 top-24 hidden h-[520px] w-[360px] bg-cobalt/10 xl:block"
+        className="pointer-events-none absolute -right-20 top-20 hidden h-[520px] w-[360px] rounded-[40px] bg-cobalt/10 xl:block"
       />
 
       <PixelDivider className="absolute inset-x-0 bottom-0 z-[1] h-8 justify-center opacity-50" />
@@ -98,7 +98,7 @@ export function Hero() {
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   transition={springStiff}
-                  className="flex items-center gap-2 rounded-none bg-cobalt px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-[#1738e8]"
+                  className="flex items-center gap-2 rounded-full bg-cobalt px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-[#1738e8]"
                 >
                   Join the preview <ArrowRight size={15} strokeWidth={1.6} />
                 </motion.button>
@@ -108,7 +108,7 @@ export function Hero() {
                   whileHover={{ scale: 1.02, backgroundColor: "#e8e8e1" }}
                   whileTap={{ scale: 0.98 }}
                   transition={springStiff}
-                  className="rounded-none border border-ink/25 bg-transparent px-6 py-3.5 text-sm font-medium text-ink"
+                  className="rounded-full border border-ink/25 bg-transparent px-6 py-3.5 text-sm font-medium text-ink"
                 >
                   See how it works
                 </motion.button>

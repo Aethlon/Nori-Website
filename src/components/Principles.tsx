@@ -23,7 +23,7 @@ const principles = [
 
 export function Principles() {
   return (
-    <section id="product" className="relative scroll-mt-24 py-28 sm:py-36">
+    <section id="product" className="relative scroll-mt-24 py-32 sm:py-44">
       <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12">
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">
@@ -39,11 +39,11 @@ export function Principles() {
             </p>
           </div>
 
-          <div className="border-t border-border">
+          <div className="flex flex-col gap-3">
             {principles.map((principle) => (
               <article
                 key={principle.label}
-                className="grid gap-3 border-b border-border py-7 sm:grid-cols-[110px_1fr] sm:gap-6"
+                className="grid gap-3 rounded-2xl border border-border bg-white/60 px-5 py-6 transition-colors hover:border-ink/20 hover:bg-white sm:grid-cols-[110px_1fr] sm:gap-6"
               >
                 <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground/70">
                   {principle.label}

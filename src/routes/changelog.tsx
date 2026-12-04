@@ -110,7 +110,7 @@ const fadeUp = {
 
 function ChangelogPage() {
   return (
-    <SiteLayout>
+    <SiteLayout landingLight>
       {/* Gradient mesh background */}
       <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
         <div
@@ -143,15 +143,15 @@ function ChangelogPage() {
                 variants={fadeUp}
                 className="mt-6 text-muted-foreground max-w-md mx-auto text-base leading-relaxed text-center"
               >
-                What's shipped in each release. Bug fixes install silently — larger updates are listed
-                here.
+                What's shipped in each release. Bug fixes install silently — larger updates are
+                listed here.
               </motion.p>
             </motion.div>
           </div>
         </section>
 
         {/* Releases Timeline */}
-        <section className="mx-auto max-w-3xl px-5 sm:px-8 pb-32">
+        <section className="mx-auto max-w-5xl px-5 sm:px-8 pb-32">
           <motion.div
             initial="hidden"
             animate="visible"
@@ -195,7 +195,7 @@ function ChangelogPage() {
                       {release.name}
                     </span>
                     {relIdx === 0 && (
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-500 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 rounded-full">
+                      <span className="text-[10px] font-mono uppercase tracking-wider text-cobalt bg-cobalt/10 border border-cobalt/20 px-2.5 py-0.5 rounded-full">
                         Latest
                       </span>
                     )}
@@ -232,7 +232,11 @@ function ChangelogPage() {
                       rel="noreferrer"
                       className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-border/60 bg-card/50 backdrop-blur-sm hover:bg-muted hover:border-border-strong text-xs text-muted-foreground hover:text-foreground transition-all duration-200 group/asset"
                     >
-                      <Download size={12} strokeWidth={2} className="group-hover/asset:text-accent transition-colors" />
+                      <Download
+                        size={12}
+                        strokeWidth={2}
+                        className="group-hover/asset:text-accent transition-colors"
+                      />
                       <span>{asset.label}</span>
                       <span className="text-muted-foreground/40 group-hover/asset:text-muted-foreground transition-colors">
                         {asset.size}
@@ -256,14 +260,18 @@ function ChangelogPage() {
           {/* Footer */}
           <div className="mt-20 pt-8 border-t border-border/40 flex items-center justify-between">
             <p className="font-mono text-xs text-muted-foreground/50">
-              {changelog.length} release{changelog.length !== 1 ? "s" : ""} · More coming as the preview expands.
+              {changelog.length} release{changelog.length !== 1 ? "s" : ""} · More coming as the
+              preview expands.
             </p>
             <Link
               to="/download"
               className="group text-xs text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1.5"
             >
               Download latest
-              <ArrowUpRight size={12} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              <ArrowUpRight
+                size={12}
+                className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+              />
             </Link>
           </div>
         </section>

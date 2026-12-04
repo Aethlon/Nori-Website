@@ -8,7 +8,16 @@ import {
   findAltAssets,
 } from "@/hooks/use-github-release";
 import { useDownloadAnalytics } from "@/hooks/use-download-analytics";
-import { Download, Monitor, Apple, Command, ArrowRight, Check, ExternalLink, ChevronDown } from "lucide-react";
+import {
+  Download,
+  Monitor,
+  Apple,
+  Command,
+  ArrowRight,
+  Check,
+  ExternalLink,
+  ChevronDown,
+} from "lucide-react";
 import {
   detectPlatform,
   detectArchitectureHighEntropy,
@@ -27,7 +36,7 @@ export const Route = createFileRoute("/download")({
       {
         name: "description",
         content:
-          "Download Nori for free. A studio-grade terminal emulator built in Rust + Tauri for Windows, macOS, and Linux. Free early access with no account required.",
+          "Download Nori for free, or join the Haru preview. A studio-grade terminal built in Rust + Tauri for Windows, macOS, and Linux. Free early access with no account required.",
       },
       { property: "og:title", content: "Download Nori — Free Terminal Emulator Built in Rust" },
       { property: "og:url", content: "https://nori-terminal.pages.dev/download" },
@@ -229,7 +238,7 @@ function DownloadPage() {
   };
 
   return (
-    <SiteLayout>
+    <SiteLayout landingLight>
       {/* Gradient mesh background */}
       <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
         <div
@@ -242,7 +251,7 @@ function DownloadPage() {
         <div
           className="absolute -bottom-[30%] -right-[15%] w-[60%] h-[60%] rounded-full opacity-[0.03]"
           style={{
-            background: "radial-gradient(circle, #6366f1, transparent 70%)",
+            background: "radial-gradient(circle, #2447ff, transparent 70%)",
             filter: "blur(80px)",
           }}
         />
@@ -252,7 +261,7 @@ function DownloadPage() {
         initial="hidden"
         animate="visible"
         variants={containerVariants}
-        className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 pt-36 sm:pt-44 pb-32"
+        className="relative z-10 mx-auto max-w-[1400px] px-5 pb-32 pt-32 sm:px-8 sm:pt-40 lg:px-12"
       >
         {/* Header */}
         <div className="text-center mb-20">
@@ -263,10 +272,10 @@ function DownloadPage() {
             >
               <span className="relative flex size-2">
                 <span
-                  className={`absolute inline-flex h-full w-full rounded-full opacity-75 ${loading ? "bg-muted-foreground animate-ping" : "bg-emerald-500 animate-ping"}`}
+                  className={`absolute inline-flex h-full w-full rounded-full opacity-75 ${loading ? "bg-muted-foreground animate-ping" : "bg-cobalt animate-ping"}`}
                 />
                 <span
-                  className={`relative inline-flex size-2 rounded-full ${loading ? "bg-muted-foreground" : "bg-emerald-500"}`}
+                  className={`relative inline-flex size-2 rounded-full ${loading ? "bg-muted-foreground" : "bg-cobalt"}`}
                 />
               </span>
               {loading ? "Fetching latest release..." : `v${version} — Stable release`}
@@ -286,9 +295,9 @@ function DownloadPage() {
             variants={fadeUp}
             className="text-lg sm:text-xl text-muted-foreground max-w-lg mx-auto leading-relaxed"
           >
-            Free early access. No account required.
+            Nori is available now. Haru is in development.
             <br className="hidden sm:block" />
-            Choose your platform and start in seconds.
+            No account required. Choose your platform and start in seconds.
           </motion.p>
         </div>
 
@@ -296,13 +305,11 @@ function DownloadPage() {
         {edgeCase === "ipados" && (
           <motion.div
             variants={fadeUp}
-            className="max-w-xl mx-auto mb-12 rounded-2xl border border-amber-500/20 bg-amber-500/5 backdrop-blur-xl px-5 py-4 flex gap-4 items-start"
+            className="max-w-xl mx-auto mb-12 rounded-2xl border border-cobalt/20 bg-cobalt/5 backdrop-blur-xl px-5 py-4 flex gap-4 items-start"
           >
             <span className="text-lg mt-0.5">⚠️</span>
             <div>
-              <p className="text-sm font-medium text-amber-600 dark:text-amber-400">
-                iPadOS detected
-              </p>
+              <p className="text-sm font-medium text-cobalt">iPadOS detected</p>
               <p className="text-sm text-muted-foreground mt-0.5">
                 Nori is a native desktop app and is not compatible with iPadOS.
               </p>
@@ -330,11 +337,7 @@ function DownloadPage() {
         {/* Other platforms */}
         <motion.div variants={fadeUp} className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-24">
           {otherPlatforms.map((platform, i) => (
-            <motion.div
-              key={platform.id}
-              variants={scaleIn}
-              custom={i}
-            >
+            <motion.div key={platform.id} variants={scaleIn} custom={i}>
               <PlatformCard
                 platform={platform}
                 onDownload={() =>
@@ -374,7 +377,9 @@ function DownloadPage() {
                 All releases
               </h2>
               <p className="text-sm text-muted-foreground/60">
-                {releases ? `${releases.length} version${releases.length !== 1 ? "s" : ""} available` : "Loading..."}
+                {releases
+                  ? `${releases.length} version${releases.length !== 1 ? "s" : ""} available`
+                  : "Loading..."}
               </p>
             </div>
             <Link
@@ -382,7 +387,11 @@ function DownloadPage() {
               className="group text-sm text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1.5"
             >
               Changelog
-              <ArrowRight size={13} strokeWidth={2} className="group-hover:translate-x-0.5 transition-transform" />
+              <ArrowRight
+                size={13}
+                strokeWidth={2}
+                className="group-hover:translate-x-0.5 transition-transform"
+              />
             </Link>
           </div>
 
@@ -589,7 +598,7 @@ function PrimaryCard({
         className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700"
         style={{
           background:
-            "radial-gradient(400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(168, 85, 247, 0.15), transparent 50%)",
+            "radial-gradient(400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(36, 71, 255, 0.14), transparent 50%)",
         }}
       />
 
@@ -677,7 +686,7 @@ function PlatformCard({
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(300px circle at 50% 0%, rgba(168, 85, 247, 0.06), transparent 60%)",
+              "radial-gradient(300px circle at 50% 0%, rgba(36, 71, 255, 0.06), transparent 60%)",
           }}
         />
       </div>
@@ -702,7 +711,9 @@ function PlatformCard({
           </div>
         </div>
 
-        <h3 className="text-lg font-medium tracking-tight text-foreground mb-1">{platform.label}</h3>
+        <h3 className="text-lg font-medium tracking-tight text-foreground mb-1">
+          {platform.label}
+        </h3>
         <p className="text-sm text-muted-foreground mb-6">
           {platform.requirements} · {platform.arch}
         </p>
@@ -714,7 +725,11 @@ function PlatformCard({
             onClick={onDownload}
             className="w-full px-5 py-3 rounded-xl border border-border/60 bg-background/50 hover:bg-muted hover:border-border-strong text-foreground text-sm font-medium transition-all duration-300 flex items-center justify-center gap-2 group/btn"
           >
-            <Download size={14} strokeWidth={2} className="group-hover/btn:text-accent transition-colors" />
+            <Download
+              size={14}
+              strokeWidth={2}
+              className="group-hover/btn:text-accent transition-colors"
+            />
             Download
           </motion.button>
 

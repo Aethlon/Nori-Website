@@ -17,13 +17,13 @@ export function Thesis() {
   return (
     <section
       id="thesis"
-      className="relative scroll-mt-24 overflow-hidden border-y border-border bg-background py-24 sm:py-32"
+      className="relative scroll-mt-24 overflow-hidden border-y border-border py-28 sm:py-40"
     >
       <div
         aria-hidden
         className="pointer-events-none absolute -left-32 top-0 size-[32rem] rounded-full opacity-[0.06]"
         style={{
-          background: "radial-gradient(circle, rgba(16,185,129,0.9), transparent 65%)",
+          background: "radial-gradient(circle, rgba(36,71,255,0.55), transparent 65%)",
           filter: "blur(80px)",
         }}
       />
@@ -49,7 +49,7 @@ export function Thesis() {
             </p>
             <a
               href="#how-it-works"
-              className="group mt-8 inline-flex items-center gap-2 text-sm text-foreground/85 transition-colors hover:text-white"
+              className="group mt-8 inline-flex items-center gap-2 text-sm text-foreground/85 transition-colors hover:text-cobalt"
             >
               See the loop
               <ArrowRight
@@ -65,11 +65,11 @@ export function Thesis() {
               <h3 className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
                 What stays
               </h3>
-              <ul className="mt-4 space-y-2.5">
+              <ul className="mt-4 space-y-2">
                 {stays.map((item) => (
                   <li
                     key={item}
-                    className="border-b border-border pb-2.5 text-[13px] text-muted-foreground last:border-b-0"
+                    className="rounded-lg bg-white/60 px-3 py-2 text-[13px] text-muted-foreground"
                   >
                     {item}
                   </li>
@@ -80,11 +80,11 @@ export function Thesis() {
               <h3 className="font-mono text-[10px] uppercase tracking-[0.18em] text-cobalt">
                 What changes
               </h3>
-              <ul className="mt-4 space-y-2.5">
+              <ul className="mt-4 space-y-2">
                 {changes.map((item) => (
                   <li
                     key={item}
-                    className="border-b border-border pb-2.5 text-[13px] text-foreground/85 last:border-b-0"
+                    className="rounded-lg bg-cobalt/[0.06] px-3 py-2 text-[13px] text-ink/80"
                   >
                     {item}
                   </li>
