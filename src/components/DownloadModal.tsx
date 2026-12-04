@@ -49,7 +49,9 @@ export function DownloadModal({ onClose }: { onClose: () => void }) {
               </span>
             </div>
             <h2 className="text-2xl font-medium tracking-tight text-foreground">Download Nori</h2>
-            <p className="mt-1 text-[13px] text-muted-foreground">Studio-grade terminal · v{VERSION}</p>
+            <p className="mt-1 text-[13px] text-muted-foreground">
+              Studio-grade terminal · v{VERSION}
+            </p>
           </div>
           <button
             onClick={onClose}

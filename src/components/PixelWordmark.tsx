@@ -1,9 +1,20 @@
+/**
+ * The standalone cobalt pixel wordmark. Each glyph is drawn on a 3x5 grid and
+ * rendered as SVG rectangles with crisp edges so the mark stays sharp at nav
+ * size, in the footer, and when it is exported as an app icon.
+ */
 const GLYPHS: Record<string, string[]> = {
   H: ["101", "101", "111", "101", "101"],
   A: ["010", "101", "111", "101", "101"],
   R: ["110", "101", "110", "101", "101"],
   U: ["101", "101", "101", "101", "111"],
 };
+
+const LETTERS = ["H", "A", "R", "U"];
+const GLYPH_WIDTH = 3;
+const GLYPH_HEIGHT = 5;
+const LETTER_GAP = 1;
+const WORD_WIDTH = LETTERS.length * GLYPH_WIDTH + (LETTERS.length - 1) * LETTER_GAP;
 
 export function PixelWordmark({
   size = 14,
@@ -12,38 +23,34 @@ export function PixelWordmark({
   size?: number;
   className?: string;
 }) {
-  const cell = size / 5;
-  const letters = ["H", "A", "R", "U"];
-
   return (
-    <span
-      aria-label="Haru"
+    <svg
+      aria-label="HARU"
       role="img"
-      className={`inline-flex items-end ${className}`}
-      style={{ height: size, gap: cell }}
+      viewBox={`0 0 ${WORD_WIDTH} ${GLYPH_HEIGHT}`}
+      width={(WORD_WIDTH / GLYPH_HEIGHT) * size}
+      height={size}
+      fill="currentColor"
+      shapeRendering="crispEdges"
+      className={`inline-block shrink-0 ${className}`}
     >
-      {letters.map((letter) => (
-        <span
-          key={letter}
-          aria-hidden
-          className="inline-grid"
-          style={{
-            gridTemplateColumns: `repeat(3, ${cell}px)`,
-            gridTemplateRows: `repeat(5, ${cell}px)`,
-          }}
-        >
-          {GLYPHS[letter].flatMap((row, y) =>
-            row
-              .split("")
-              .map((pixel, x) => (
-                <span
+      {LETTERS.map((letter, letterIndex) =>
+        GLYPHS[letter].flatMap((row, y) =>
+          row
+            .split("")
+            .map((pixel, x) =>
+              pixel === "1" ? (
+                <rect
                   key={`${letter}-${x}-${y}`}
-                  style={{ background: pixel === "1" ? "currentColor" : "transparent" }}
+                  x={letterIndex * (GLYPH_WIDTH + LETTER_GAP) + x}
+                  y={y}
+                  width={1}
+                  height={1}
                 />
-              )),
-          )}
-        </span>
-      ))}
-    </span>
+              ) : null,
+            ),
+        ),
+      )}
+    </svg>
   );
 }

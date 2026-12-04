@@ -24,6 +24,16 @@ export function SiteLayout({
   const mainRef = useRef<HTMLDivElement>(null);
   useReveal();
 
+  // The landing is a light surface end to end. Painting the document itself
+  // (not only the wrapper) keeps overscroll, pull-to-refresh and screenshots
+  // on paper instead of flashing the app's dark default.
+  useEffect(() => {
+    if (!landingLight || typeof document === "undefined") return;
+    const root = document.documentElement;
+    root.classList.add("landing-light-page");
+    return () => root.classList.remove("landing-light-page");
+  }, [landingLight]);
+
   // Page entrance animation
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -76,20 +86,22 @@ export function SiteLayout({
             className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(58% 42% at 12% 0%, rgba(36,71,255,0.055), transparent 64%), radial-gradient(46% 36% at 92% 8%, rgba(11,11,12,0.045), transparent 64%), radial-gradient(54% 42% at 50% 100%, rgba(36,71,255,0.045), transparent 68%)",
+                "radial-gradient(58% 42% at 12% 0%, rgba(36,71,255,0.06), transparent 64%), radial-gradient(54% 42% at 50% 100%, rgba(36,71,255,0.05), transparent 68%)",
             }}
           />
         </div>
       ) : null}
 
-      <div
-        aria-hidden
-        className="pointer-events-none fixed inset-x-0 top-0 h-[80vh] z-0"
-        style={{
-          background:
-            "radial-gradient(60% 50% at 50% 0%, rgba(255, 255, 255, 0.03), transparent 70%)",
-        }}
-      />
+      {!landingLight ? (
+        <div
+          aria-hidden
+          className="pointer-events-none fixed inset-x-0 top-0 z-0 h-[80vh]"
+          style={{
+            background:
+              "radial-gradient(60% 50% at 50% 0%, rgba(255, 255, 255, 0.03), transparent 70%)",
+          }}
+        />
+      ) : null}
 
       <SmoothScroll />
       <Nav showThemeToggle={!forceDark && !landingLight} />

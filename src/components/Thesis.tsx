@@ -13,18 +13,34 @@ const changes = [
   "Review as a first-class step",
 ];
 
+function Item({ label, dark = false }: { label: string; dark?: boolean }) {
+  return (
+    <li
+      className={`flex items-center gap-3 border-t py-3 text-[13.5px] ${
+        dark ? "border-paper/12 text-paper/75" : "border-ink/10 text-ink/70"
+      }`}
+    >
+      <span
+        className={`size-1.5 shrink-0 ${dark ? "bg-cobalt-bright" : "bg-cobalt"}`}
+        aria-hidden
+      />
+      {label}
+    </li>
+  );
+}
+
 export function Thesis() {
   return (
     <section
       id="thesis"
-      className="relative scroll-mt-24 overflow-hidden border-y border-border py-28 sm:py-40"
+      className="relative scroll-mt-24 overflow-hidden border-y border-border py-32 sm:py-44"
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute -left-32 top-0 size-[32rem] rounded-full opacity-[0.06]"
+        className="pointer-events-none absolute -left-40 top-0 size-[36rem] rounded-full opacity-[0.06]"
         style={{
-          background: "radial-gradient(circle, rgba(36,71,255,0.55), transparent 65%)",
-          filter: "blur(80px)",
+          background: "radial-gradient(circle, rgba(36,71,255,0.9), transparent 65%)",
+          filter: "blur(90px)",
         }}
       />
 
@@ -33,65 +49,92 @@ export function Thesis() {
           The next chapter
         </p>
 
-        <div className="mt-6 grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
-          <div>
-            <h2 className="max-w-3xl text-3xl font-medium leading-[1.06] tracking-[-0.04em] text-balance text-foreground sm:text-4xl lg:text-5xl">
-              Nori proved the terminal could be better. Haru asks what happens when the agent lives
-              there.
-            </h2>
-            <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-muted-foreground">
-              Nori didn't disappear — it outgrew the name. The terminal, git, SSH, multiple shells,
-              and local-first speed are still here. Haru keeps that foundation and adds the part
-              Nori was missing: an agent that can read, change, test, and prove the result.
+        <div className="mt-6 grid gap-10 border-b border-ink/10 pb-14 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:gap-20">
+          <h2 className="max-w-4xl text-balance text-4xl font-medium leading-[1.02] tracking-[-0.045em] text-ink sm:text-5xl lg:text-6xl">
+            Nori proved the terminal could be better.
+            <span className="text-cobalt"> Haru asks what happens when the agent lives there.</span>
+          </h2>
+          <div className="lg:ml-auto lg:max-w-sm">
+            <p className="text-[15px] leading-relaxed text-muted-foreground">
+              Nori didn&apos;t disappear — it outgrew the name. The terminal, git, SSH, multiple
+              shells, and local-first speed are still here.
             </p>
-            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted-foreground">
-              Same foundation. A much larger surface.
+            <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
+              Haru keeps that foundation and adds the part Nori was missing: an agent that can read,
+              change, test, and prove the result.
             </p>
-            <a
-              href="#how-it-works"
-              className="group mt-8 inline-flex items-center gap-2 text-sm text-foreground/85 transition-colors hover:text-cobalt"
-            >
-              See the loop
-              <ArrowRight
-                size={15}
-                strokeWidth={1.4}
-                className="transition-transform group-hover:translate-x-0.5"
-              />
-            </a>
+          </div>
+        </div>
+
+        <div className="mt-16 grid items-stretch gap-6 lg:grid-cols-[1fr_auto_1fr] lg:gap-10">
+          <article className="rounded-[26px] border border-ink/10 bg-white/60 p-7 sm:p-9">
+            <div className="flex items-center justify-between gap-4">
+              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground/60">
+                01 · Foundation
+              </span>
+              <span className="rounded-full border border-ink/10 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground/60">
+                Available now
+              </span>
+            </div>
+            <h3 className="mt-10 text-3xl font-medium tracking-[-0.04em] text-ink">Nori</h3>
+            <p className="mt-3 max-w-sm text-[14px] leading-relaxed text-muted-foreground">
+              The studio-grade terminal that proved the core: fast, local, and built in Rust.
+            </p>
+            <ul className="mt-8">
+              {stays.map((item) => (
+                <Item key={item} label={item} />
+              ))}
+            </ul>
+          </article>
+
+          <div className="flex items-center justify-center py-2 lg:py-0">
+            <span className="grid size-12 place-items-center rounded-full border border-cobalt/30 bg-cobalt/[0.06] text-cobalt">
+              <ArrowRight size={18} strokeWidth={1.6} className="rotate-90 lg:rotate-0" />
+            </span>
           </div>
 
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-1">
-            <div>
-              <h3 className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-                What stays
-              </h3>
-              <ul className="mt-4 space-y-2">
-                {stays.map((item) => (
-                  <li
-                    key={item}
-                    className="rounded-lg bg-white/60 px-3 py-2 text-[13px] text-muted-foreground"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
+          <article className="relative overflow-hidden rounded-[26px] bg-ink p-7 text-paper sm:p-9">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -right-24 -top-20 size-[320px] rounded-full bg-cobalt/25 blur-3xl"
+            />
+            <div className="relative flex items-center justify-between gap-4">
+              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-paper/40">
+                02 · Next surface
+              </span>
+              <span className="rounded-full border border-paper/15 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-cobalt-bright">
+                In development
+              </span>
             </div>
-            <div>
-              <h3 className="font-mono text-[10px] uppercase tracking-[0.18em] text-cobalt">
-                What changes
-              </h3>
-              <ul className="mt-4 space-y-2">
-                {changes.map((item) => (
-                  <li
-                    key={item}
-                    className="rounded-lg bg-cobalt/[0.06] px-3 py-2 text-[13px] text-ink/80"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+            <h3 className="relative mt-10 text-3xl font-medium tracking-[-0.04em] text-paper">
+              Haru
+            </h3>
+            <p className="relative mt-3 max-w-sm text-[14px] leading-relaxed text-paper/50">
+              The workspace where the agent plans, edits, verifies, and hands back the evidence.
+            </p>
+            <ul className="relative mt-8">
+              {changes.map((item) => (
+                <Item key={item} label={item} dark />
+              ))}
+            </ul>
+          </article>
+        </div>
+
+        <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <a
+            href="#how-it-works"
+            className="group inline-flex items-center gap-2 text-sm text-ink/70 transition-colors hover:text-cobalt"
+          >
+            See the loop
+            <ArrowRight
+              size={15}
+              strokeWidth={1.4}
+              className="transition-transform group-hover:translate-x-0.5"
+            />
+          </a>
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground/50">
+            Same foundation. A much larger surface.
+          </p>
         </div>
       </div>
     </section>

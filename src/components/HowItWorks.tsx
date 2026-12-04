@@ -11,21 +11,21 @@ const nodes = [
     tag: "read",
     title: "The agent reads first",
     body: "It follows the failing path through the code and chooses a route before editing.",
-    position: "left-[29%] top-[3%]",
+    position: "left-[27%] top-[3%]",
   },
   {
     number: "03",
     tag: "isolate",
     title: "Work stays isolated",
     body: "The change lands in its own checkout, with a live diff and a checkpoint.",
-    position: "left-[54%] top-[56%]",
+    position: "left-[53%] top-[56%]",
   },
   {
     number: "04",
     tag: "prove",
     title: "Nothing merges unseen",
     body: "Review the diff, run the checks, then merge. The evidence ships with the answer.",
-    position: "left-[78%] top-[19%]",
+    position: "right-[1%] top-[19%]",
   },
 ];
 
@@ -109,7 +109,7 @@ export function HowItWorks() {
             {nodes.map((node) => (
               <article
                 key={node.number}
-                className={`absolute w-[clamp(218px,20vw,268px)] rounded-[20px] border border-ink/10 bg-white p-5 shadow-[0_24px_60px_-40px_rgba(11,11,12,0.45)] ${node.position}`}
+                className={`absolute w-[clamp(206px,19vw,258px)] rounded-[20px] border border-ink/10 bg-white p-5 shadow-[0_24px_60px_-40px_rgba(11,11,12,0.45)] ${node.position}`}
               >
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-[10px] tracking-[0.12em] text-cobalt">

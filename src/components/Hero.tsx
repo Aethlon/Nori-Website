@@ -34,10 +34,31 @@ export function Hero() {
       variants={staggerContainer}
       className="relative min-h-screen overflow-hidden pb-28 pt-32 sm:pb-40 sm:pt-40"
     >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-20 top-20 hidden h-[520px] w-[360px] rounded-[40px] bg-cobalt/10 xl:block"
-      />
+      {/* Hero atmosphere: a cobalt wash, a faint pixel field, and one clipped
+          pixel stage behind the app window. The clusters stay inside the stage
+          so they frame the mockup instead of crossing the headline. */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(58% 48% at 76% 18%, rgba(36,71,255,0.15), transparent 68%), linear-gradient(to bottom, transparent 56%, rgba(36,71,255,0.055))",
+          }}
+        />
+        <div className="hero-pixel-field hidden lg:block" />
+        <div className="hero-stage hidden lg:block">
+          <img
+            src="/Electric%20Blue%20Pixel%20Cluster.png"
+            alt=""
+            className="hero-stage-cluster hero-stage-cluster-a"
+          />
+          <img
+            src="/Electric%20Blue%20Pixel%20Cluster.png"
+            alt=""
+            className="hero-stage-cluster hero-stage-cluster-b -scale-x-100"
+          />
+        </div>
+      </div>
 
       <PixelDivider className="absolute inset-x-0 bottom-0 z-[1] h-8 justify-center opacity-50" />
 
@@ -142,9 +163,20 @@ export function Hero() {
             variants={fadeUp}
             className="relative mx-auto w-full min-w-0 max-w-[520px] lg:max-w-none"
           >
-            <div aria-hidden className="absolute inset-0 translate-x-3 translate-y-3 bg-cobalt" />
             <div className="relative">
-              <AgentRunPreview />
+              <div aria-hidden className="absolute inset-0 translate-x-3 translate-y-3 bg-cobalt" />
+              <div className="relative">
+                <AgentRunPreview />
+              </div>
+            </div>
+            <div className="relative mt-5 flex items-center justify-between gap-4 border-t border-ink/12 pt-3">
+              <span className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground/70">
+                <span className="size-1.5 bg-cobalt" aria-hidden />
+                Live agent window
+              </span>
+              <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground/50">
+                Local worktree · review before merge
+              </span>
             </div>
           </motion.div>
         </div>

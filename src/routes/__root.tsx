@@ -9,7 +9,6 @@ import {
 } from "@tanstack/react-router";
 
 import { ThemeProvider } from "@/hooks/use-theme";
-import noriLogo from "@/assets/nori.png";
 import appCss from "../styles.css?url";
 
 const SITE_URL = "https://nori-terminal.pages.dev";
@@ -140,8 +139,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:image:alt", content: "Nori terminal emulator workspace screenshot" },
     ],
     links: [
-      { rel: "icon", type: "image/png", href: noriLogo },
-      { rel: "apple-touch-icon", href: noriLogo },
+      { rel: "icon", type: "image/svg+xml", href: "/haru-icon.svg" },
+      { rel: "icon", type: "image/png", sizes: "192x192", href: "/haru-icon-192.png" },
+      { rel: "apple-touch-icon", href: "/haru-icon-192.png" },
       { rel: "canonical", href: SITE_URL },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },

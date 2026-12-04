@@ -48,6 +48,18 @@
   --color-accent-foreground: #ffffff;
 }
 
+/* Paint the document itself for the light landing so overscroll and browser
+   chrome stay on paper rather than flashing the dark app default. */
+html.landing-light-page {
+  background-color: #f3f3ee;
+  color-scheme: light;
+}
+
+html.landing-light-page body {
+  background-color: #f3f3ee;
+  color: #0b0b0c;
+}
+
 html.light {
   --color-background: #fafafa;
   --color-foreground: #09090b;
@@ -162,4 +174,157 @@ html.light {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Craftsmanship cards: a pixel bloom that only appears on hover. */
+.craft-card-pixels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.craft-card-pixels::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/Electric%20Blue%20Pixel%20Cluster.png");
+  background-repeat: no-repeat;
+  background-position: right -56px top -70px;
+  background-size: 380px auto;
+  opacity: 0.8;
+}
+
+.craft-card-pixels::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--color-cobalt) 20%, transparent) 1px,
+    transparent 1.5px
+  );
+  background-size: 9px 9px;
+  opacity: 0.45;
+  mask-image: linear-gradient(135deg, black 0%, transparent 62%);
+  -webkit-mask-image: linear-gradient(135deg, black 0%, transparent 62%);
+}
+
+.craft-card:hover,
+.craft-card:focus-within {
+  box-shadow:
+    6px 6px 0 0 color-mix(in srgb, var(--color-cobalt) 9%, transparent),
+    0 30px 70px -48px color-mix(in srgb, var(--color-cobalt) 42%, transparent);
+}
+
+.craft-card:hover .craft-card-pixels,
+.craft-card:focus-within .craft-card-pixels {
+  opacity: 1;
+}
+
+.features-pixel-frame img {
+  filter: saturate(1.55) contrast(1.06) brightness(1.06)
+    drop-shadow(0 0 34px color-mix(in srgb, var(--color-cobalt) 38%, transparent));
+}
+
+/* Fade the art back toward the page on the inner edge so it can stay strong
+   at the viewport edge without sitting under the capability copy. */
+.features-pixel-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.features-pixel-frame-left::after {
+  background: linear-gradient(
+    to left,
+    var(--color-background) 0%,
+    color-mix(in srgb, var(--color-background) 78%, transparent) 26%,
+    transparent 60%
+  );
+}
+
+.features-pixel-frame-right::after {
+  background: linear-gradient(
+    to right,
+    var(--color-background) 0%,
+    color-mix(in srgb, var(--color-background) 78%, transparent) 26%,
+    transparent 60%
+  );
+}
+
+/* The electric pixel clusters bleed in from the section edges. The wrapper
+   carries the fade so the flipped image keeps its own transform. */
+.features-pixel-frame-left {
+  mask-image: linear-gradient(to right, black 12%, transparent 52%);
+  -webkit-mask-image: linear-gradient(to right, black 12%, transparent 52%);
+}
+
+.features-pixel-frame-right {
+  mask-image: linear-gradient(to left, black 12%, transparent 52%);
+  -webkit-mask-image: linear-gradient(to left, black 12%, transparent 52%);
+}
+
+/* Hero pixel stage. A single rounded cobalt field sits behind the app window;
+   the clusters are clipped by it so they frame the window instead of crossing
+   the headline. */
+.hero-pixel-field {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(36, 71, 255, 0.2) 1px, transparent 1.35px);
+  background-size: 16px 16px;
+  opacity: 0.5;
+  mask-image: radial-gradient(52% 54% at 79% 24%, black 0%, transparent 74%);
+  -webkit-mask-image: radial-gradient(52% 54% at 79% 24%, black 0%, transparent 74%);
+}
+
+.hero-stage {
+  position: absolute;
+  top: clamp(76px, 9vh, 118px);
+  right: clamp(-24px, 1.5vw, 30px);
+  width: min(50vw, 760px);
+  height: min(56vh, 600px);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--color-cobalt) 13%, transparent);
+  border-radius: 48px;
+  background:
+    radial-gradient(88% 72% at 100% 0%, rgba(36, 71, 255, 0.17), transparent 62%),
+    linear-gradient(145deg, rgba(36, 71, 255, 0.085), rgba(36, 71, 255, 0.015) 58%, transparent);
+  mask-image: linear-gradient(to left, black 76%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to left, black 76%, transparent 100%);
+}
+
+.hero-stage-cluster {
+  position: absolute;
+  height: auto;
+  mix-blend-mode: multiply;
+  filter: saturate(1.45) brightness(1.04);
+}
+
+.hero-stage-cluster-a {
+  right: -170px;
+  top: -168px;
+  width: 660px;
+  opacity: 0.58;
+}
+
+.hero-stage-cluster-b {
+  left: -80px;
+  bottom: -220px;
+  width: 540px;
+  opacity: 0.32;
+}
+
+/* Navigation brand: the standalone cobalt pixel wordmark, no tile or period. */
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 0;
+  transition: opacity 0.18s ease;
+}
+
+.nav-brand:hover {
+  opacity: 0.68;
 }

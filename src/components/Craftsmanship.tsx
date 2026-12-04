@@ -87,19 +87,22 @@ export function Craftsmanship() {
 
 function PrincipleCard({ principle, index }: { principle: (typeof principles)[0]; index: number }) {
   return (
-    <article className="craft-card group relative p-7 sm:p-8 rounded-2xl border border-border bg-card hover:border-ink/20 hover:bg-muted transition-colors duration-300 cursor-default">
-      <div className="flex items-center justify-between mb-8">
+    <article className="craft-card group relative overflow-hidden rounded-2xl border border-border bg-card p-7 transition-all duration-300 hover:-translate-y-1 hover:border-ink/20 hover:bg-muted hover:shadow-[0_24px_60px_-40px_rgba(36,71,255,0.35)] sm:p-8">
+      <span aria-hidden className="craft-card-pixels" />
+      <div className="relative z-10 flex items-center justify-between mb-8">
         <span className="text-xs font-mono uppercase tracking-[0.22em] text-muted-foreground/70">
           0{index + 1}
         </span>
         <span className="font-mono text-base tracking-tight text-cobalt">{principle.metric}</span>
       </div>
 
-      <h3 className="text-lg sm:text-xl font-medium tracking-tight text-foreground group-hover:text-foreground transition-colors mb-3">
+      <h3 className="relative z-10 mb-3 text-lg font-medium tracking-tight text-foreground transition-colors group-hover:text-foreground sm:text-xl">
         {principle.title}
       </h3>
 
-      <p className="text-[15px] text-muted-foreground leading-[1.7]">{principle.explanation}</p>
+      <p className="relative z-10 text-[15px] leading-[1.7] text-muted-foreground">
+        {principle.explanation}
+      </p>
     </article>
   );
 }

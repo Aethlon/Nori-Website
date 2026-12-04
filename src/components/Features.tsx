@@ -142,63 +142,118 @@ export function Features() {
         style={{ height: `${features.length * 82}vh` }}
       >
         <div className="sticky top-0 flex h-screen items-center">
-          <div className="mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-12">
-            <div className="grid grid-cols-[76px_minmax(0,1.12fr)_minmax(0,0.88fr)] gap-10 xl:gap-20">
-              <div aria-hidden className="self-start pt-2">
-                <div className="font-mono text-[clamp(2.2rem,3vw,3.1rem)] font-light leading-none tracking-[-0.06em] text-cobalt tabular-nums">
-                  {String(active + 1).padStart(2, "0")}
-                </div>
-                <div className="mt-2 font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground/50">
-                  / 08
-                </div>
-              </div>
+          <div
+            aria-hidden
+            className="features-pixel-frame features-pixel-frame-left pointer-events-none absolute inset-y-0 -left-10 z-0 hidden w-[clamp(280px,24vw,400px)] min-[1360px]:block"
+          >
+            <img
+              src="/Electric%20Blue%20Pixel%20Cluster.png"
+              alt=""
+              className="absolute left-0 top-1/2 w-full max-w-none -translate-y-1/2 -scale-x-100 opacity-100"
+            />
+          </div>
+          <div
+            aria-hidden
+            className="features-pixel-frame features-pixel-frame-right pointer-events-none absolute inset-y-0 -right-10 z-0 hidden w-[clamp(280px,24vw,400px)] min-[1360px]:block"
+          >
+            <img
+              src="/Electric%20Blue%20Pixel%20Cluster.png"
+              alt=""
+              className="absolute right-0 top-1/2 w-full max-w-none -translate-y-1/2 opacity-100"
+            />
+          </div>
 
-              <div className="min-w-0">
-                <div className="relative flex min-h-[8.5rem] items-start overflow-hidden">
-                  <AnimatePresence initial={false} mode="sync">
-                    <motion.h3
+          <div className="relative z-10 mx-auto flex h-full min-h-0 w-full max-w-[1320px] flex-col px-5 py-[clamp(3rem,8vh,6rem)] sm:px-8 lg:px-12">
+            <div className="flex min-h-0 flex-1 items-center">
+              <div className="grid min-h-[24rem] w-full grid-cols-[clamp(110px,8.5vw,160px)_minmax(0,1.08fr)_minmax(0,0.92fr)] items-start gap-10 xl:gap-16">
+                <div aria-hidden className="self-start pt-1">
+                  <div className="font-mono text-[clamp(4.5rem,6.5vw,7.5rem)] font-light leading-none tracking-[-0.08em] text-cobalt tabular-nums">
+                    {String(active + 1).padStart(2, "0")}
+                  </div>
+                  <div className="mt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground/50">
+                    / 08
+                  </div>
+                </div>
+
+                <div className="min-w-0">
+                  {/* Every title sits in the same grid cell. The hidden sizers
+                    make the slot as tall as the longest title at the current
+                    width, so the settled heading can never be clipped. The
+                    motion layer still slides within that slot. */}
+                  <div className="grid overflow-hidden">
+                    {features.map((feature) => (
+                      <div
+                        key={feature.title}
+                        aria-hidden
+                        className="invisible col-start-1 row-start-1 w-full pb-[0.14em] text-[clamp(2.45rem,3vw,3.35rem)] font-medium leading-[1.06] tracking-[-0.055em]"
+                      >
+                        {feature.title}
+                      </div>
+                    ))}
+                    <AnimatePresence initial={false} mode="sync">
+                      <motion.h3
+                        key={selected.title}
+                        initial={reducedMotion ? { opacity: 0 } : { y: "110%", opacity: 0.4 }}
+                        animate={{ y: "0%", opacity: 1 }}
+                        exit={reducedMotion ? { opacity: 0 } : { y: "-110%", opacity: 0.4 }}
+                        transition={{ duration: 0.55, ease }}
+                        className="relative z-10 col-start-1 row-start-1 w-full pb-[0.14em] text-[clamp(2.45rem,3vw,3.35rem)] font-medium leading-[1.06] tracking-[-0.055em] text-ink"
+                      >
+                        {selected.title}
+                      </motion.h3>
+                    </AnimatePresence>
+                  </div>
+                </div>
+
+                <div className="min-w-0 max-w-lg">
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.div
                       key={selected.title}
-                      initial={reducedMotion ? { opacity: 0 } : { y: "110%", opacity: 0.4 }}
-                      animate={{ y: "0%", opacity: 1 }}
-                      exit={reducedMotion ? { opacity: 0 } : { y: "-110%", opacity: 0.4 }}
-                      transition={{ duration: 0.55, ease }}
-                      className="absolute inset-x-0 top-0 w-full text-[clamp(2.6rem,4.2vw,4rem)] font-medium leading-[0.98] tracking-[-0.055em] text-ink"
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      transition={{ duration: 0.3, ease }}
                     >
-                      {selected.title}
-                    </motion.h3>
+                      <p className="text-pretty text-[clamp(1.15rem,1.6vw,1.45rem)] leading-[1.55] text-ink/70">
+                        {selected.desc}
+                      </p>
+
+                      <ul className="mt-10">
+                        {selected.details.map((detail, index) => (
+                          <li
+                            key={detail}
+                            className="flex gap-4 border-t border-ink/10 py-4 text-[14.5px] leading-relaxed text-ink/65"
+                          >
+                            <span className="mt-0.5 font-mono text-[10px] tracking-[0.1em] text-cobalt">
+                              {String(index + 1).padStart(2, "0")}
+                            </span>
+                            {detail}
+                          </li>
+                        ))}
+                      </ul>
+                    </motion.div>
                   </AnimatePresence>
                 </div>
               </div>
+            </div>
 
-              <div className="min-w-0 max-w-lg">
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.div
-                    key={selected.title}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -6 }}
-                    transition={{ duration: 0.3, ease }}
-                  >
-                    <p className="text-[clamp(1.15rem,1.6vw,1.45rem)] leading-[1.55] text-ink/70">
-                      {selected.desc}
-                    </p>
-
-                    <ul className="mt-14">
-                      {selected.details.map((detail, index) => (
-                        <li
-                          key={detail}
-                          className="flex gap-4 border-t border-ink/10 py-5 text-[14.5px] leading-relaxed text-ink/65"
-                        >
-                          <span className="mt-0.5 font-mono text-[10px] tracking-[0.1em] text-cobalt">
-                            {String(index + 1).padStart(2, "0")}
-                          </span>
-                          {detail}
-                        </li>
-                      ))}
-                    </ul>
-                  </motion.div>
-                </AnimatePresence>
+            <div className="mt-6 flex shrink-0 items-center gap-5 border-t border-ink/10 pt-4">
+              <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground/60">
+                The loop
+              </span>
+              <div aria-hidden className="flex flex-1 items-center gap-1.5">
+                {features.map((feature, index) => (
+                  <span
+                    key={feature.title}
+                    className={`h-[2px] flex-1 transition-colors duration-500 ${
+                      index === active ? "bg-cobalt" : "bg-ink/10"
+                    }`}
+                  />
+                ))}
               </div>
+              <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground/50 tabular-nums">
+                {String(active + 1).padStart(2, "0")} / 08
+              </span>
             </div>
           </div>
         </div>
