@@ -8,13 +8,13 @@ export const Route = createFileRoute("/feedback")({
   component: FeedbackPage,
   head: () => ({
     meta: [
-      { title: "Send Feedback — Nori Terminal Emulator" },
+      { title: "Send Feedback — Haru" },
       {
         name: "description",
         content:
           "Send feedback for Haru and Nori. Report bugs, suggest features, or share what your workflow needs next.",
       },
-      { property: "og:title", content: "Send Feedback — Nori Terminal Emulator" },
+      { property: "og:title", content: "Send Feedback — Haru" },
       {
         property: "og:description",
         content:

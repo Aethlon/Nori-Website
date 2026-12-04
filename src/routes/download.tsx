@@ -32,13 +32,13 @@ export const Route = createFileRoute("/download")({
   component: DownloadPage,
   head: () => ({
     meta: [
-      { title: "Download Nori — Free Terminal Emulator Built in Rust" },
+      { title: "Download Nori — Haru" },
       {
         name: "description",
         content:
           "Download Nori for free, or join the Haru preview. A studio-grade terminal built in Rust + Tauri for Windows, macOS, and Linux. Free early access with no account required.",
       },
-      { property: "og:title", content: "Download Nori — Free Terminal Emulator Built in Rust" },
+      { property: "og:title", content: "Download Nori — Haru" },
       { property: "og:url", content: "https://nori-terminal.pages.dev/download" },
       {
         property: "og:description",

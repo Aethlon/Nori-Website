@@ -7,13 +7,13 @@ export const Route = createFileRoute("/changelog")({
   component: ChangelogPage,
   head: () => ({
     meta: [
-      { title: "Changelog — Nori Terminal Emulator" },
+      { title: "Changelog — Haru" },
       {
         name: "description",
         content:
           "Release notes and version history for the Nori terminal emulator. See what's new, fixed, and improved in each release.",
       },
-      { property: "og:title", content: "Changelog — Nori Terminal Emulator" },
+      { property: "og:title", content: "Changelog — Haru" },
       {
         property: "og:description",
         content:
