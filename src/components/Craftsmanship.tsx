@@ -6,22 +6,22 @@ if (typeof window !== "undefined") gsap.registerPlugin(ScrollTrigger);
 
 const principles = [
   {
-    metric: "< 20ms",
-    title: "Native Rust",
+    metric: "Rust",
+    title: "A pure Rust harness",
     explanation:
-      "Cold start under 20 milliseconds. Zero garbage collection, zero runtime overhead. The core is compiled native code.",
+      "The agent loop, tools, terminal, and indexing path are compiled Rust. There is no external agent runtime and no wrapper process deciding how a turn should work.",
   },
   {
-    metric: "0 layers",
-    title: "GPU Pipeline",
+    metric: "Local",
+    title: "Local-first by default",
     explanation:
-      "Every frame composited directly on the GPU. No Chromium, no DOM layout engine, no web-view abstraction.",
+      "Your files, project memory, credentials, and checkpoints stay on your machine. Model requests are the only workspace data that leaves by default.",
   },
   {
-    metric: "100% local",
-    title: "Local-First",
+    metric: "Your model",
+    title: "Model-flexible",
     explanation:
-      "Your session data, command history, and workspace state never leave your machine. No telemetry by default.",
+      "OpenAI, Anthropic, Google, DeepSeek, OpenCode Go, or a custom endpoint. The workspace does not depend on one vendor or one billing account.",
   },
 ];
 
@@ -36,7 +36,7 @@ export function Craftsmanship() {
       if (cards) {
         gsap.fromTo(
           cards,
-          { opacity: 0, y: 30 },
+          { y: 30 },
           {
             opacity: 1,
             y: 0,
@@ -58,19 +58,20 @@ export function Craftsmanship() {
   return (
     <section
       ref={sectionRef}
-      id="craftsmanship"
-      className="relative py-28 sm:py-36 border-t border-white/[0.04] bg-[#060606]"
+      id="foundation"
+      className="relative scroll-mt-24 border-t border-border bg-background py-28 sm:py-36"
     >
       <div className="mx-auto max-w-5xl px-5 sm:px-6">
-        <div className="max-w-2xl select-none mb-16 sm:mb-20">
-          <p className="reveal text-xs font-mono uppercase tracking-[0.22em] text-neutral-500 mb-4">
-            Engineering
+        <div className="mb-16 max-w-2xl select-none sm:mb-20">
+          <p className="reveal mb-4 font-mono text-xs uppercase tracking-[0.22em] text-muted-foreground">
+            Built on Nori
           </p>
-          <h2 className="reveal mt-4 text-3xl md:text-5xl font-medium tracking-[-0.035em] text-balance text-neutral-200 leading-[1.05]">
-            Built close to the metal.
+          <h2 className="reveal mt-4 text-3xl font-medium leading-[1.05] tracking-[-0.035em] text-balance text-foreground md:text-5xl">
+            The terminal was the first proof.
           </h2>
-          <p className="reveal mt-5 text-neutral-400 leading-relaxed max-w-lg text-base">
-            Three decisions define how Nori feels — fast, private, and reliable.
+          <p className="reveal mt-5 max-w-lg text-base leading-relaxed text-muted-foreground">
+            Nori's engineering is the foundation Haru runs on: a native core, local-first defaults,
+            and a workspace that respects the machine it runs on.
           </p>
         </div>
 
@@ -86,24 +87,19 @@ export function Craftsmanship() {
 
 function PrincipleCard({ principle, index }: { principle: (typeof principles)[0]; index: number }) {
   return (
-    <article
-      className="craft-card group relative p-7 sm:p-8 rounded-2xl border border-white/[0.04] bg-[#0a0a0c] hover:bg-[#121214] hover:border-white/[0.08] transition-colors duration-300 cursor-default"
-      style={{ opacity: 0 }}
-    >
+    <article className="craft-card group relative p-7 sm:p-8 rounded-none border border-border bg-card hover:bg-muted hover:border-ink/20 transition-colors duration-300 cursor-default">
       <div className="flex items-center justify-between mb-8">
-        <span className="text-xs font-mono uppercase tracking-[0.22em] text-neutral-600">
+        <span className="text-xs font-mono uppercase tracking-[0.22em] text-muted-foreground/70">
           0{index + 1}
         </span>
-        <span className="font-mono text-base tracking-tight text-purple-400">
-          {principle.metric}
-        </span>
+        <span className="font-mono text-base tracking-tight text-cobalt">{principle.metric}</span>
       </div>
 
-      <h3 className="text-lg sm:text-xl font-medium tracking-tight text-neutral-200 group-hover:text-neutral-100 transition-colors mb-3">
+      <h3 className="text-lg sm:text-xl font-medium tracking-tight text-foreground group-hover:text-foreground transition-colors mb-3">
         {principle.title}
       </h3>
 
-      <p className="text-[15px] text-neutral-400 leading-[1.7]">{principle.explanation}</p>
+      <p className="text-[15px] text-muted-foreground leading-[1.7]">{principle.explanation}</p>
     </article>
   );
 }

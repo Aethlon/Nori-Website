@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap");
 
 @import "tailwindcss" source(none);
 @source "../src";
@@ -33,6 +33,21 @@
   --color-accent-foreground: #ffffff;
 }
 
+/* The landing page is intentionally light: paper stock, ink and cobalt. It does not follow the app theme, so the product site keeps one
+   strong identity while the desktop app can stay dark. */
+.landing-light {
+  --color-background: #f3f3ee;
+  --color-foreground: #0b0b0c;
+  --color-muted: #e8e8e1;
+  --color-muted-foreground: #686862;
+  --color-border: rgba(11, 11, 12, 0.14);
+  --color-border-strong: rgba(11, 11, 12, 0.26);
+  --color-card: #ffffff;
+  --color-card-hover: #ecece5;
+  --color-accent: #2447ff;
+  --color-accent-foreground: #ffffff;
+}
+
 html.light {
   --color-background: #fafafa;
   --color-foreground: #09090b;
@@ -57,6 +72,10 @@ html.light {
   --color-card-hover: var(--color-card-hover);
   --color-accent: var(--color-accent);
   --color-accent-foreground: var(--color-accent-foreground);
+  --color-ink: #0b0b0c;
+  --color-paper: #f3f3ee;
+  --color-cobalt: #2447ff;
+  --color-cobalt-bright: #7f97ff;
 
   --color-neutral-100: #f4f4f5;
   --color-neutral-200: #e4e4e7;
@@ -88,7 +107,7 @@ html.light {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: "DM Sans", sans-serif;
-    font-weight: 300;
+    font-weight: 400;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }

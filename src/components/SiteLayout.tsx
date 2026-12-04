@@ -13,9 +13,11 @@ if (typeof window !== "undefined") {
 export function SiteLayout({
   children,
   forceDark = false,
+  landingLight = false,
 }: {
   children: React.ReactNode;
   forceDark?: boolean;
+  landingLight?: boolean;
 }) {
   const mainRef = useRef<HTMLDivElement>(null);
   useReveal();
@@ -51,18 +53,21 @@ export function SiteLayout({
   return (
     <div
       ref={mainRef}
-      className={`relative min-h-screen bg-background text-foreground antialiased overflow-x-hidden selection:bg-muted-foreground/30 selection:text-background ${forceDark ? "force-dark" : ""}`}
+      className={`relative min-h-screen overflow-x-hidden bg-background text-foreground antialiased selection:bg-muted-foreground/30 selection:text-background ${forceDark ? "force-dark" : ""} ${landingLight ? "landing-light" : ""}`}
     >
-      {/* Consistent global grid backdrop */}
-      <div
-        aria-hidden
-        className="pointer-events-none fixed inset-0 z-0 opacity-[0.4]"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, var(--color-border) 1px, transparent 1px), linear-gradient(to bottom, var(--color-border) 1px, transparent 1px)",
-          backgroundSize: "48px 48px",
-        }}
-      />
+      {/* The app and docs keep the grid backdrop; the light landing page is
+          intentionally paper-clean. */}
+      {!landingLight && (
+        <div
+          aria-hidden
+          className="pointer-events-none fixed inset-0 z-0 opacity-[0.4]"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, var(--color-border) 1px, transparent 1px), linear-gradient(to bottom, var(--color-border) 1px, transparent 1px)",
+            backgroundSize: "48px 48px",
+          }}
+        />
+      )}
       <div
         aria-hidden
         className="pointer-events-none fixed inset-x-0 top-0 h-[80vh] z-0"
@@ -73,7 +78,7 @@ export function SiteLayout({
       />
 
       <SmoothScroll />
-      <Nav forceDark={forceDark} />
+      <Nav showThemeToggle={!forceDark && !landingLight} />
       <main className="relative z-10">{children}</main>
       <Footer />
     </div>

@@ -1,12 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import { Terminal } from "./Terminal";
 import { motion } from "framer-motion";
-import { ArrowRight, Monitor, Apple, Command } from "lucide-react";
-import { SilkBackground } from "./atmosphere";
-import { useEffect, useState } from "react";
-import { detectPlatform, type Platform } from "@/lib/os-detect";
+import { ArrowRight, Check } from "lucide-react";
+import { AgentRunPreview } from "./AgentRunPreview";
+import { PixelDivider, PixelMark } from "./PixelMark";
 
-/* ─── Framer Motion Config ────────────────────────────────────────────────── */
 const springStiff = {
   type: "spring" as const,
   stiffness: 400,
@@ -26,134 +23,133 @@ const fadeUp = {
   visible: { opacity: 1, y: 0, transition: springStiff },
 };
 
-const platformLabels: Record<Platform, string> = {
-  macos: "macOS",
-  windows: "Windows",
-  linux: "Linux",
-  unknown: "Your OS",
-};
+const proof = ["Pure Rust harness", "Isolated worktrees", "Bring your own model"];
 
-/* ─── Main Hero ───────────────────────────────────────────────────────────── */
 export function Hero() {
-  const [detected, setDetected] = useState<Platform>("unknown");
-
-  useEffect(() => {
-    setDetected(detectPlatform().platform);
-  }, []);
-
-  const primaryLabel = detected !== "unknown" ? platformLabels[detected] : "Your OS";
-
   return (
     <motion.section
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: "-100px" }}
       variants={staggerContainer}
-      className="relative pt-32 pb-24 sm:pt-40 sm:pb-36 overflow-hidden min-h-screen flex flex-col items-center justify-center bg-[#060606]"
+      className="relative min-h-screen overflow-hidden bg-background pb-24 pt-32 sm:pb-32 sm:pt-40"
     >
-      {/* Animated Glowing Purple Background */}
-      <SilkBackground opacity={0.35} />
-
       <div
-        className="absolute inset-0 opacity-[0.02] pointer-events-none z-0"
-        style={{
-          backgroundImage: 'url("https://www.transparenttextures.com/patterns/stardust.png")',
-        }}
+        aria-hidden
+        className="pointer-events-none absolute -right-24 top-24 hidden h-[520px] w-[360px] bg-cobalt/10 xl:block"
       />
 
-      <div className="relative z-10 mx-auto max-w-5xl px-5 sm:px-8 w-full flex flex-col items-center text-center select-none gap-0 portrait:gap-6">
-        {/* Status pill */}
-        <motion.div variants={fadeUp} className="flex flex-col items-center gap-3 mb-8">
-          <div className="inline-flex items-center gap-2 rounded-full border border-neutral-800/30 bg-[#121214] px-4 py-1.5">
-            <span className="size-1.5 rounded-full bg-emerald-400" />
-            <span className="text-xs font-mono tracking-widest uppercase text-neutral-400">
-              v1.0.2
-            </span>
-          </div>
-        </motion.div>
+      <PixelDivider className="absolute inset-x-0 bottom-0 z-[1] h-8 justify-center opacity-50" />
 
-        {/* Headline */}
-        <motion.h1
-          variants={fadeUp}
-          className="text-5xl sm:text-7xl lg:text-[5.5rem] font-medium tracking-tighter text-[#E4E4E7] leading-[1.05] mb-6"
-        >
-          Your terminal,
-          <br /> finally fast.
-        </motion.h1>
+      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-6">
+        <div className="grid items-center gap-16 xl:grid-cols-[1.05fr_0.95fr] xl:gap-14">
+          <div className="min-w-0 text-center xl:text-left">
+            <motion.div variants={fadeUp} className="mb-8 flex justify-center xl:justify-start">
+              <a
+                href="#thesis"
+                className="group inline-flex items-center gap-2 rounded-full border border-cobalt/30 bg-cobalt/[0.06] px-3 py-1.5 transition-colors hover:border-cobalt/60 hover:bg-cobalt/[0.1]"
+              >
+                <PixelMark size={10} className="text-cobalt" />
+                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-cobalt">
+                  Nori → Haru
+                </span>
+                <span className="h-3 w-px bg-cobalt/25" aria-hidden />
+                <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-cobalt/70">
+                  Developer preview
+                </span>
+                <ArrowRight
+                  size={12}
+                  strokeWidth={1.4}
+                  className="text-cobalt/50 transition-transform group-hover:translate-x-0.5 group-hover:text-cobalt"
+                />
+              </a>
+            </motion.div>
 
-        {/* Sub */}
-        <motion.p
-          variants={fadeUp}
-          className="max-w-xl text-lg sm:text-xl font-normal text-[#71717A] leading-relaxed mb-10"
-        >
-          Nori is a native terminal for serious work. Git, Docker, SSH, and multiple shells — all in
-          one calm, blazing-fast surface.
-        </motion.p>
-
-        {/* CTA */}
-        <motion.div
-          variants={fadeUp}
-          className="flex flex-wrap items-center justify-center gap-4 w-full mb-16"
-        >
-          <Link to="/download">
-            <motion.button
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              transition={springStiff}
-              className="px-7 py-3.5 rounded-xl bg-neutral-200 text-[#09090B] font-normal text-sm flex items-center gap-2 hover:bg-white transition-colors"
+            <motion.h1
+              variants={fadeUp}
+              className="text-balance text-5xl font-medium leading-[0.98] tracking-[-0.06em] text-ink sm:text-6xl lg:text-[4.5rem] xl:text-[5.5rem]"
             >
-              Download for {primaryLabel} <ArrowRight size={16} strokeWidth={1.2} />
-            </motion.button>
-          </Link>
+              The agentic
+              <br />
+              coding <span className="text-cobalt">studio.</span>
+            </motion.h1>
 
-          <Link to="/docs">
-            <motion.button
-              whileHover={{ scale: 1.02, backgroundColor: "#18181B" }}
-              whileTap={{ scale: 0.98 }}
-              transition={springStiff}
-              className="px-7 py-3.5 rounded-xl bg-[#121214] text-neutral-300 font-normal text-sm shadow-[inset_0_1px_0_0_rgba(255,255,255,0.02)] border border-neutral-800/30"
+            <motion.p
+              variants={fadeUp}
+              className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl xl:mx-0"
             >
-              Read docs
-            </motion.button>
-          </Link>
-        </motion.div>
+              Haru is a local-first workspace where a native coding agent plans, edits, tests, and
+              reviews with you.
+            </motion.p>
 
-        {/* Centered Terminal Mockup */}
-        <motion.div variants={fadeUp} className="relative z-10 w-full max-w-3xl mx-auto mb-14">
-          <Terminal size="lg" variant="flat" branch="main" path="~/nori/core" />
-        </motion.div>
+            <motion.p
+              variants={fadeUp}
+              className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-muted-foreground xl:mx-0"
+            >
+              Built on Nori's Rust core: a pure Rust harness, with the editor, terminal, git,
+              browser, and project memory in the same workspace as the agent.
+            </motion.p>
 
-        {/* Platform badges */}
-        <motion.div variants={fadeUp} className="flex flex-col items-center gap-4">
-          <span className="text-xs font-mono tracking-widest uppercase text-neutral-600">
-            Available on
-          </span>
-          <div className="flex flex-wrap items-center justify-center gap-8 text-neutral-500">
-            <PlatformGlyph label="macOS" icon={<Apple size={18} strokeWidth={1.2} fill="none" />} />
-            <PlatformGlyph
-              label="Windows"
-              icon={<Monitor size={18} strokeWidth={1.2} fill="none" />}
-            />
-            <PlatformGlyph
-              label="Linux"
-              icon={<Command size={18} strokeWidth={1.2} fill="none" />}
-            />
+            <motion.div
+              variants={fadeUp}
+              className="mt-9 flex flex-wrap items-center justify-center gap-3 xl:justify-start"
+            >
+              <Link to="/feedback">
+                <motion.button
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={springStiff}
+                  className="flex items-center gap-2 rounded-none bg-cobalt px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-[#1738e8]"
+                >
+                  Join the preview <ArrowRight size={15} strokeWidth={1.6} />
+                </motion.button>
+              </Link>
+              <a href="#how-it-works">
+                <motion.button
+                  whileHover={{ scale: 1.02, backgroundColor: "#e8e8e1" }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={springStiff}
+                  className="rounded-none border border-ink/25 bg-transparent px-6 py-3.5 text-sm font-medium text-ink"
+                >
+                  See how it works
+                </motion.button>
+              </a>
+            </motion.div>
+
+            <motion.ul
+              variants={fadeUp}
+              className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 xl:justify-start"
+            >
+              {proof.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-center gap-2 text-[12px] text-muted-foreground"
+                >
+                  <Check className="size-3.5 text-cobalt" strokeWidth={2.4} />
+                  {item}
+                </li>
+              ))}
+            </motion.ul>
+
+            <motion.p
+              variants={fadeUp}
+              className="mt-6 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground/70"
+            >
+              Built on the terminal that was finally fast.
+            </motion.p>
           </div>
-        </motion.div>
+
+          <motion.div
+            variants={fadeUp}
+            className="relative mx-auto w-full min-w-0 max-w-[520px] xl:max-w-none"
+          >
+            <div aria-hidden className="absolute inset-0 translate-x-3 translate-y-3 bg-cobalt" />
+            <div className="relative">
+              <AgentRunPreview />
+            </div>
+          </motion.div>
+        </div>
       </div>
     </motion.section>
-  );
-}
-
-/* ─── Helpers ─────────────────────────────────────────────────────────────── */
-function PlatformGlyph({ label, icon }: { label: string; icon: React.ReactNode }) {
-  return (
-    <motion.div
-      whileHover={{ scale: 1.1, color: "#E4E4E7" }}
-      className="flex items-center gap-2 cursor-default transition-colors text-sm font-normal text-[#71717A]"
-    >
-      {icon}
-      <span>{label}</span>
-    </motion.div>
   );
 }

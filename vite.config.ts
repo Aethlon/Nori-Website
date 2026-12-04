@@ -17,4 +17,13 @@ export default defineConfig({
     },
   },
   plugins: [mdx({ providerImportSource: "@mdx-js/react" })],
+  // A remote preview is often reached through a tunnel. Vite 7 rejects an
+  // unknown Host header by default, which makes a working tunnel look like a
+  // 403; allow the tunnel domains while keeping the default localhost guard.
+  vite: {
+    server: {
+      host: "0.0.0.0",
+      allowedHosts: [".ngrok-free.dev", ".trycloudflare.com"],
+    },
+  },
 });

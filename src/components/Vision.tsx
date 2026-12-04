@@ -1,0 +1,83 @@
+const horizons = [
+  {
+    label: "Now",
+    title: "The loop",
+    body: "A pure Rust harness, a real agent window, isolated worktrees, review, and provider choice. The foundation is already running.",
+  },
+  {
+    label: "Next",
+    title: "The team",
+    body: "Deeper multi-agent orchestration, remote and headless runs, and project memory shared across people and machines.",
+  },
+  {
+    label: "The goal",
+    title: "Intent to verified change",
+    body: "One surface from request to merge: describe the outcome, watch it happen, review the evidence, and move on.",
+  },
+];
+
+export function Vision() {
+  return (
+    <section
+      id="vision"
+      className="relative scroll-mt-24 overflow-hidden border-t border-border py-28 sm:py-36"
+    >
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-40 top-1/3 size-[36rem] rounded-full opacity-[0.05]"
+        style={{
+          background: "radial-gradient(circle, rgba(168,85,247,0.9), transparent 65%)",
+          filter: "blur(90px)",
+        }}
+      />
+
+      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-6">
+        <div className="grid gap-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-muted-foreground">
+              What we're building toward
+            </p>
+            <h2 className="mt-5 text-3xl font-medium leading-[1.06] tracking-[-0.04em] text-balance text-foreground sm:text-4xl lg:text-5xl">
+              Software work should move at the speed of intent.
+            </h2>
+            <p className="mt-6 max-w-md text-[15px] leading-relaxed text-muted-foreground">
+              Today, intent is copied from your head into an editor, a terminal, a browser, a
+              ticket, and a review. Each tool keeps its own context. Haru's bet is that the
+              workspace itself should carry the intent, execute it, and prove the result.
+            </p>
+            <blockquote className="mt-8 border-l border-cobalt/40 pl-4 text-[15px] leading-relaxed text-muted-foreground">
+              We are not building a faster autocomplete. We are building the place where the work
+              happens.
+            </blockquote>
+          </div>
+
+          <div className="border-t border-border">
+            {horizons.map((horizon) => (
+              <article
+                key={horizon.label}
+                className="grid gap-3 border-b border-border py-7 sm:grid-cols-[90px_1fr] sm:gap-6"
+              >
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-cobalt">
+                  {horizon.label}
+                </span>
+                <div>
+                  <h3 className="text-xl font-medium tracking-[-0.02em] text-foreground">
+                    {horizon.title}
+                  </h3>
+                  <p className="mt-2 max-w-lg text-[14px] leading-relaxed text-muted-foreground">
+                    {horizon.body}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <p className="mt-16 max-w-2xl border-t border-border pt-5 font-mono text-[10px] leading-relaxed tracking-[0.04em] text-muted-foreground/70">
+          Haru is in active development. Nori's preview remains available while the next surface
+          takes shape.
+        </p>
+      </div>
+    </section>
+  );
+}

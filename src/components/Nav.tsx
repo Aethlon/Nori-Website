@@ -4,20 +4,21 @@ import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import noriLogo from "@/assets/nori.png";
 import { ThemeToggle } from "./ThemeToggle";
+import { PixelWordmark } from "./PixelWordmark";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
 const navItems = [
-  { to: "/docs", label: "Docs" },
-  { to: "/changelog", label: "Changelog" },
-  { to: "/feedback", label: "Feedback" },
+  { href: "/#product", label: "Product" },
+  { href: "/#how-it-works", label: "How it works" },
+  { href: "/#vision", label: "Vision" },
+  { href: "/docs", label: "Docs" },
 ] as const;
 
-export function Nav({ forceDark = false }: { forceDark?: boolean }) {
+export function Nav({ showThemeToggle = true }: { showThemeToggle?: boolean }) {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const [visible, setVisible] = useState(true);
@@ -65,51 +66,53 @@ export function Nav({ forceDark = false }: { forceDark?: boolean }) {
         <div className="flex items-center justify-between h-[64px]">
           {/* Brand */}
           <Link to="/" className="flex items-center gap-2.5">
-            <img src={noriLogo} alt="Nori" className="size-5 opacity-80" />
-            <span className="text-sm font-normal tracking-wide text-foreground">Nori</span>
+            <PixelWordmark size={16} className="text-cobalt" />
           </Link>
 
           {/* Center nav */}
           <nav className="hidden md:flex items-center gap-2">
             {navItems.map((item) => {
-              const active = pathname.startsWith(item.to);
+              const active =
+                item.href.startsWith("/") &&
+                !item.href.includes("#") &&
+                pathname.startsWith(item.href);
               return (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  className={`px-4 py-1.5 rounded-lg text-sm transition-colors duration-200 font-normal ${
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className={`px-4 py-1.5 rounded-none text-sm transition-colors duration-200 font-normal ${
                     active
                       ? "text-foreground bg-muted"
                       : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   {item.label}
-                </Link>
+                </a>
               );
             })}
           </nav>
 
           {/* Right */}
           <div className="flex items-center gap-3">
-            {!forceDark && (
+            {showThemeToggle && (
               <div className="hidden md:block">
                 <ThemeToggle />
               </div>
             )}
-            <Link to="/download">
+            <Link to="/feedback">
               <motion.button
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="hidden md:inline-flex items-center justify-center rounded-xl bg-foreground text-background px-4 py-1.5 text-xs font-normal transition-transform hover:bg-foreground/90"
+                className="hidden md:inline-flex items-center justify-center rounded-none bg-foreground text-background px-4 py-1.5 text-xs font-normal transition-transform hover:bg-foreground/90"
               >
-                Download
+                Join preview
               </motion.button>
             </Link>
 
             <button
               aria-label="Toggle menu"
               onClick={() => setOpen((v) => !v)}
-              className="md:hidden size-9 grid place-items-center rounded-xl text-muted-foreground hover:text-foreground"
+              className="md:hidden size-9 grid place-items-center rounded-none text-muted-foreground hover:text-foreground"
             >
               {open ? <X size={16} strokeWidth={1.2} /> : <Menu size={16} strokeWidth={1.2} />}
             </button>
@@ -129,23 +132,26 @@ export function Nav({ forceDark = false }: { forceDark?: boolean }) {
           >
             <nav className="mx-auto max-w-6xl px-5 py-4 flex flex-col gap-1">
               {navItems.map((item) => {
-                const active = pathname.startsWith(item.to);
+                const active =
+                  item.href.startsWith("/") &&
+                  !item.href.includes("#") &&
+                  pathname.startsWith(item.href);
                 return (
-                  <Link
-                    key={item.to}
-                    to={item.to}
+                  <a
+                    key={item.href}
+                    href={item.href}
                     onClick={() => setOpen(false)}
-                    className={`flex items-center min-h-[44px] px-4 py-2.5 rounded-xl text-sm transition-all font-normal ${
+                    className={`flex items-center min-h-[44px] px-4 py-2.5 rounded-none text-sm transition-all font-normal ${
                       active ? "text-foreground bg-muted" : "text-muted-foreground"
                     }`}
                   >
                     {item.label}
-                  </Link>
+                  </a>
                 );
               })}
-              <Link to="/download" onClick={() => setOpen(false)} className="mt-2">
-                <button className="w-full flex items-center justify-center rounded-xl bg-foreground text-background min-h-[44px] py-2.5 text-sm font-normal">
-                  Download
+              <Link to="/feedback" onClick={() => setOpen(false)} className="mt-2">
+                <button className="w-full flex items-center justify-center rounded-none bg-foreground text-background min-h-[44px] py-2.5 text-sm font-normal">
+                  Join preview
                 </button>
               </Link>
             </nav>

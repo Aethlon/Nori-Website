@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import noriLogo from "@/assets/nori.png";
+import { PixelWordmark } from "./PixelWordmark";
 
 export function Footer() {
   return (
@@ -7,23 +7,29 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-3">
-            <img src={noriLogo} alt="Nori" className="size-4 opacity-55 grayscale" />
-            <span className="text-xs font-mono tracking-widest text-muted-foreground uppercase">
-              Nori
+            <PixelWordmark size={13} className="text-cobalt" />
+            <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground">
+              studio
             </span>
           </div>
 
-          <div className="flex items-center gap-6 text-xs text-muted-foreground">
-            <Link to="/docs" className="hover:text-foreground transition-colors">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-muted-foreground">
+            <a href="/#product" className="transition-colors hover:text-foreground">
+              Product
+            </a>
+            <a href="/#how-it-works" className="transition-colors hover:text-foreground">
+              How it works
+            </a>
+            <a href="/#vision" className="transition-colors hover:text-foreground">
+              Vision
+            </a>
+            <Link to="/docs" className="transition-colors hover:text-foreground">
               Docs
             </Link>
-            <Link to="/changelog" className="hover:text-foreground transition-colors">
-              Changelog
-            </Link>
-            <Link to="/download" className="hover:text-foreground transition-colors">
+            <Link to="/download" className="transition-colors hover:text-foreground">
               Download
             </Link>
-            <Link to="/feedback" className="hover:text-foreground transition-colors">
+            <Link to="/feedback" className="transition-colors hover:text-foreground">
               Feedback
             </Link>
           </div>

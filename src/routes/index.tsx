@@ -1,25 +1,29 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Hero } from "@/components/Hero";
-import { Craftsmanship } from "@/components/Craftsmanship";
+import { Thesis } from "@/components/Thesis";
+import { Principles } from "@/components/Principles";
 import { Features } from "@/components/Features";
+import { HowItWorks } from "@/components/HowItWorks";
+import { Vision } from "@/components/Vision";
+import { Craftsmanship } from "@/components/Craftsmanship";
 import { CTA } from "@/components/CTA";
 
 export const Route = createFileRoute("/")({
   component: Index,
   head: () => ({
     meta: [
-      { title: "Nori — The Modern Terminal Emulator for Developers" },
+      { title: "Haru — The Agentic Coding Studio" },
       {
         name: "description",
         content:
-          "Nori is a fast, context-aware developer terminal emulator built in Rust. Git, Docker, SSH, multi-shell support, and system monitoring — all in one workspace. Free Developer Preview.",
+          "Haru is a local-first agentic coding studio where a pure Rust harness plans, edits, tests, and reviews with you. Built on Nori's terminal, with the editor, git, and project memory in one workspace.",
       },
-      { property: "og:title", content: "Nori — The Modern Terminal Emulator for Developers" },
+      { property: "og:title", content: "Haru — The Agentic Coding Studio" },
       {
         property: "og:description",
         content:
-          "Free Developer Preview of Nori — a premium terminal emulator engineered for speed. Git, Docker, SSH, multiple shells, and system monitoring in one workspace.",
+          "Nori is becoming Haru: a workspace where the agent can read, change, test, and prove the result. Built on a native Rust core, with isolated worktrees and review as a first-class step.",
       },
     ],
   }),
@@ -27,9 +31,13 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <SiteLayout forceDark>
+    <SiteLayout landingLight>
       <Hero />
+      <Thesis />
+      <Principles />
       <Features />
+      <HowItWorks />
+      <Vision />
       <Craftsmanship />
       <CTA />
     </SiteLayout>

@@ -15,7 +15,7 @@ const fadeUp = {
 
 export function CTA() {
   return (
-    <section className="relative py-32 sm:py-48 border-t border-neutral-900/30 bg-[#060606] flex justify-center overflow-hidden">
+    <section className="relative py-32 sm:py-48 border-t border-ink bg-ink text-paper flex justify-center overflow-hidden">
       <motion.div
         initial="hidden"
         whileInView="visible"
@@ -25,50 +25,51 @@ export function CTA() {
       >
         <motion.p
           variants={fadeUp}
-          className="text-xs font-mono uppercase tracking-widest text-neutral-500 mb-6"
+          className="mb-6 font-mono text-xs uppercase tracking-widest text-paper/50"
         >
-          v1.0.2
+          Nori → Haru
         </motion.p>
 
         <motion.h2
           variants={fadeUp}
-          className="text-4xl md:text-5xl lg:text-6xl font-medium text-[#E4E4E7] tracking-tight mb-8"
+          className="mb-8 text-4xl font-medium tracking-tight text-paper md:text-5xl lg:text-6xl"
         >
-          Built for developers
+          Build the next
           <br />
-          who live in the terminal.
+          chapter with us.
         </motion.h2>
 
         <motion.p
           variants={fadeUp}
-          className="mt-4 text-lg sm:text-xl font-normal text-[#71717A] max-w-lg mx-auto leading-relaxed mb-12"
+          className="mx-auto mb-12 mt-4 max-w-lg text-lg font-normal leading-relaxed text-paper/60 sm:text-xl"
         >
-          Join the preview, grab the build for your platform, and help shape what Nori becomes next.
+          Haru is in active development. Try Nori's preview today, or tell us what your workflow
+          needs next.
         </motion.p>
 
         <motion.div
           variants={fadeUp}
           className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4"
         >
-          <Link to="/download">
+          <Link to="/feedback">
             <motion.button
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               transition={springStiff}
-              className="px-8 py-3.5 rounded-xl bg-neutral-200 text-[#09090B] font-medium text-sm flex items-center gap-2 hover:bg-white transition-colors"
+              className="flex items-center gap-2 rounded-none bg-cobalt px-8 py-3.5 text-sm font-medium text-white transition-colors hover:bg-[#1738e8]"
             >
-              Download Nori <ArrowRight size={16} strokeWidth={2} />
+              Join the preview <ArrowRight size={16} strokeWidth={2} />
             </motion.button>
           </Link>
 
-          <Link to="/feedback">
+          <Link to="/download">
             <motion.button
-              whileHover={{ scale: 1.02, backgroundColor: "#18181B" }}
+              whileHover={{ scale: 1.02, backgroundColor: "rgba(243,243,238,0.10)" }}
               whileTap={{ scale: 0.98 }}
               transition={springStiff}
-              className="px-8 py-3.5 rounded-xl bg-[#121214] text-neutral-300 font-medium text-sm shadow-[inset_0_1px_0_0_rgba(255,255,255,0.02)] border border-neutral-800/30 hover:border-neutral-700 hover:text-white transition-all"
+              className="rounded-none border border-paper/25 bg-transparent px-8 py-3.5 text-sm font-medium text-paper transition-colors hover:bg-paper/10"
             >
-              Send feedback
+              Download Nori
             </motion.button>
           </Link>
         </motion.div>

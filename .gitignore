@@ -35,3 +35,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local UI review screenshots (not part of the site)
+public/review/

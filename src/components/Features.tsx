@@ -1,98 +1,117 @@
 import { useEffect, useRef, useState } from "react";
-import { Terminal, Container, GitBranch, Globe, Shell, Gauge, Palette, Bot, X } from "lucide-react";
+import {
+  Bot,
+  Brain,
+  Code2,
+  GitPullRequest,
+  PanelsTopLeft,
+  Plug,
+  Server,
+  Terminal,
+  X,
+  type LucideIcon,
+} from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion, AnimatePresence } from "framer-motion";
 
 if (typeof window !== "undefined") gsap.registerPlugin(ScrollTrigger);
 
-const features = [
+type Feature = {
+  icon: LucideIcon;
+  title: string;
+  desc: string;
+  details: string[];
+  comingSoon?: boolean;
+};
+
+const features: Feature[] = [
+  {
+    icon: Bot,
+    title: "Agent runtime",
+    desc: "A pure Rust harness owns the turn: it plans, calls tools, checks its own work, and stops with evidence instead of a guess.",
+    details: [
+      "A pure Rust harness with no external agent runtime underneath",
+      "Steering, approvals, and cancellation while a turn is in flight",
+      "Token, time, and tool budgets that fail visibly instead of silently",
+      "Every run leaves a durable thread, run, and checkpoint trail",
+    ],
+  },
+  {
+    icon: PanelsTopLeft,
+    title: "Agent window",
+    desc: "The agent is the primary surface. Start a thread, watch the run, and keep the whole task in one place.",
+    details: [
+      "Threads group follow-up runs without losing the original context",
+      "A live queue for fresh tasks, steers, and background continuations",
+      "Run status, changed files, checkpoints, and review in the same window",
+      "Open the IDE when you need it, not because the agent needs a sidebar",
+    ],
+  },
+  {
+    icon: Code2,
+    title: "Editor and language intelligence",
+    desc: "Monaco, LSP diagnostics, definitions, references, and refactors share the same project as the agent.",
+    details: [
+      "Diagnostics after edits, not just in the editor you happen to have open",
+      "TypeScript, Rust, Python, Go, Java, and more through managed LSP servers",
+      "Hover, go-to-definition, find references, and document symbols",
+      "The agent uses the same language intelligence you do",
+    ],
+  },
   {
     icon: Terminal,
     title: "Terminal",
-    desc: "A clean, responsive terminal surface with GPU-backed rendering, smooth scrollback, and zero input lag.",
+    desc: "A native terminal with real PTY sessions, multiple shells, and background jobs that keep running.",
     details: [
-      "GPU-accelerated rendering for smooth scrolling at any speed",
-      "True color support with full VT100 / xterm-256color compliance",
-      "Zero-latency input with async tokio-backed PTY communication",
-      "Interactive tool support: vim, htop, npm init, and more",
+      "bash, zsh, fish, PowerShell, and custom shells",
+      "Foreground commands yield to a steer instead of blocking the run",
+      "Background jobs stream to a log and wake the agent when they finish",
+      "The terminal Nori built, now one pane of a larger workspace",
     ],
   },
   {
-    icon: Container,
-    title: "Docker",
-    desc: "See containers, images, and compose stacks at a glance. Start, stop, and inspect without leaving your shell.",
+    icon: GitPullRequest,
+    title: "Review and worktrees",
+    desc: "Work happens in an isolated checkout, with checkpoints, diffs, and a merge path back to your branch.",
     details: [
-      "Auto-detects Docker compose manifests and running containers",
-      "Start, stop, restart containers with a single action",
-      "Live colorized container logs streamed in real time",
-      "Shell into running containers without leaving Nori",
+      "One worktree per thread, so parallel work cannot collide",
+      "Pre-edit checkpoints built from git trees, not stash entries",
+      "Review the full diff, run the checks, then merge or rebase back",
+      "PR descriptions and review notes built from the actual change",
     ],
   },
   {
-    icon: GitBranch,
-    title: "Git",
-    desc: "Live branch state, staged file counts, and visual commit graphs baked into the prompt line.",
+    icon: Brain,
+    title: "Project memory",
+    desc: "Vanta keeps code-aware memory and notes attached to the repository, so the next run starts with context.",
     details: [
-      "Live branch state and staged / modified file indicators",
-      "Visual commit graph with interactive branch history",
-      "Stage, unstage, commit, push, pull, and stash management",
-      "Async file-watcher updates Git index in under 2ms",
+      "Scoped memory with provenance, file links, and soft retraction",
+      "Notes that live in the database and export to .vanta/notes",
+      "Lexical recall over decisions, plans, and code knowledge",
+      "Memory stays with the project, not inside one conversation",
     ],
   },
   {
-    icon: Globe,
-    title: "SSH",
-    desc: "First-class remote sessions with state preservation, latency readouts, and integrated key management.",
+    icon: Plug,
+    title: "Model providers",
+    desc: "Bring the model you trust. Haru connects to the provider and model that fit the task, not the other way around.",
     details: [
-      "Persistent remote sessions with state preservation across restarts",
-      "Real-time latency readouts for each connection",
-      "Integrated SSH key management (add, remove, list)",
-      "Quick-connect to saved hosts from a declarative menu",
+      "OpenAI, Anthropic, Google, DeepSeek, OpenCode Go, and custom endpoints",
+      "Per-thread provider and model, with encrypted credentials",
+      "Fallbacks and retries that are typed, visible, and cancelable",
+      "Switch models without changing the workspace or losing the thread",
     ],
   },
   {
-    icon: Shell,
-    title: "Multi shell selection",
-    desc: "Switch between bash, zsh, fish, PowerShell, and custom shells from a single menu.",
+    icon: Server,
+    title: "Remote and CLI",
+    desc: "The same harness runs beyond the desktop: over an authenticated loopback API, SSH, or a headless server.",
     details: [
-      "Support for bash, zsh, fish, PowerShell, and custom shells",
-      "Each session maintains its own independent shell context",
-      "Declarative menu for quick shell switching",
-      "Per-shell configuration and environment preservation",
-    ],
-  },
-  {
-    icon: Gauge,
-    title: "Resource management",
-    desc: "Per-session CPU, memory, and I/O telemetry so you know exactly what your tools are costing you.",
-    details: [
-      "Per-session CPU, memory, and I/O usage monitoring",
-      "Real-time telemetry with minimal performance overhead",
-      "Identify resource-heavy processes instantly",
-      "Historical metrics for trend analysis",
-    ],
-  },
-  {
-    icon: Palette,
-    title: "Custom themes",
-    desc: "Tune backgrounds, opacity, blur, and accent colors to match your workspace mood.",
-    details: [
-      "Fully customizable color palettes via TOML config files",
-      "Adjust background opacity, blur, and accent colors",
-      "Pre-built themes: Jade, Ocean, Dracula, Nord, Gruvbox",
-      "Hot-reload on settings changes — no restart needed",
-    ],
-  },
-  {
-    icon: Bot,
-    title: "Agentic mode",
-    desc: "Manage Git workflows and Docker operations through natural-language instructions. Create repos, handle PRs, build images, diagnose errors — no code changes.",
-    details: [
-      "Create repositories, manage pull requests, and switch branches via natural language",
-      "Build Docker images, inspect errors, and manage containers through plain instructions",
-      "Agent handles actions and automation — not code changes",
-      "A separate product (Harness) on the same Rust platform will focus on AI code assistance",
+      "Remote console and PWA for a run you started on the desktop",
+      "SSH profiles with pinned host keys and encrypted credentials",
+      "A terminal CLI that drives the same loop, not a second runtime",
+      "A headless deployment path for PR and bug agents",
     ],
   },
 ];
@@ -109,7 +128,7 @@ export function Features() {
       if (items) {
         gsap.fromTo(
           items,
-          { opacity: 0, y: 24 },
+          { y: 24 },
           {
             opacity: 1,
             y: 0,
@@ -159,10 +178,11 @@ export function Features() {
             Features
           </p>
           <h2 className="reveal text-3xl md:text-5xl font-medium tracking-[-0.035em] text-balance text-foreground leading-[1.05]">
-            One terminal. Every workflow.
+            One workspace. The whole loop.
           </h2>
           <p className="reveal mt-5 text-muted-foreground leading-relaxed max-w-lg text-base">
-            Nori combines the tools you already use into a single, fast surface.
+            Haru connects every surface a change passes through, so context doesn't get lost between
+            them.
           </p>
         </div>
 
@@ -207,7 +227,7 @@ export function Features() {
               </button>
 
               <div className="flex items-center gap-4 mb-8">
-                <div className="size-12 rounded-xl border border-border bg-muted grid place-items-center shrink-0">
+                <div className="size-12 rounded-none border border-border bg-muted grid place-items-center shrink-0">
                   <selected.icon className="size-6 text-foreground" />
                 </div>
                 <div>
@@ -216,7 +236,7 @@ export function Features() {
                       {selected.title}
                     </h2>
                     {selected.comingSoon && (
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider text-purple-300 bg-purple-500/10 border border-purple-500/20">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider text-cobalt bg-cobalt/10 border border-cobalt/20">
                         Coming soon
                       </span>
                     )}
@@ -275,7 +295,7 @@ function FeatureRow({
     });
 
     gsap.to(glow, {
-      background: `radial-gradient(400px circle at ${x * 100}% ${y * 100}%, rgba(255, 255, 255, 0.06), transparent 60%)`,
+      background: `radial-gradient(400px circle at ${x * 100}% ${y * 100}%, rgba(36, 71, 255, 0.08), transparent 60%)`,
       duration: 0.3,
     });
   };
@@ -302,20 +322,20 @@ function FeatureRow({
       className={`feat-row group relative py-8 sm:py-10 border-b border-border first:border-t cursor-pointer transition-all duration-500 will-change-transform ${
         focused ? "bg-muted/30" : ""
       }`}
-      style={{ opacity: 0, transformStyle: "preserve-3d" }}
+      style={{ transformStyle: "preserve-3d" }}
     >
       <div ref={glowRef} aria-hidden className="absolute inset-0 pointer-events-none" />
 
       <div className="flex items-start gap-5 sm:gap-8 relative">
-        <span className="hidden sm:block text-xs font-mono text-muted-foreground/40 pt-1 w-8 shrink-0">
+        <span className="hidden w-8 shrink-0 pt-1 font-mono text-xs text-foreground/30 sm:block">
           {String(index + 1).padStart(2, "0")}
         </span>
 
         <div
-          className={`p-2.5 rounded-xl border transition-all duration-300 shrink-0 ${
+          className={`p-2.5 rounded-none border transition-all duration-300 shrink-0 ${
             focused
               ? "border-border-strong bg-muted text-foreground"
-              : "border-border bg-muted/50 text-muted-foreground"
+              : "border-border bg-muted/50 text-foreground/60"
           }`}
         >
           <Icon size={20} strokeWidth={1.5} />
@@ -323,21 +343,19 @@ function FeatureRow({
 
         <div className="flex-1 min-w-0">
           <div className="flex flex-wrap items-center gap-3 mb-2">
-            <h3 className="text-lg sm:text-xl font-medium tracking-tight text-foreground/90 group-hover:text-foreground transition-colors">
+            <h3 className="text-xl font-semibold tracking-tight text-foreground transition-colors group-hover:text-cobalt sm:text-2xl">
               {feature.title}
             </h3>
             {feature.comingSoon && (
-              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider text-purple-300 bg-purple-500/10 border border-purple-500/20">
+              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider text-cobalt bg-cobalt/10 border border-cobalt/20">
                 Coming soon
               </span>
             )}
-            <span className="ml-auto text-[11px] font-mono text-muted-foreground/30 group-hover:text-muted-foreground/60 transition-colors">
+            <span className="ml-auto font-mono text-[11px] text-foreground/30 transition-colors group-hover:text-cobalt">
               View details &rarr;
             </span>
           </div>
-          <p className="text-base text-muted-foreground leading-relaxed max-w-2xl">
-            {feature.desc}
-          </p>
+          <p className="max-w-2xl text-base leading-relaxed text-foreground/65">{feature.desc}</p>
         </div>
       </div>
     </div>
