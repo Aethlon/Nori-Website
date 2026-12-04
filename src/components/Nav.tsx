@@ -62,7 +62,7 @@ export function Nav({ showThemeToggle = true }: { showThemeToggle?: boolean }) {
         }`}
       />
 
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12">
         <div className="flex items-center justify-between h-[64px]">
           {/* Brand */}
           <Link to="/" className="flex items-center gap-2.5">
@@ -130,7 +130,7 @@ export function Nav({ showThemeToggle = true }: { showThemeToggle?: boolean }) {
             transition={{ type: "spring", stiffness: 400, damping: 30 }}
             className="md:hidden bg-background border-b border-border"
           >
-            <nav className="mx-auto max-w-6xl px-5 py-4 flex flex-col gap-1">
+            <nav className="mx-auto max-w-[1600px] px-5 py-4 flex flex-col gap-1">
               {navItems.map((item) => {
                 const active =
                   item.href.startsWith("/") &&

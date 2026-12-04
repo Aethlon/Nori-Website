@@ -21,30 +21,30 @@ export function CTA() {
         whileInView="visible"
         viewport={{ once: true, margin: "-100px" }}
         variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
-        className="relative mx-auto max-w-3xl px-5 sm:px-6 text-center z-10"
+        className="relative mx-auto max-w-3xl px-5 sm:px-8 lg:px-12 text-center z-10"
       >
         <motion.p
           variants={fadeUp}
           className="mb-6 font-mono text-xs uppercase tracking-widest text-paper/50"
         >
-          Nori → Haru
+          Launching soon
         </motion.p>
 
         <motion.h2
           variants={fadeUp}
           className="mb-8 text-4xl font-medium tracking-tight text-paper md:text-5xl lg:text-6xl"
         >
-          Build the next
+          The next chapter
           <br />
-          chapter with us.
+          is almost here.
         </motion.h2>
 
         <motion.p
           variants={fadeUp}
           className="mx-auto mb-12 mt-4 max-w-lg text-lg font-normal leading-relaxed text-paper/60 sm:text-xl"
         >
-          Haru is in active development. Try Nori's preview today, or tell us what your workflow
-          needs next.
+          Haru is in active development. Join the preview and we will tell you when the next surface
+          is ready.
         </motion.p>
 
         <motion.div

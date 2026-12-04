@@ -31,7 +31,7 @@ export function Vision() {
         }}
       />
 
-      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-6">
+      <div className="relative z-10 mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12">
         <div className="grid gap-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-muted-foreground">

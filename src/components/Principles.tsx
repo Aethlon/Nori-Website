@@ -24,7 +24,7 @@ const principles = [
 export function Principles() {
   return (
     <section id="product" className="relative scroll-mt-24 py-28 sm:py-36">
-      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+      <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12">
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-muted-foreground">

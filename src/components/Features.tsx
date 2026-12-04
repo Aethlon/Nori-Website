@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   Bot,
   Brain,
@@ -8,21 +9,14 @@ import {
   Plug,
   Server,
   Terminal,
-  X,
   type LucideIcon,
 } from "lucide-react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { motion, AnimatePresence } from "framer-motion";
-
-if (typeof window !== "undefined") gsap.registerPlugin(ScrollTrigger);
 
 type Feature = {
   icon: LucideIcon;
   title: string;
   desc: string;
   details: string[];
-  comingSoon?: boolean;
 };
 
 const features: Feature[] = [
@@ -116,248 +110,218 @@ const features: Feature[] = [
   },
 ];
 
+const swap = {
+  initial: { opacity: 0, y: 22 },
+  animate: { opacity: 1, y: 0 },
+  exit: { opacity: 0, y: -16 },
+  transition: { duration: 0.38, ease: [0.16, 1, 0.3, 1] as const },
+};
+
 export function Features() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const listRef = useRef<HTMLDivElement>(null);
-  const [selected, setSelected] = useState<(typeof features)[0] | null>(null);
+  const [active, setActive] = useState(0);
+  const activeRef = useRef(0);
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const reducedMotion = useReducedMotion();
 
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const ctx = gsap.context(() => {
-      const items = listRef.current?.querySelectorAll(".feat-row");
-      if (items) {
-        gsap.fromTo(
-          items,
-          { y: 24 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.7,
-            stagger: 0.06,
-            ease: "expo.out",
-            scrollTrigger: {
-              trigger: listRef.current,
-              start: "top 82%",
-              once: true,
-            },
-          },
-        );
-      }
-    }, sectionRef);
-    return () => ctx.revert();
-  }, []);
-
-  useEffect(() => {
-    if (selected) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [selected]);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSelected(null);
-    };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, []);
-
-  return (
-    <section
-      ref={sectionRef}
-      id="features"
-      className="relative py-28 sm:py-36 border-t border-border"
-    >
-      <div className="mx-auto max-w-5xl px-5 sm:px-6">
-        <div className="max-w-2xl select-none mb-16 sm:mb-24">
-          <p className="reveal text-xs font-mono uppercase tracking-[0.22em] text-muted-foreground mb-4">
-            Features
-          </p>
-          <h2 className="reveal text-3xl md:text-5xl font-medium tracking-[-0.035em] text-balance text-foreground leading-[1.05]">
-            One workspace. The whole loop.
-          </h2>
-          <p className="reveal mt-5 text-muted-foreground leading-relaxed max-w-lg text-base">
-            Haru connects every surface a change passes through, so context doesn't get lost between
-            them.
-          </p>
-        </div>
-
-        <div ref={listRef} className="flex flex-col">
-          {features.map((feature, index) => (
-            <FeatureRow
-              key={feature.title}
-              feature={feature}
-              index={index}
-              onSelect={() => setSelected(feature)}
-            />
-          ))}
-        </div>
-      </div>
-
-      <AnimatePresence>
-        {selected && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto"
-          >
-            <div
-              className="absolute inset-0 bg-black/80 backdrop-blur-md"
-              onClick={() => setSelected(null)}
-            />
-
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 40 }}
-              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className="relative w-full max-w-2xl mx-auto mt-24 mb-24 px-6"
-            >
-              <button
-                onClick={() => setSelected(null)}
-                className="fixed top-6 right-6 size-10 rounded-full border border-border bg-background/80 backdrop-blur grid place-items-center text-muted-foreground hover:text-foreground hover:border-border-strong transition-colors z-10"
-              >
-                <X size={16} strokeWidth={1.5} />
-              </button>
-
-              <div className="flex items-center gap-4 mb-8">
-                <div className="size-12 rounded-none border border-border bg-muted grid place-items-center shrink-0">
-                  <selected.icon className="size-6 text-foreground" />
-                </div>
-                <div>
-                  <div className="flex items-center gap-3">
-                    <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.03em] text-foreground">
-                      {selected.title}
-                    </h2>
-                    {selected.comingSoon && (
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider text-cobalt bg-cobalt/10 border border-cobalt/20">
-                        Coming soon
-                      </span>
-                    )}
-                  </div>
-                </div>
-              </div>
-
-              <p className="text-lg text-muted-foreground leading-relaxed mb-12 max-w-xl">
-                {selected.desc}
-              </p>
-
-              <div className="space-y-0 border-t border-border">
-                {selected.details.map((detail, i) => (
-                  <div key={i} className="py-5 border-b border-border flex items-start gap-4">
-                    <span className="text-sm text-muted-foreground/40 font-mono w-6 shrink-0">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className="text-base text-foreground/85 leading-relaxed">{detail}</span>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </section>
+  const goTo = useCallback(
+    (index: number) => {
+      const track = trackRef.current;
+      if (!track) return;
+      const total = track.offsetHeight - window.innerHeight;
+      const top = track.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({
+        top: top + ((index + 0.08) / features.length) * total,
+        behavior: reducedMotion ? "auto" : "smooth",
+      });
+    },
+    [reducedMotion],
   );
-}
 
-function FeatureRow({
-  feature,
-  index,
-  onSelect,
-}: {
-  feature: (typeof features)[0];
-  index: number;
-  onSelect: () => void;
-}) {
-  const rowRef = useRef<HTMLDivElement>(null);
-  const glowRef = useRef<HTMLDivElement>(null);
-  const [focused, setFocused] = useState(false);
+  useEffect(() => {
+    const onScroll = () => {
+      const track = trackRef.current;
+      if (!track) return;
+      const rect = track.getBoundingClientRect();
+      const total = rect.height - window.innerHeight;
+      if (total <= 0) return;
+      const progress = Math.min(1, Math.max(0, -rect.top / total));
+      const next = Math.min(features.length - 1, Math.floor(progress * features.length));
+      if (next !== activeRef.current) {
+        activeRef.current = next;
+        setActive(next);
+      }
+    };
 
-  const onMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const row = rowRef.current!;
-    const glow = glowRef.current!;
-    const rect = row.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width;
-    const y = (e.clientY - rect.top) / rect.height;
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
 
-    gsap.to(row, {
-      rotateX: (y - 0.5) * -4,
-      rotateY: (x - 0.5) * 4,
-      duration: 0.4,
-      ease: "power2.out",
-      transformPerspective: 800,
-    });
-
-    gsap.to(glow, {
-      background: `radial-gradient(400px circle at ${x * 100}% ${y * 100}%, rgba(36, 71, 255, 0.08), transparent 60%)`,
-      duration: 0.3,
-    });
-  };
-
-  const onMouseLeave = () => {
-    setFocused(false);
-    gsap.to(rowRef.current, {
-      rotateX: 0,
-      rotateY: 0,
-      duration: 0.6,
-      ease: "elastic.out(1, 0.5)",
-    });
-    gsap.to(glowRef.current, { background: "none", duration: 0.5 });
-  };
-  const Icon = feature.icon;
+  const selected = features[active];
+  const SelectedIcon = selected.icon;
 
   return (
-    <div
-      ref={rowRef}
-      onMouseMove={onMouseMove}
-      onMouseLeave={onMouseLeave}
-      onMouseEnter={() => setFocused(true)}
-      onClick={onSelect}
-      className={`feat-row group relative py-8 sm:py-10 border-b border-border first:border-t cursor-pointer transition-all duration-500 will-change-transform ${
-        focused ? "bg-muted/30" : ""
-      }`}
-      style={{ transformStyle: "preserve-3d" }}
-    >
-      <div ref={glowRef} aria-hidden className="absolute inset-0 pointer-events-none" />
-
-      <div className="flex items-start gap-5 sm:gap-8 relative">
-        <span className="hidden w-8 shrink-0 pt-1 font-mono text-xs text-foreground/30 sm:block">
-          {String(index + 1).padStart(2, "0")}
-        </span>
-
-        <div
-          className={`p-2.5 rounded-none border transition-all duration-300 shrink-0 ${
-            focused
-              ? "border-border-strong bg-muted text-foreground"
-              : "border-border bg-muted/50 text-foreground/60"
-          }`}
-        >
-          <Icon size={20} strokeWidth={1.5} />
-        </div>
-
-        <div className="flex-1 min-w-0">
-          <div className="flex flex-wrap items-center gap-3 mb-2">
-            <h3 className="text-xl font-semibold tracking-tight text-foreground transition-colors group-hover:text-cobalt sm:text-2xl">
-              {feature.title}
-            </h3>
-            {feature.comingSoon && (
-              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider text-cobalt bg-cobalt/10 border border-cobalt/20">
-                Coming soon
-              </span>
-            )}
-            <span className="ml-auto font-mono text-[11px] text-foreground/30 transition-colors group-hover:text-cobalt">
-              View details &rarr;
-            </span>
+    <section id="features" className="relative scroll-mt-24 border-t border-border py-24 sm:py-32">
+      <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12">
+        <div className="grid gap-8 border-b border-border pb-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-16">
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-muted-foreground">
+              Capabilities
+            </p>
+            <h2 className="mt-4 text-4xl font-medium leading-[1.02] tracking-[-0.045em] text-balance text-foreground sm:text-5xl lg:text-6xl">
+              One workspace.
+              <br />
+              The whole loop.
+            </h2>
           </div>
-          <p className="max-w-2xl text-base leading-relaxed text-foreground/65">{feature.desc}</p>
+          <p className="max-w-md text-[15px] leading-relaxed text-muted-foreground lg:ml-auto">
+            Haru connects every surface a change passes through, so context doesn&apos;t get lost
+            between them. Scroll to move through the loop.
+          </p>
         </div>
       </div>
-    </div>
+
+      {/* Pinned walkthrough: the left title and right explanation swap as the
+          reader scrolls through the track. */}
+      <div
+        ref={trackRef}
+        className="relative mt-2 hidden lg:block"
+        style={{ height: `${features.length * 72}vh` }}
+      >
+        <div className="sticky top-0 flex h-screen items-center">
+          <div className="mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-12">
+            <div className="grid grid-cols-[0.92fr_1.08fr] items-center gap-16 xl:gap-24">
+              <div className="min-w-0">
+                <div className="flex items-center gap-4 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                  <span className="text-cobalt">{String(active + 1).padStart(2, "0")}</span>
+                  <span className="h-px w-10 bg-ink/15" />
+                  <span>08</span>
+                </div>
+
+                <div className="relative mt-6 min-h-[3.2em]">
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.h3
+                      key={selected.title}
+                      {...swap}
+                      className="max-w-xl text-[clamp(2.6rem,4.4vw,4.4rem)] font-medium leading-[0.98] tracking-[-0.05em] text-ink"
+                    >
+                      {selected.title}
+                    </motion.h3>
+                  </AnimatePresence>
+                </div>
+
+                <nav className="mt-10 max-w-md border-t border-ink/10">
+                  {features.map((feature, index) => (
+                    <button
+                      key={feature.title}
+                      type="button"
+                      onClick={() => goTo(index)}
+                      className={`group flex w-full items-center gap-4 border-b border-ink/10 py-2.5 text-left transition-colors ${
+                        index === active ? "text-cobalt" : "text-muted-foreground hover:text-ink"
+                      }`}
+                    >
+                      <span className="w-5 font-mono text-[9px] tracking-[0.1em] opacity-60">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span className="text-[12.5px] leading-none">{feature.title}</span>
+                      <span
+                        className={`ml-auto h-px transition-all duration-300 ${
+                          index === active ? "w-10 bg-cobalt" : "w-3 bg-ink/15 group-hover:w-6"
+                        }`}
+                      />
+                    </button>
+                  ))}
+                </nav>
+              </div>
+
+              <div className="relative isolate min-w-0">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div key={selected.title} {...swap}>
+                    <div className="flex items-center justify-between border-b border-ink/10 pb-5">
+                      <span className="grid size-12 place-items-center border border-ink/15 bg-white">
+                        <SelectedIcon className="size-5 text-ink" strokeWidth={1.4} />
+                      </span>
+                      <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-cobalt">
+                        capability {String(active + 1).padStart(2, "0")}
+                      </span>
+                    </div>
+
+                    <p className="mt-8 max-w-2xl text-[clamp(1.1rem,1.6vw,1.45rem)] font-normal leading-[1.5] tracking-[-0.01em] text-ink/80">
+                      {selected.desc}
+                    </p>
+
+                    <ul className="mt-10 grid gap-x-10 gap-y-4 sm:grid-cols-2">
+                      {selected.details.map((detail) => (
+                        <li
+                          key={detail}
+                          className="flex gap-3 border-t border-ink/10 pt-3 text-[13px] leading-relaxed text-ink/65"
+                        >
+                          <span className="mt-[7px] size-1 shrink-0 bg-cobalt" aria-hidden />
+                          {detail}
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="mt-12 flex items-center gap-3 font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground/50">
+                      <span className="h-px flex-1 bg-ink/10" />
+                      scroll to continue
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute -right-6 -top-16 -z-10 select-none text-[10rem] font-semibold leading-none tracking-[-0.06em] text-ink/[0.03] xl:text-[12rem]"
+                >
+                  {String(active + 1).padStart(2, "0")}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Stacked fallback below the pinned breakpoint. */}
+      <div className="mx-auto mt-12 max-w-[1600px] px-5 sm:px-8 lg:hidden">
+        <div className="flex flex-col">
+          {features.map((feature, index) => {
+            const Icon = feature.icon;
+            return (
+              <article key={feature.title} className="border-b border-border py-10 last:border-b-0">
+                <div className="flex items-center justify-between gap-4">
+                  <span className="grid size-11 place-items-center border border-border bg-card">
+                    <Icon className="size-5 text-ink" strokeWidth={1.4} />
+                  </span>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+                    {String(index + 1).padStart(2, "0")} / 08
+                  </span>
+                </div>
+                <h3 className="mt-6 text-2xl font-semibold tracking-[-0.03em] text-ink">
+                  {feature.title}
+                </h3>
+                <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
+                  {feature.desc}
+                </p>
+                <ul className="mt-6 grid gap-3">
+                  {feature.details.map((detail) => (
+                    <li
+                      key={detail}
+                      className="flex gap-2.5 border-t border-border pt-2.5 text-[13px] leading-relaxed text-ink/70"
+                    >
+                      <span className="mt-2 size-1 shrink-0 bg-cobalt" aria-hidden />
+                      {detail}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
   );
 }

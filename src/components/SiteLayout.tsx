@@ -53,7 +53,7 @@ export function SiteLayout({
   return (
     <div
       ref={mainRef}
-      className={`relative min-h-screen overflow-x-hidden bg-background text-foreground antialiased selection:bg-muted-foreground/30 selection:text-background ${forceDark ? "force-dark" : ""} ${landingLight ? "landing-light" : ""}`}
+      className={`relative min-h-screen overflow-x-clip bg-background text-foreground antialiased selection:bg-muted-foreground/30 selection:text-background ${forceDark ? "force-dark" : ""} ${landingLight ? "landing-light" : ""}`}
     >
       {/* The app and docs keep the grid backdrop; the light landing page is
           intentionally paper-clean. */}

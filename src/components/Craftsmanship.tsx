@@ -61,7 +61,7 @@ export function Craftsmanship() {
       id="foundation"
       className="relative scroll-mt-24 border-t border-border bg-background py-28 sm:py-36"
     >
-      <div className="mx-auto max-w-5xl px-5 sm:px-6">
+      <div className="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12">
         <div className="mb-16 max-w-2xl select-none sm:mb-20">
           <p className="reveal mb-4 font-mono text-xs uppercase tracking-[0.22em] text-muted-foreground">
             Built on Nori

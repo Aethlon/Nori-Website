@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { ArrowRight, Check } from "lucide-react";
 import { AgentRunPreview } from "./AgentRunPreview";
-import { PixelDivider, PixelMark } from "./PixelMark";
+import { PixelDivider } from "./PixelMark";
 
 const springStiff = {
   type: "spring" as const,
@@ -41,15 +41,14 @@ export function Hero() {
 
       <PixelDivider className="absolute inset-x-0 bottom-0 z-[1] h-8 justify-center opacity-50" />
 
-      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-6">
-        <div className="grid items-center gap-16 xl:grid-cols-[1.05fr_0.95fr] xl:gap-14">
-          <div className="min-w-0 text-center xl:text-left">
-            <motion.div variants={fadeUp} className="mb-8 flex justify-center xl:justify-start">
+      <div className="relative z-10 mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12">
+        <div className="grid items-center gap-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 xl:gap-14">
+          <div className="min-w-0 text-center lg:text-left">
+            <motion.div variants={fadeUp} className="mb-8 flex justify-center lg:justify-start">
               <a
                 href="#thesis"
                 className="group inline-flex items-center gap-2 rounded-full border border-cobalt/30 bg-cobalt/[0.06] px-3 py-1.5 transition-colors hover:border-cobalt/60 hover:bg-cobalt/[0.1]"
               >
-                <PixelMark size={10} className="text-cobalt" />
                 <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-cobalt">
                   Nori → Haru
                 </span>
@@ -76,7 +75,7 @@ export function Hero() {
 
             <motion.p
               variants={fadeUp}
-              className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl xl:mx-0"
+              className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl lg:mx-0"
             >
               Haru is a local-first workspace where a native coding agent plans, edits, tests, and
               reviews with you.
@@ -84,7 +83,7 @@ export function Hero() {
 
             <motion.p
               variants={fadeUp}
-              className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-muted-foreground xl:mx-0"
+              className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-muted-foreground lg:mx-0"
             >
               Built on Nori's Rust core: a pure Rust harness, with the editor, terminal, git,
               browser, and project memory in the same workspace as the agent.
@@ -92,7 +91,7 @@ export function Hero() {
 
             <motion.div
               variants={fadeUp}
-              className="mt-9 flex flex-wrap items-center justify-center gap-3 xl:justify-start"
+              className="mt-9 flex flex-wrap items-center justify-center gap-3 lg:justify-start"
             >
               <Link to="/feedback">
                 <motion.button
@@ -118,7 +117,7 @@ export function Hero() {
 
             <motion.ul
               variants={fadeUp}
-              className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 xl:justify-start"
+              className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 lg:justify-start"
             >
               {proof.map((item) => (
                 <li
@@ -141,7 +140,7 @@ export function Hero() {
 
           <motion.div
             variants={fadeUp}
-            className="relative mx-auto w-full min-w-0 max-w-[520px] xl:max-w-none"
+            className="relative mx-auto w-full min-w-0 max-w-[520px] lg:max-w-none"
           >
             <div aria-hidden className="absolute inset-0 translate-x-3 translate-y-3 bg-cobalt" />
             <div className="relative">
