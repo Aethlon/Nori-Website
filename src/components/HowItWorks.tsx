@@ -1,53 +1,153 @@
-const nodes = [
+import { ArrowRight, Check, GitBranch, Layers, Send, ShieldCheck } from "lucide-react";
+
+const steps = [
   {
     number: "01",
     tag: "intent",
     title: "Say what should be true",
-    body: "Attach the error, the file, or the screenshot. State the outcome, not the steps.",
-    position: "left-[1%] top-[26%]",
+    copy: "Attach the error, file, or screenshot. State the outcome, not the steps.",
+    surface: (
+      <div className="rounded-xl border border-ink/10 bg-white p-3">
+        <div className="flex items-center justify-between gap-2">
+          <span className="font-mono text-[8.5px] uppercase tracking-[0.12em] text-muted-foreground/55">
+            new session
+          </span>
+          <span className="flex items-center gap-1 rounded-full bg-cobalt/[0.07] px-2 py-0.5 font-mono text-[8px] uppercase tracking-[0.1em] text-cobalt">
+            <span className="size-1 rounded-full bg-cobalt" />
+            preview
+          </span>
+        </div>
+        <p className="mt-3 text-[11.5px] leading-relaxed text-ink/75">
+          Add retry with backoff to the webhook sender. Keep the existing signature.
+        </p>
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {["@ sender.ts", "# issue", "screenshot"].map((chip) => (
+            <span
+              key={chip}
+              className="rounded-md border border-ink/10 bg-paper/70 px-1.5 py-1 font-mono text-[8px] text-muted-foreground/70"
+            >
+              {chip}
+            </span>
+          ))}
+        </div>
+        <div className="mt-3 flex items-center justify-between border-t border-ink/10 pt-2">
+          <span className="font-mono text-[8px] uppercase tracking-[0.1em] text-muted-foreground/45">
+            plan · work
+          </span>
+          <span className="grid size-5 place-items-center rounded bg-cobalt text-white">
+            <Send size={9} strokeWidth={1.8} />
+          </span>
+        </div>
+      </div>
+    ),
   },
   {
     number: "02",
-    tag: "read",
-    title: "The agent reads first",
-    body: "It follows the failing path through the code and chooses a route before editing.",
-    position: "left-[27%] top-[3%]",
+    tag: "run",
+    title: "The agent works the turn",
+    copy: "It reads the failing path, chooses a route, edits, and runs the checks. You can steer or queue the next request.",
+    surface: (
+      <div className="overflow-hidden rounded-xl border border-white/10 bg-[#08080B]">
+        {[
+          ["Planned", "read sender.ts and its tests"],
+          ["Read", "src/webhooks/sender.ts"],
+          ["Edited", "src/webhooks/sender.ts"],
+        ].map(([label, detail]) => (
+          <div
+            key={label}
+            className="flex items-start gap-2 border-b border-white/[0.06] px-2.5 py-2 last:border-b-0"
+          >
+            <span className="mt-0.5 size-1.5 shrink-0 rounded-full bg-cobalt-bright/80" />
+            <div className="min-w-0">
+              <p className="text-[9.5px] text-white/65">{label}</p>
+              <p className="mt-0.5 truncate font-mono text-[8px] text-white/30">{detail}</p>
+            </div>
+          </div>
+        ))}
+        <div className="flex items-center gap-2 px-2.5 py-2 text-[8.5px] uppercase tracking-[0.1em] text-white/30">
+          <span className="text-cobalt-bright/80">steer</span>
+          <span>queue</span>
+          <span className="ml-auto">14k / 200k</span>
+        </div>
+      </div>
+    ),
   },
   {
     number: "03",
     tag: "isolate",
-    title: "Work stays isolated",
-    body: "The change lands in its own checkout, with a live diff and a checkpoint.",
-    position: "left-[53%] top-[56%]",
+    title: "Work stays in its own checkout",
+    copy: "The change lands in a worktree with a live diff and a checkpoint. Your checkout and branch stay untouched.",
+    surface: (
+      <div className="rounded-xl border border-ink/10 bg-white p-3">
+        <div className="flex items-center justify-between gap-2">
+          <span className="flex items-center gap-1.5 font-mono text-[8.5px] uppercase tracking-[0.1em] text-muted-foreground/55">
+            <GitBranch size={10} strokeWidth={1.8} />
+            worktree
+          </span>
+          <span className="rounded-full bg-cobalt/[0.07] px-2 py-0.5 font-mono text-[8px] text-cobalt">
+            isolated
+          </span>
+        </div>
+        <p className="mt-2 font-mono text-[10px] text-ink/75">feat/webhook-retry</p>
+        <div className="mt-3 space-y-1.5 border-t border-ink/10 pt-2">
+          <div className="flex items-center justify-between font-mono text-[8.5px] text-muted-foreground/60">
+            <span>checkpoint</span>
+            <span className="text-ink/55">before edit</span>
+          </div>
+          <div className="flex items-center justify-between font-mono text-[8.5px] text-muted-foreground/60">
+            <span>diff</span>
+            <span className="text-cobalt">2 files · +60 −8</span>
+          </div>
+        </div>
+      </div>
+    ),
   },
   {
     number: "04",
-    tag: "prove",
+    tag: "review",
     title: "Nothing merges unseen",
-    body: "Review the diff, run the checks, then merge. The evidence ships with the answer.",
-    position: "right-[1%] top-[19%]",
+    copy: "Review the diff, run the checks, then merge. The evidence ships with the answer.",
+    surface: (
+      <div className="rounded-xl border border-white/10 bg-[#08080B] p-3">
+        <div className="flex items-center justify-between">
+          <span className="flex items-center gap-1.5 font-mono text-[8.5px] uppercase tracking-[0.1em] text-white/40">
+            <ShieldCheck size={10} strokeWidth={1.8} />
+            review
+          </span>
+          <span className="font-mono text-[8px] text-cobalt-bright/80">2 files</span>
+        </div>
+        <div className="mt-2 rounded-md border border-white/[0.07] bg-[#060609] px-2 py-1.5 font-mono text-[8px] leading-relaxed">
+          <p className="text-rose-300/60">- await sendOnce(event)</p>
+          <p className="text-cobalt-bright/85">+ await withRetry(sendOnce, {"{"}</p>
+          <p className="text-cobalt-bright/85">+ attempts: 3, backoff: 'exp'</p>
+          <p className="text-cobalt-bright/85">{"+ })"}</p>
+        </div>
+        <div className="mt-2 flex items-center gap-3 font-mono text-[8px] text-white/40">
+          <span className="flex items-center gap-1 text-cobalt-bright/80">
+            <Check size={9} strokeWidth={2.2} /> typecheck
+          </span>
+          <span className="flex items-center gap-1 text-cobalt-bright/80">
+            <Check size={9} strokeWidth={2.2} /> tests
+          </span>
+        </div>
+      </div>
+    ),
   },
-];
-
-const paths = [
-  "M 284 236 C 338 236 352 122 406 122",
-  "M 676 122 C 728 122 704 396 756 396",
-  "M 1026 396 C 1080 396 1040 212 1092 212",
 ];
 
 export function HowItWorks() {
   return (
     <section
       id="how-it-works"
-      className="relative scroll-mt-24 border-t border-border py-32 sm:py-44"
+      className="relative scroll-mt-24 border-t border-border py-28 sm:py-36"
     >
       <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12">
-        <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-16">
+        <div className="grid gap-8 border-b border-ink/10 pb-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-end lg:gap-16">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-muted-foreground">
               How it works
             </p>
-            <h2 className="mt-4 text-4xl font-medium leading-[1.02] tracking-[-0.045em] text-balance text-ink sm:text-5xl lg:text-6xl">
+            <h2 className="mt-4 max-w-2xl text-balance text-4xl font-medium leading-[1.02] tracking-[-0.045em] text-ink sm:text-5xl lg:text-6xl">
               From intent to
               <br />
               verified change.
@@ -58,112 +158,44 @@ export function HowItWorks() {
           </p>
         </div>
 
-        <div className="relative mt-20 hidden overflow-hidden rounded-[28px] border border-ink/10 bg-[#FAFAF6] lg:block">
-          <div className="relative h-[520px]">
-            <div
-              aria-hidden
-              className="pointer-events-none absolute -left-24 top-1/3 size-[420px] rounded-full bg-cobalt/[0.06] blur-3xl"
-            />
+        <div className="mt-10 flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground/50">
+          <Layers size={12} strokeWidth={1.7} className="text-cobalt" />
+          one change · four surfaces
+          <span className="ml-auto hidden items-center gap-1.5 sm:flex">
+            ADE <ArrowRight size={10} /> IDE
+          </span>
+        </div>
 
-            <svg
-              aria-hidden
-              viewBox="0 0 1400 520"
-              fill="none"
-              className="pointer-events-none absolute inset-0 h-full w-full"
-              preserveAspectRatio="none"
+        <div className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          {steps.map((step) => (
+            <article
+              key={step.number}
+              className="group relative flex flex-col rounded-[22px] border border-ink/10 bg-white/55 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-cobalt/25 hover:bg-white sm:p-5"
             >
-              <defs>
-                <marker
-                  id="haru-arrow"
-                  viewBox="0 0 10 10"
-                  refX="8"
-                  refY="5"
-                  markerWidth="6"
-                  markerHeight="6"
-                  orient="auto"
-                >
-                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#2447ff" />
-                </marker>
-              </defs>
-              {paths.map((path, index) => (
-                <g key={path}>
-                  <path
-                    d={path}
-                    stroke="#2447ff"
-                    strokeWidth="1.3"
-                    opacity="0.32"
-                    markerEnd="url(#haru-arrow)"
-                  />
-                  <circle r="3" fill="#2447ff" opacity="0.85">
-                    <animateMotion
-                      dur={`${6 + index * 1.1}s`}
-                      begin={`${index * 0.7}s`}
-                      repeatCount="indefinite"
-                      path={path}
-                    />
-                  </circle>
-                </g>
-              ))}
-            </svg>
+              <div className="flex items-center justify-between gap-3">
+                <span className="font-mono text-[10px] tracking-[0.12em] text-cobalt">
+                  {step.number}
+                </span>
+                <span className="font-mono text-[8.5px] uppercase tracking-[0.14em] text-muted-foreground/55">
+                  {step.tag}
+                </span>
+              </div>
 
-            {nodes.map((node) => (
-              <article
-                key={node.number}
-                className={`absolute w-[clamp(206px,19vw,258px)] rounded-[20px] border border-ink/10 bg-white p-5 shadow-[0_24px_60px_-40px_rgba(11,11,12,0.45)] ${node.position}`}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-[10px] tracking-[0.12em] text-cobalt">
-                    {node.number}
-                  </span>
-                  <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground/55">
-                    {node.tag}
-                  </span>
-                </div>
-                <h3 className="mt-5 text-[17px] font-semibold leading-[1.15] tracking-[-0.02em] text-ink">
-                  {node.title}
-                </h3>
-                <p className="mt-2 text-[12.5px] leading-relaxed text-muted-foreground">
-                  {node.body}
-                </p>
-              </article>
-            ))}
+              <div className="mt-4">{step.surface}</div>
 
-            <span className="absolute bottom-5 left-6 font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground/50">
-              the loop
-            </span>
-            <span className="absolute bottom-5 right-6 font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground/50">
-              local first
-            </span>
-          </div>
+              <h3 className="mt-5 text-[17px] font-semibold leading-[1.15] tracking-[-0.025em] text-ink">
+                {step.title}
+              </h3>
+              <p className="mt-2 text-[12.5px] leading-relaxed text-muted-foreground">
+                {step.copy}
+              </p>
+            </article>
+          ))}
         </div>
 
-        <div className="relative mt-10 lg:hidden">
-          <span aria-hidden className="absolute bottom-6 left-[21px] top-6 w-px bg-cobalt/25" />
-          <div className="flex flex-col gap-4">
-            {nodes.map((node) => (
-              <article
-                key={node.number}
-                className="relative ml-11 rounded-2xl border border-ink/10 bg-white p-5"
-              >
-                <span className="absolute -left-11 top-5 grid size-[22px] place-items-center rounded-full border border-cobalt/30 bg-paper font-mono text-[9px] text-cobalt">
-                  {node.number}
-                </span>
-                <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground/50">
-                  {node.tag}
-                </span>
-                <h3 className="mt-3 text-base font-semibold tracking-[-0.02em] text-ink">
-                  {node.title}
-                </h3>
-                <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
-                  {node.body}
-                </p>
-              </article>
-            ))}
-          </div>
-        </div>
-
-        <p className="mx-auto mt-14 max-w-3xl text-center font-mono text-[10px] leading-relaxed tracking-[0.04em] text-muted-foreground/60">
-          No silent edits. No unreviewed merges.
+        <p className="mx-auto mt-10 max-w-3xl text-center font-mono text-[9.5px] leading-relaxed tracking-[0.04em] text-muted-foreground/55">
+          No silent edits. No unreviewed merges. The worktree, the checks, and the diff stay
+          attached to the answer.
         </p>
       </div>
     </section>

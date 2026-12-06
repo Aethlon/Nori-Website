@@ -1,7 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/SiteLayout";
-import { ArrowUpRight, Download, ExternalLink } from "lucide-react";
-import { motion } from "framer-motion";
+import {
+  ArrowUpRight,
+  Check,
+  Clock3,
+  Download,
+  ExternalLink,
+  GitCommitHorizontal,
+  Wrench,
+} from "lucide-react";
 
 export const Route = createFileRoute("/changelog")({
   component: ChangelogPage,
@@ -11,47 +18,63 @@ export const Route = createFileRoute("/changelog")({
       {
         name: "description",
         content:
-          "Release notes and version history for the Nori terminal emulator. See what's new, fixed, and improved in each release.",
+          "Released Nori builds and the current Haru development log. Development entries are not downloadable releases.",
       },
       { property: "og:title", content: "Changelog — Haru" },
       {
         property: "og:description",
         content:
-          "Release notes and version history for the Nori terminal emulator. See what's new in each release.",
+          "Released Nori builds and the current Haru development log. Development entries are clearly marked and not downloadable releases.",
       },
     ],
   }),
 });
 
-interface ChangelogEntry {
-  version: string;
-  name: string;
-  date: string;
-  tag: string;
-  htmlUrl: string;
-  groups: { title: string; items: string[] }[];
-  assets: { name: string; label: string; url: string; size: string }[];
-}
+type Kind = "released" | "development";
 
-const changelog: ChangelogEntry[] = [
+type Group = {
+  title: string;
+  items: { text: string; status?: string }[];
+};
+
+type Entry = {
+  id: string;
+  kind: Kind;
+  date: string;
+  dateISO: string;
+  title: string;
+  version?: string;
+  summary: string;
+  categories: string[];
+  groups: Group[];
+  assets?: { name: string; label: string; url: string; size: string }[];
+  htmlUrl?: string;
+};
+
+const released: Entry[] = [
   {
-    version: "1.0.1",
-    name: "nori v1.0.1",
+    id: "nori-v1-0-1",
+    kind: "released",
     date: "July 7, 2026",
-    tag: "v1.0.1",
+    dateISO: "2026-07-07",
+    title: "Nori terminal",
+    version: "1.0.1",
+    summary:
+      "The first public Nori build: a studio-grade terminal in Rust + Tauri for Windows, macOS, and Linux.",
+    categories: ["Nori", "Terminal", "Released"],
     htmlUrl: "https://github.com/Aethlon/Nori/releases/tag/v1.0.1",
     groups: [
       {
-        title: "Initial Public Release",
+        title: "Initial public release",
         items: [
-          "Studio-grade terminal emulator built with Rust + Tauri",
-          "Cross-platform support: Windows, macOS, and Linux",
-          "Native performance with minimal memory footprint",
-          "GPU-accelerated rendering for smooth scrolling",
-          "Configurable themes and fonts",
-          "Tabbed interface with split panes",
-          "Integrated command palette",
-          "Automatic updates built-in",
+          { text: "Studio-grade terminal emulator built with Rust + Tauri" },
+          { text: "Cross-platform support: Windows, macOS, and Linux" },
+          { text: "Native performance with minimal memory footprint" },
+          { text: "GPU-accelerated rendering for smooth scrolling" },
+          { text: "Configurable themes and fonts" },
+          { text: "Tabbed interface with split panes" },
+          { text: "Integrated command palette" },
+          { text: "Automatic updates built-in" },
         ],
       },
     ],
@@ -90,189 +113,351 @@ const changelog: ChangelogEntry[] = [
   },
 ];
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.08 },
+const development: Entry[] = [
+  {
+    id: "haru-2026-12-06",
+    kind: "development",
+    date: "December 6, 2026",
+    dateISO: "2026-12-06",
+    title: "ADE + IDE integration round",
+    summary:
+      "The current development log for the two-view Haru workspace. This is not a downloadable release.",
+    categories: ["ADE", "IDE", "Shared shell", "Providers", "Remote"],
+    groups: [
+      {
+        title: "ADE",
+        items: [
+          {
+            text: "Native Rust agent sessions with steer and queue.",
+            status: "In development",
+          },
+          {
+            text: "Worktree isolation and safe review in the agent window.",
+            status: "In development",
+          },
+          {
+            text: "Optional local Whisper dictation for prompts and notes.",
+            status: "Optional",
+          },
+        ],
+      },
+      {
+        title: "IDE",
+        items: [
+          {
+            text: "Monaco files and diffs, LSP diagnostics, local terminal, and Git.",
+            status: "In development",
+          },
+          {
+            text: "The ADE → IDE switch is the current integration work.",
+            status: "In development",
+          },
+        ],
+      },
+      {
+        title: "Shared shell + settings",
+        items: [
+          {
+            text: "One switch, one shell, one settings surface across both views.",
+            status: "In development",
+          },
+          {
+            text: "Not shipped until the integration is complete.",
+            status: "Not shipped",
+          },
+        ],
+      },
+      {
+        title: "Providers and remote",
+        items: [
+          {
+            text: "OpenCode / OpenCode Go, Command Code through its browser-assisted Provider API with plan credits, and compatible keys.",
+            status: "Official APIs",
+          },
+          {
+            text: "No external harness, ChatGPT OAuth, or cloud-agent promise.",
+            status: "Not offered",
+          },
+          {
+            text: "SSH saved hosts, transfers, and port forwarding; no full SSH-hosted agent workspace; new SFTP surface pending verification.",
+            status: "Supported / pending",
+          },
+        ],
+      },
+    ],
   },
-};
+];
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 20, filter: "blur(6px)" },
-  visible: {
-    opacity: 1,
-    y: 0,
-    filter: "blur(0px)",
-    transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] as const },
-  },
-};
+function StatusPill({ kind }: { kind: Kind }) {
+  return (
+    <span
+      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[8.5px] uppercase tracking-[0.12em] ${
+        kind === "released"
+          ? "border-cobalt/20 bg-cobalt/[0.055] text-cobalt"
+          : "border-ink/12 bg-white/60 text-muted-foreground/70"
+      }`}
+    >
+      <span
+        className={`size-1.5 rounded-full ${kind === "released" ? "bg-cobalt" : "bg-ink/25"}`}
+      />
+      {kind === "released" ? "Released" : "In development"}
+    </span>
+  );
+}
+
+function EntryCard({ entry }: { entry: Entry }) {
+  return (
+    <article
+      id={entry.id}
+      className="scroll-mt-28 rounded-[28px] border border-ink/10 bg-white/60 p-5 sm:p-7"
+    >
+      <div className="flex flex-col gap-4 border-b border-ink/10 pb-5 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <div className="flex flex-wrap items-center gap-2">
+            <StatusPill kind={entry.kind} />
+            {entry.version ? (
+              <span className="rounded-full border border-ink/10 bg-paper/70 px-2.5 py-1 font-mono text-[9px] tracking-[0.08em] text-ink/65">
+                v{entry.version}
+              </span>
+            ) : null}
+          </div>
+          <h2 className="mt-4 text-2xl font-medium tracking-[-0.035em] text-ink sm:text-3xl">
+            {entry.title}
+          </h2>
+          <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-muted-foreground">
+            {entry.summary}
+          </p>
+        </div>
+        <time
+          dateTime={entry.dateISO}
+          className="flex shrink-0 items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground/55"
+        >
+          <Clock3 size={12} strokeWidth={1.7} />
+          {entry.date}
+        </time>
+      </div>
+
+      <div className="mt-4 flex flex-wrap gap-1.5">
+        {entry.categories.map((category) => (
+          <span
+            key={category}
+            className="rounded-full border border-ink/10 bg-paper/60 px-2.5 py-1 font-mono text-[8.5px] uppercase tracking-[0.1em] text-muted-foreground/65"
+          >
+            {category}
+          </span>
+        ))}
+      </div>
+
+      <div className={`mt-6 grid gap-6 ${entry.groups.length > 1 ? "lg:grid-cols-2" : ""}`}>
+        {entry.groups.map((group) => (
+          <div key={group.title}>
+            <h3 className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-muted-foreground/60">
+              {group.title}
+            </h3>
+            <ul
+              className={`mt-3 ${entry.groups.length === 1 ? "grid gap-x-8 sm:grid-cols-2" : ""}`}
+            >
+              {group.items.map((item) => (
+                <li
+                  key={item.text}
+                  className="flex items-start gap-3 border-t border-ink/10 py-3 text-[13.5px] leading-relaxed text-ink/70"
+                >
+                  <span className="mt-1 grid size-4 shrink-0 place-items-center rounded-full border border-cobalt/20 bg-cobalt/[0.04] text-cobalt">
+                    <Check size={9} strokeWidth={2.2} />
+                  </span>
+                  <span className="min-w-0">
+                    {item.text}
+                    {item.status ? (
+                      <span className="ml-2 inline-flex translate-y-[-1px] rounded-full border border-ink/10 bg-paper/70 px-2 py-0.5 font-mono text-[8px] uppercase tracking-[0.08em] text-muted-foreground/60">
+                        {item.status}
+                      </span>
+                    ) : null}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      {entry.assets ? (
+        <div className="mt-6 border-t border-ink/10 pt-4">
+          <div className="flex items-center justify-between gap-3">
+            <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground/55">
+              Release assets
+            </p>
+            {entry.htmlUrl ? (
+              <a
+                href={entry.htmlUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 text-[11px] text-muted-foreground/60 transition-colors hover:text-cobalt"
+              >
+                View on GitHub
+                <ExternalLink size={11} strokeWidth={1.7} />
+              </a>
+            ) : null}
+          </div>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {entry.assets.map((asset) => (
+              <a
+                key={asset.name}
+                href={asset.url}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl border border-ink/10 bg-paper/55 px-3 py-2 text-[11px] text-ink/65 transition-colors hover:border-cobalt/25 hover:bg-white hover:text-cobalt"
+              >
+                <Download size={12} strokeWidth={1.8} />
+                <span>{asset.label}</span>
+                <span className="font-mono text-[9px] text-muted-foreground/45">{asset.size}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <div className="mt-6 flex items-start gap-2 rounded-xl border border-dashed border-ink/12 bg-paper/45 px-3 py-2.5 text-[11.5px] leading-relaxed text-muted-foreground/65">
+          <Wrench size={13} className="mt-0.5 shrink-0 text-cobalt" strokeWidth={1.7} />
+          Development entry. No downloadable Haru build is attached to this log yet.
+        </div>
+      )}
+    </article>
+  );
+}
 
 function ChangelogPage() {
   return (
     <SiteLayout landingLight>
-      {/* Gradient mesh background */}
-      <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
-        <div
-          className="absolute -top-[40%] -left-[20%] w-[80%] h-[80%] rounded-full opacity-[0.03]"
-          style={{
-            background: "radial-gradient(circle, var(--color-accent), transparent 70%)",
-            filter: "blur(100px)",
-          }}
-        />
-      </div>
-
       <div className="relative z-10">
-        {/* Header */}
-        <section className="relative pt-36 sm:pt-44 pb-20">
-          <div className="mx-auto max-w-3xl px-5 sm:px-8">
-            <motion.div initial="hidden" animate="visible" variants={containerVariants}>
-              <motion.div variants={fadeUp} className="flex justify-center mb-8">
-                <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-border/60 bg-card/50 backdrop-blur-xl text-muted-foreground text-xs tracking-wide">
-                  <span className="size-1.5 rounded-full bg-accent/80" />
-                  Release Notes
-                </div>
-              </motion.div>
-              <motion.h1
-                variants={fadeUp}
-                className="text-4xl sm:text-5xl md:text-6xl font-medium tracking-[-0.04em] leading-[1.05] text-foreground text-center"
-              >
+        <section className="relative pb-14 pt-36 sm:pb-16 sm:pt-44">
+          <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
+            <div>
+              <div className="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white/60 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground/65">
+                <GitCommitHorizontal size={12} className="text-cobalt" strokeWidth={1.7} />
+                Release notes + development log
+              </div>
+              <h1 className="mt-6 max-w-3xl text-balance text-5xl font-medium leading-[0.98] tracking-[-0.055em] text-ink sm:text-6xl lg:text-7xl">
                 Changelog
-              </motion.h1>
-              <motion.p
-                variants={fadeUp}
-                className="mt-6 text-muted-foreground max-w-md mx-auto text-base leading-relaxed text-center"
+              </h1>
+              <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-muted-foreground">
+                Released Nori builds and the current Haru development log. Development entries are
+                clearly marked; they are not downloadable releases.
+              </p>
+            </div>
+
+            <div className="mt-10 grid gap-3 sm:grid-cols-2">
+              <a
+                href="#released"
+                className="group rounded-2xl border border-ink/10 bg-white/55 p-4 transition-colors hover:border-cobalt/25 hover:bg-white"
               >
-                What's shipped in each release. Bug fixes install silently — larger updates are
-                listed here.
-              </motion.p>
-            </motion.div>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-cobalt">
+                    Released
+                  </span>
+                  <ArrowUpRight
+                    size={14}
+                    className="text-muted-foreground/40 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-cobalt"
+                  />
+                </div>
+                <p className="mt-2 text-[14px] text-ink/75">Nori v1.0.1 · July 7, 2026</p>
+                <p className="mt-1 text-[11.5px] text-muted-foreground/60">
+                  Downloadable terminal build
+                </p>
+              </a>
+              <a
+                href="#development"
+                className="group rounded-2xl border border-ink/10 bg-white/55 p-4 transition-colors hover:border-cobalt/25 hover:bg-white"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground/65">
+                    In development
+                  </span>
+                  <ArrowUpRight
+                    size={14}
+                    className="text-muted-foreground/40 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-cobalt"
+                  />
+                </div>
+                <p className="mt-2 text-[14px] text-ink/75">Haru ADE + IDE · December 6, 2026</p>
+                <p className="mt-1 text-[11.5px] text-muted-foreground/60">
+                  Development notes, not a release
+                </p>
+              </a>
+            </div>
           </div>
         </section>
 
-        {/* Releases Timeline */}
-        <section className="mx-auto max-w-5xl px-5 sm:px-8 pb-32">
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={containerVariants}
-            className="relative"
-          >
-            {/* Timeline line */}
-            <div className="absolute left-[7px] top-3 bottom-3 w-px bg-gradient-to-b from-border via-border to-transparent hidden sm:block" />
+        <section id="released" className="scroll-mt-28 border-t border-ink/10 py-16 sm:py-20">
+          <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-cobalt">
+                  Released builds
+                </p>
+                <h2 className="mt-3 text-3xl font-medium tracking-[-0.04em] text-ink sm:text-4xl">
+                  Downloadable today
+                </h2>
+              </div>
+              <p className="max-w-sm text-[12.5px] leading-relaxed text-muted-foreground/70">
+                Only released Nori builds appear here. Haru preview notes live in the development
+                section.
+              </p>
+            </div>
 
-            {changelog.map((release, relIdx) => (
-              <motion.article
-                key={release.tag}
-                variants={fadeUp}
-                className="relative pl-0 sm:pl-10 pb-16 last:pb-0"
-              >
-                {/* Timeline dot */}
-                <div className="absolute left-0 top-2.5 hidden sm:block">
-                  <div className="size-3.5 rounded-full border-2 border-border bg-background relative">
-                    {relIdx === 0 && (
-                      <div className="absolute inset-0 rounded-full bg-accent/30 animate-ping" />
-                    )}
-                  </div>
-                </div>
+            <div className="mt-8 grid gap-4">
+              {released.map((entry) => (
+                <EntryCard key={entry.id} entry={entry} />
+              ))}
+            </div>
+          </div>
+        </section>
 
-                {/* Release header */}
-                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 mb-8">
-                  <div className="flex items-center gap-3">
-                    <a
-                      href={release.htmlUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="group font-mono text-xl sm:text-2xl font-medium text-foreground hover:text-muted-foreground transition-colors flex items-center gap-2"
-                    >
-                      v{release.version}
-                      <ExternalLink
-                        size={12}
-                        className="text-muted-foreground/30 group-hover:text-muted-foreground/60 transition-colors"
-                      />
-                    </a>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-accent bg-accent/10 border border-accent/20 rounded-full px-2.5 py-0.5">
-                      {release.name}
-                    </span>
-                    {relIdx === 0 && (
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-cobalt bg-cobalt/10 border border-cobalt/20 px-2.5 py-0.5 rounded-full">
-                        Latest
-                      </span>
-                    )}
-                  </div>
-                  <span className="font-mono text-sm text-muted-foreground/60">{release.date}</span>
-                </div>
+        <section id="development" className="scroll-mt-28 border-t border-ink/10 py-16 sm:py-20">
+          <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground/65">
+                  Development log
+                </p>
+                <h2 className="mt-3 text-3xl font-medium tracking-[-0.04em] text-ink sm:text-4xl">
+                  Being integrated
+                </h2>
+              </div>
+              <p className="max-w-sm text-[12.5px] leading-relaxed text-muted-foreground/70">
+                Current Haru work, dated and marked. Nothing here is a downloadable release.
+              </p>
+            </div>
 
-                {/* Groups & Items */}
-                <div className="space-y-8 mb-8">
-                  {release.groups.map((group, gIdx) => (
-                    <div key={gIdx} className="space-y-4">
-                      <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground font-medium">
-                        {group.title}
-                      </h3>
-                      <ul className="space-y-3 text-[15px] text-foreground/80 font-normal list-none pl-0">
-                        {group.items.map((item, i) => (
-                          <li key={i} className="flex items-start gap-3 leading-relaxed">
-                            <span className="size-1 rounded-full bg-accent/40 mt-2.5 shrink-0" />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-                </div>
+            <div className="mt-8 grid gap-4">
+              {development.map((entry) => (
+                <EntryCard key={entry.id} entry={entry} />
+              ))}
+            </div>
+          </div>
+        </section>
 
-                {/* Download assets */}
-                <div className="flex flex-wrap gap-2">
-                  {release.assets.map((asset) => (
-                    <a
-                      key={asset.name}
-                      href={asset.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-border/60 bg-card/50 backdrop-blur-sm hover:bg-muted hover:border-border-strong text-xs text-muted-foreground hover:text-foreground transition-all duration-200 group/asset"
-                    >
-                      <Download
-                        size={12}
-                        strokeWidth={2}
-                        className="group-hover/asset:text-accent transition-colors"
-                      />
-                      <span>{asset.label}</span>
-                      <span className="text-muted-foreground/40 group-hover/asset:text-muted-foreground transition-colors">
-                        {asset.size}
-                      </span>
-                    </a>
-                  ))}
-                  <a
-                    href={release.htmlUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-border/60 bg-card/50 backdrop-blur-sm hover:bg-muted hover:border-border-strong text-xs text-muted-foreground/50 hover:text-muted-foreground transition-all duration-200"
-                  >
-                    <ExternalLink size={10} strokeWidth={2} />
-                    View on GitHub
-                  </a>
-                </div>
-              </motion.article>
-            ))}
-          </motion.div>
-
-          {/* Footer */}
-          <div className="mt-20 pt-8 border-t border-border/40 flex items-center justify-between">
-            <p className="font-mono text-xs text-muted-foreground/50">
-              {changelog.length} release{changelog.length !== 1 ? "s" : ""} · More coming as the
-              preview expands.
+        <section className="border-t border-ink/10 py-10">
+          <div className="mx-auto flex max-w-[1280px] flex-col gap-4 px-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+            <p className="max-w-xl font-mono text-[9.5px] leading-relaxed tracking-[0.04em] text-muted-foreground/55">
+              Nori v1.0.1 is the released build in this log. Haru development entries are notes on
+              work in progress, not downloads.
             </p>
-            <Link
-              to="/download"
-              className="group text-xs text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1.5"
-            >
-              Download latest
-              <ArrowUpRight
-                size={12}
-                className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
-              />
-            </Link>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link
+                to="/download"
+                className="group inline-flex items-center gap-1.5 text-[12px] text-muted-foreground transition-colors hover:text-cobalt"
+              >
+                Download Nori
+                <ArrowUpRight
+                  size={12}
+                  className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                />
+              </Link>
+              <Link
+                to="/feedback"
+                className="inline-flex items-center gap-1.5 text-[12px] text-muted-foreground transition-colors hover:text-cobalt"
+              >
+                Join the preview
+              </Link>
+            </div>
           </div>
         </section>
       </div>

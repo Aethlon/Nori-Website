@@ -7,13 +7,13 @@ if (typeof window !== "undefined") gsap.registerPlugin(ScrollTrigger);
 const horizons = [
   {
     label: "Now",
-    title: "The loop",
-    body: "A pure Rust harness, a real agent window, isolated worktrees, review, and provider choice. The foundation is already running.",
+    title: "ADE + IDE",
+    body: "A native Rust agent in its own window, a Monaco editor, local terminal, Git, and worktrees. One product, two views, one local workspace.",
   },
   {
     label: "Next",
-    title: "Cloud agents + SCM",
-    body: "Vanta Origin is coming: hosted runs that keep going after the laptop closes, with source control that understands the agent's work.",
+    title: "Shared shell + settings",
+    body: "One switch, one shell, one settings surface across the ADE and IDE. This is the integration round; it is in development, not shipped.",
   },
   {
     label: "The goal",
@@ -99,8 +99,8 @@ export function Vision() {
             </h2>
             <p className="mt-7 max-w-md text-[15px] leading-relaxed text-muted-foreground">
               Today, intent is copied from your head into an editor, a terminal, a browser, a
-              ticket, and a review. Each tool keeps its own context. Haru&apos;s bet is that the
-              workspace itself should carry the intent, execute it, and prove the result.
+              ticket, and a review. Each tool keeps its own context. Haru&apos;s bet is that one
+              local workspace should carry the intent, execute it, and prove the result.
             </p>
             <blockquote className="mt-10 max-w-sm border-l-2 border-cobalt/40 pl-5 text-[15px] leading-relaxed text-ink/70">
               We are not building a faster autocomplete. We are building the place where the work
@@ -157,8 +157,8 @@ export function Vision() {
         </div>
 
         <p className="mt-20 max-w-2xl border-t border-ink/10 pt-5 font-mono text-[10px] leading-relaxed tracking-[0.04em] text-muted-foreground/60">
-          Haru is in active development. Nori&apos;s preview remains available while the next
-          surface takes shape.
+          Haru is in active development. Nori&apos;s terminal is available now. The shared shell and
+          settings are being integrated; no cloud-agent promise is attached to this round.
         </p>
       </div>
     </section>

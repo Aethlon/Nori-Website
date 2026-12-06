@@ -1,16 +1,16 @@
 import { ArrowRight } from "lucide-react";
 
 const stays = [
-  "Native Rust core",
+  "Git, terminal, multiple shells",
   "Local-first by default",
+  "SSH saved hosts",
   "Keyboard-first speed",
-  "The terminal",
 ];
 const changes = [
-  "An agent that can act",
-  "Isolated worktrees",
-  "Project memory",
-  "Review as a first-class step",
+  "Native Rust agent",
+  "ADE + IDE views",
+  "Worktrees and safe review",
+  "Shared shell + settings · in development",
 ];
 
 function Item({ label, dark = false }: { label: string; dark?: boolean }) {
@@ -56,12 +56,12 @@ export function Thesis() {
           </h2>
           <div className="lg:ml-auto lg:max-w-sm">
             <p className="text-[15px] leading-relaxed text-muted-foreground">
-              Nori didn&apos;t disappear — it outgrew the name. The terminal, git, SSH, multiple
-              shells, and local-first speed are still here.
+              Nori didn&apos;t disappear — it outgrew the name. Git, terminal, multiple shells,
+              local-first speed, and SSH saved hosts are still here.
             </p>
             <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
-              Haru keeps that foundation and adds the part Nori was missing: an agent that can read,
-              change, test, and prove the result.
+              Haru keeps that foundation and adds one product with two views: a native Rust agent in
+              the ADE, and Monaco, LSP, terminal, and Git in the IDE.
             </p>
           </div>
         </div>
@@ -110,7 +110,7 @@ export function Thesis() {
               Haru
             </h3>
             <p className="relative mt-3 max-w-sm text-[14px] leading-relaxed text-paper/50">
-              The workspace where the agent plans, edits, verifies, and hands back the evidence.
+              One local workspace with two views: the agent in the ADE, the code in the IDE.
             </p>
             <ul className="relative mt-8">
               {changes.map((item) => (
@@ -118,6 +118,35 @@ export function Thesis() {
               ))}
             </ul>
           </article>
+        </div>
+
+        <div className="mt-6 grid gap-3 md:grid-cols-3">
+          {[
+            {
+              label: "Remote today",
+              body: "Saved hosts, transfers, and port forwarding work from the local workspace.",
+              tone: "text-cobalt",
+            },
+            {
+              label: "Not yet",
+              body: "No full SSH-hosted agent workspace. The agent runs on this computer.",
+              tone: "text-ink/60",
+            },
+            {
+              label: "Pending verification",
+              body: "A new SFTP surface is pending verification before it is claimed.",
+              tone: "text-ink/60",
+            },
+          ].map((item) => (
+            <div key={item.label} className="rounded-2xl border border-ink/10 bg-white/50 p-4">
+              <p className={`font-mono text-[8.5px] uppercase tracking-[0.14em] ${item.tone}`}>
+                {item.label}
+              </p>
+              <p className="mt-2 text-[12.5px] leading-relaxed text-muted-foreground">
+                {item.body}
+              </p>
+            </div>
+          ))}
         </div>
 
         <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">

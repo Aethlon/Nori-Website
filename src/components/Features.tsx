@@ -5,30 +5,49 @@ type Feature = {
   title: string;
   desc: string;
   details: string[];
+  status?: string;
 };
 
 const features: Feature[] = [
   {
-    title: "Agent runtime",
-    desc: "The turn loop is Rust, start to finish. It plans, calls tools, checks the result, and stops when the work is proven.",
+    title: "Sessions, steer, and queue",
+    desc: "The ADE runs the native Rust agent. Start a session, steer it mid-run, or queue the next request without opening another app.",
     details: [
-      "No external agent runtime underneath. The loop is ours.",
-      "Steer, approve, or cancel while it is still running.",
-      "Budgets stop a runaway turn instead of hiding it.",
+      "Steer while the loop is still running.",
+      "Queue the next request behind the current turn.",
+      "Approve, cancel, or stop at the tool boundary.",
     ],
   },
   {
-    title: "Agent window",
-    desc: "The agent gets its own window. Threads, runs, diffs, and review live there, not in a sidebar bolted onto an editor.",
+    title: "Worktree isolation",
+    desc: "Each thread gets its own checkout. Parallel work cannot overwrite your tree, another agent, or a review in progress.",
     details: [
-      "Follow-ups stay in the same thread with the same context.",
-      "A queue holds new work while the current run finishes.",
-      "The IDE is one click away when you want it.",
+      "One worktree per thread, created on send.",
+      "Checkpoints are git trees, pinned without touching HEAD.",
+      "Your checkout and branch stay untouched.",
     ],
   },
   {
-    title: "Editor and language intelligence",
-    desc: "The same Monaco and LSP servers serve you and the agent. Diagnostics do not stop at the file you happen to have open.",
+    title: "Safe review",
+    desc: "A change is finished when the diff is reviewed and the checks pass, not when the model stops typing.",
+    details: [
+      "Review the diff and run the repo checks in the worktree.",
+      "Merge, rebase, or abort with conflicts still in front of you.",
+      "Review notes become the next prompt, not a lost comment.",
+    ],
+  },
+  {
+    title: "Editor and diffs",
+    desc: "The IDE is a real Monaco editor: file tabs, diffs, selections, and diagnostics in the same local workspace as the agent.",
+    details: [
+      "Open files, diffs, and review notes in one editor.",
+      "The agent works against the same files you see.",
+      "Jump between the ADE and IDE without reopening the project.",
+    ],
+  },
+  {
+    title: "Language intelligence",
+    desc: "The same language servers serve you and the agent. Diagnostics do not stop at the file you happen to have open.",
     details: [
       "Managed servers for TypeScript, Rust, Python, Go, and Java.",
       "Diagnostics land after edits, in every file the run touched.",
@@ -36,49 +55,33 @@ const features: Feature[] = [
     ],
   },
   {
-    title: "Terminal",
-    desc: "A real PTY, several shells, and jobs that survive the turn. The terminal Nori built, now one pane among others.",
+    title: "Terminal and Git",
+    desc: "A real PTY, several shells, and Git state that survives the turn. The terminal Nori built, now one surface beside the editor.",
     details: [
       "bash, zsh, fish, PowerShell, or your own shell.",
       "A steer moves a running command to the background.",
-      "Finished jobs wake the agent with their output.",
+      "Branch, worktree, and diff state stay visible.",
     ],
   },
   {
-    title: "Review and worktrees",
-    desc: "Each thread gets its own checkout. Review the diff, run the checks, merge back when it is actually ready.",
+    title: "Local dictation",
+    desc: "Optional Whisper dictation for prompts and notes. Capture locally, keep the audio on the machine, and send only the text.",
     details: [
-      "One worktree per thread, so parallel work cannot collide.",
-      "Checkpoints are git trees, pinned without touching HEAD.",
-      "Merge, rebase, or abort with the conflicts still in front of you.",
+      "Local model first, with a cloud fallback only if you choose it.",
+      "Works in the composer and project notes.",
+      "No account required to use the local path.",
     ],
+    status: "Optional",
   },
   {
-    title: "Project memory",
-    desc: "Vanta keeps decisions and code knowledge with the repository. The next thread starts informed.",
+    title: "Shared shell and settings",
+    desc: "One switch, one shell, one settings surface across the ADE and IDE. This is the integration round, not a shipped claim.",
     details: [
-      "Scoped memory with provenance and file links.",
-      "Notes export to .vanta/notes and sync back.",
-      "Old facts can be retracted without deleting history.",
+      "The switch is being wired across both views.",
+      "Shared shell and settings are in development.",
+      "The IDE and ADE stay separate surfaces until integrated.",
     ],
-  },
-  {
-    title: "Model providers",
-    desc: "OpenCode Go and OpenAI-compatible API keys today. More direct integrations are on the way, and ChatGPT is next.",
-    details: [
-      "OpenCode Go and OpenAI-compatible keys, chosen per thread.",
-      "ChatGPT integration is coming soon.",
-      "No Claude Code, Codex, or other CLIs: they are agent harnesses, not model providers. Haru runs its own Rust loop and only needs model access.",
-    ],
-  },
-  {
-    title: "Remote and CLI",
-    desc: "The harness is not tied to the desktop window. Drive it from a terminal, a remote console, or a headless box.",
-    details: [
-      "A CLI that streams the same loop over the local API.",
-      "SSH profiles with pinned keys and encrypted credentials.",
-      "A headless deployment path for PR and bug agents.",
-    ],
+    status: "In development",
   },
 ];
 
@@ -125,13 +128,14 @@ export function Features() {
               Capabilities
             </p>
             <h2 className="mt-5 text-4xl font-medium leading-[1.02] tracking-[-0.045em] text-balance text-ink sm:text-5xl lg:text-6xl">
-              One workspace.
+              The surfaces
               <br />
-              The whole loop.
+              behind the switch.
             </h2>
           </div>
           <p className="max-w-md text-[15px] leading-relaxed text-muted-foreground lg:ml-auto">
-            Every surface a change passes through, in one place. Scroll to move through the loop.
+            The ADE and IDE share one local workspace. These are the surfaces that carry a change
+            from intent to review.
           </p>
         </div>
       </div>
@@ -139,7 +143,7 @@ export function Features() {
       <div
         ref={trackRef}
         className="relative hidden lg:block"
-        style={{ height: `${features.length * 82}vh` }}
+        style={{ height: `${features.length * 68}vh` }}
       >
         <div className="sticky top-0 flex h-screen items-center">
           <div
@@ -214,6 +218,11 @@ export function Features() {
                       exit={{ opacity: 0, y: -6 }}
                       transition={{ duration: 0.3, ease }}
                     >
+                      {selected.status ? (
+                        <span className="mb-3 inline-flex rounded-full border border-cobalt/20 bg-cobalt/[0.055] px-2.5 py-1 font-mono text-[8.5px] uppercase tracking-[0.13em] text-cobalt">
+                          {selected.status}
+                        </span>
+                      ) : null}
                       <p className="text-pretty text-[clamp(1.15rem,1.6vw,1.45rem)] leading-[1.55] text-ink/70">
                         {selected.desc}
                       </p>
@@ -267,9 +276,16 @@ export function Features() {
                 <span className="font-mono text-[10px] tracking-[0.14em] text-cobalt">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground/50">
-                  / 08
-                </span>
+                <div className="flex items-center gap-2">
+                  {feature.status ? (
+                    <span className="rounded-full border border-cobalt/20 bg-cobalt/[0.05] px-2 py-0.5 font-mono text-[8px] uppercase tracking-[0.1em] text-cobalt">
+                      {feature.status}
+                    </span>
+                  ) : null}
+                  <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground/50">
+                    / 08
+                  </span>
+                </div>
               </div>
               <h3 className="mt-6 text-2xl font-semibold leading-[1.05] tracking-[-0.035em] text-ink">
                 {feature.title}

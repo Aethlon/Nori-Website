@@ -4,9 +4,11 @@ import { PixelWordmark } from "./PixelWordmark";
 
 const status = [
   { label: "Nori terminal", value: "Available now" },
-  { label: "Haru preview", value: "In development" },
-  { label: "ChatGPT", value: "Coming soon" },
-  { label: "Cloud agents + SCM", value: "Vanta Origin · soon" },
+  { label: "Haru ADE + IDE", value: "In development" },
+  { label: "Shared shell + settings", value: "In development" },
+  { label: "Official provider APIs", value: "Preview" },
+  { label: "ChatGPT OAuth", value: "Not offered" },
+  { label: "Cloud agents", value: "Not promised" },
 ];
 
 type FooterLink = { label: string; href: string; external?: boolean };
@@ -15,8 +17,11 @@ const columns: { title: string; links: FooterLink[] }[] = [
   {
     title: "Product",
     links: [
+      { label: "Two views", href: "/#product" },
+      { label: "Architecture", href: "/#architecture" },
       { label: "Capabilities", href: "/#features" },
       { label: "How it works", href: "/#how-it-works" },
+      { label: "Providers", href: "/#providers" },
       { label: "Vision", href: "/#vision" },
       { label: "Download", href: "/download" },
     ],

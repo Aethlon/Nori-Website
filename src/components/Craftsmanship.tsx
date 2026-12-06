@@ -7,7 +7,7 @@ if (typeof window !== "undefined") gsap.registerPlugin(ScrollTrigger);
 const principles = [
   {
     metric: "Rust",
-    title: "A pure Rust harness",
+    title: "A native Rust harness",
     explanation:
       "The agent loop, tools, terminal, and indexing path are compiled Rust. There is no external agent runtime and no wrapper process deciding how a turn should work.",
   },
@@ -15,13 +15,19 @@ const principles = [
     metric: "Local",
     title: "Local-first by default",
     explanation:
-      "Your files, project memory, credentials, and checkpoints stay on your machine. Model requests are the only workspace data that leaves by default.",
+      "Your files, worktrees, project memory, credentials, and checkpoints stay on your machine. Model requests are the only workspace data that leaves by default.",
   },
   {
-    metric: "Your model",
-    title: "Model-flexible",
+    metric: "APIs",
+    title: "Official provider connections",
     explanation:
-      "OpenCode Go or an OpenAI-compatible API key today, with ChatGPT next. Direct Claude Code, Codex, and similar CLIs are not wired in: they are agent harnesses with their own loops, not model providers. The workspace does not depend on one vendor or one billing account.",
+      "OpenCode / OpenCode Go, Command Code through its browser-assisted Provider API with plan credits, and compatible keys. No external harness, no ChatGPT OAuth, and no cloud-agent promise.",
+  },
+  {
+    metric: "Remote",
+    title: "SSH, with clear edges",
+    explanation:
+      "Saved hosts, transfers, and port forwarding are supported. There is no full SSH-hosted agent workspace yet, and the new SFTP surface is pending verification.",
   },
 ];
 
@@ -67,15 +73,15 @@ export function Craftsmanship() {
             Built on Nori
           </p>
           <h2 className="reveal mt-4 text-3xl font-medium leading-[1.05] tracking-[-0.035em] text-balance text-foreground md:text-5xl">
-            The terminal was the first proof.
+            The foundation under both views.
           </h2>
           <p className="reveal mt-5 max-w-lg text-base leading-relaxed text-muted-foreground">
-            Nori's engineering is the foundation Haru runs on: a native core, local-first defaults,
-            and a workspace that respects the machine it runs on.
+            Nori&apos;s engineering is the base Haru runs on: a native core, local-first defaults,
+            and honest edges around providers and remote work.
           </p>
         </div>
 
-        <div ref={cardsRef} className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
+        <div ref={cardsRef} className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
           {principles.map((principle, index) => (
             <PrincipleCard key={principle.title} principle={principle} index={index} />
           ))}

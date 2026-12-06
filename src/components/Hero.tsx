@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { ArrowRight, Check } from "lucide-react";
-import { AgentRunPreview } from "./AgentRunPreview";
+import { TwoViewPreview } from "./TwoViewPreview";
 import { PixelDivider } from "./PixelMark";
 
 const springStiff = {
@@ -23,7 +23,7 @@ const fadeUp = {
   visible: { opacity: 1, y: 0, transition: springStiff },
 };
 
-const proof = ["Pure Rust harness", "Isolated worktrees", "OpenCode Go + OpenAI"];
+const proof = ["Native Rust agent", "ADE + IDE", "Local worktrees", "Official provider APIs"];
 
 export function Hero() {
   return (
@@ -98,16 +98,17 @@ export function Hero() {
               variants={fadeUp}
               className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl lg:mx-0"
             >
-              Haru is a local-first workspace where a native coding agent plans, edits, tests, and
-              reviews with you.
+              One local-first product with two views: an ADE where a native Rust agent runs the
+              session, and an IDE with Monaco, LSP, terminal, and Git. Switch without losing the
+              thread.
             </motion.p>
 
             <motion.p
               variants={fadeUp}
               className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-muted-foreground lg:mx-0"
             >
-              Built on Nori's Rust core: a pure Rust harness, with the editor, terminal, git,
-              browser, and project memory in the same workspace as the agent.
+              Built on Nori&apos;s Rust core. Your files, worktrees, and credentials stay local;
+              providers connect through official APIs.
             </motion.p>
 
             <motion.div
@@ -124,14 +125,14 @@ export function Hero() {
                   Join the preview <ArrowRight size={15} strokeWidth={1.6} />
                 </motion.button>
               </Link>
-              <a href="#how-it-works">
+              <a href="#product">
                 <motion.button
                   whileHover={{ scale: 1.02, backgroundColor: "#e8e8e1" }}
                   whileTap={{ scale: 0.98 }}
                   transition={springStiff}
                   className="rounded-full border border-ink/25 bg-transparent px-6 py-3.5 text-sm font-medium text-ink"
                 >
-                  See how it works
+                  See the two views
                 </motion.button>
               </a>
             </motion.div>
@@ -161,23 +162,9 @@ export function Hero() {
 
           <motion.div
             variants={fadeUp}
-            className="relative mx-auto w-full min-w-0 max-w-[520px] lg:max-w-none"
+            className="relative mx-auto w-full min-w-0 max-w-[560px] lg:max-w-none"
           >
-            <div className="relative">
-              <div aria-hidden className="absolute inset-0 translate-x-3 translate-y-3 bg-cobalt" />
-              <div className="relative">
-                <AgentRunPreview />
-              </div>
-            </div>
-            <div className="relative mt-5 flex items-center justify-between gap-4 border-t border-ink/12 pt-3">
-              <span className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground/70">
-                <span className="size-1.5 bg-cobalt" aria-hidden />
-                Live agent window
-              </span>
-              <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground/50">
-                Local worktree · review before merge
-              </span>
-            </div>
+            <TwoViewPreview />
           </motion.div>
         </div>
       </div>
