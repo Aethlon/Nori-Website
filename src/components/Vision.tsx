@@ -7,18 +7,18 @@ if (typeof window !== "undefined") gsap.registerPlugin(ScrollTrigger);
 const horizons = [
   {
     label: "Now",
-    title: "ADE + IDE",
-    body: "A native Rust agent in its own window, a Monaco editor, local terminal, Git, and worktrees. One product, two views, one local workspace.",
+    title: "The agent window",
+    body: "A native Rust agent in its own window: sessions, steer, queue, worktrees, checkpoints, and review — all on this machine.",
   },
   {
-    label: "Next",
-    title: "Shared shell + settings",
-    body: "One switch, one shell, one settings surface across the ADE and IDE. This is the integration round; it is in development, not shipped.",
+    label: "Always",
+    title: "Still local-first",
+    body: "Files, worktrees, checkpoints, and credentials stay on this machine. Only model requests leave by default, through official provider APIs.",
   },
   {
     label: "The goal",
     title: "Intent to verified change",
-    body: "One surface from request to merge: describe the outcome, watch it happen, review the evidence, and move on.",
+    body: "One window from request to merge: describe the outcome, watch it happen, review the evidence, and move on.",
   },
 ];
 
@@ -98,9 +98,9 @@ export function Vision() {
               Software work should move at the speed of intent.
             </h2>
             <p className="mt-7 max-w-md text-[15px] leading-relaxed text-muted-foreground">
-              Today, intent is copied from your head into an editor, a terminal, a browser, a
-              ticket, and a review. Each tool keeps its own context. Haru&apos;s bet is that one
-              local workspace should carry the intent, execute it, and prove the result.
+              Today, intent is copied from your head into a terminal, a browser, a ticket, and a
+              review. Each tool keeps its own context. Haru&apos;s bet is that one local agent
+              window should carry the intent, execute it, and prove the result.
             </p>
             <blockquote className="mt-10 max-w-sm border-l-2 border-cobalt/40 pl-5 text-[15px] leading-relaxed text-ink/70">
               We are not building a faster autocomplete. We are building the place where the work
@@ -157,8 +157,8 @@ export function Vision() {
         </div>
 
         <p className="mt-20 max-w-2xl border-t border-ink/10 pt-5 font-mono text-[10px] leading-relaxed tracking-[0.04em] text-muted-foreground/60">
-          Haru is in active development. Nori&apos;s terminal is available now. The shared shell and
-          settings are being integrated; no cloud-agent promise is attached to this round.
+          Haru is in active development. Nori&apos;s terminal is available now. The ADE runs
+          locally; no cloud-agent promise is attached to this round.
         </p>
       </div>
     </section>

@@ -1,15 +1,6 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  Bot,
-  Check,
-  Code2,
-  GitBranch,
-  Layers,
-  MemoryStick,
-  ShieldCheck,
-  Terminal,
-} from "lucide-react";
+import { Bot, Check, GitBranch, MemoryStick, ShieldCheck, Terminal } from "lucide-react";
 
 type Layer = {
   id: string;
@@ -35,11 +26,11 @@ const layers: Layer[] = [
     points: ["One worktree per thread", "Git-tree checkpoints", "Terminal, Git, and memory"],
   },
   {
-    id: "surfaces",
-    label: "Two surfaces",
-    status: "Integration round",
-    copy: "The ADE and IDE are two views of one workspace. The switch, shared shell, and shared settings are in development.",
-    points: ["ADE for the agent", "IDE for code and diffs", "Shared shell and settings"],
+    id: "ade",
+    label: "The agent window",
+    status: "ADE",
+    copy: "HARU opens the agent window first. Threads, steer, queue, worktrees, and review live there, so a run keeps its diff and its checks in one place.",
+    points: ["Own window at startup", "Threads, steer, and queue", "Review and checkpoints"],
   },
 ];
 
@@ -124,7 +115,7 @@ function WorkspacePanel() {
   );
 }
 
-function SurfacesPanel() {
+function AdePanel() {
   return (
     <div className="grid gap-2 sm:grid-cols-2">
       <div className="rounded-xl border border-cobalt/20 bg-white p-3">
@@ -133,32 +124,32 @@ function SurfacesPanel() {
             <Bot className="size-3" strokeWidth={1.7} />
             ADE
           </span>
-          <span className="font-mono text-[8.5px] text-muted-foreground/50">agent</span>
+          <span className="font-mono text-[8.5px] text-muted-foreground/50">agent window</span>
         </div>
         <p className="mt-3 text-[11px] leading-relaxed text-ink/70">
-          Sessions, steer, queue, worktrees, and review.
+          Sessions, steer, queue, and approvals in their own window.
         </p>
       </div>
       <div className="rounded-xl border border-cobalt/20 bg-white p-3">
         <div className="flex items-center justify-between">
           <span className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-cobalt">
-            <Code2 className="size-3" strokeWidth={1.7} />
-            IDE
+            <ShieldCheck className="size-3" strokeWidth={1.7} />
+            Review
           </span>
-          <span className="font-mono text-[8.5px] text-muted-foreground/50">code</span>
+          <span className="font-mono text-[8.5px] text-muted-foreground/50">diff + checks</span>
         </div>
         <p className="mt-3 text-[11px] leading-relaxed text-ink/70">
-          Monaco, diffs, LSP, terminal, and Git.
+          The diff and the repo checks stay with the thread that made them.
         </p>
       </div>
       <div className="sm:col-span-2 rounded-xl border border-dashed border-cobalt/25 bg-cobalt/[0.035] p-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-cobalt">
-            <Layers className="size-3" strokeWidth={1.7} />
-            One switch · shared shell · shared settings
+            <GitBranch className="size-3" strokeWidth={1.7} />
+            One worktree per thread · checkpoints as git trees
           </span>
           <span className="rounded-full border border-cobalt/20 px-2 py-0.5 font-mono text-[8px] uppercase tracking-[0.1em] text-cobalt">
-            In development
+            Local
           </span>
         </div>
       </div>
@@ -187,7 +178,7 @@ export function Architecture() {
             </h2>
           </div>
           <p className="max-w-md text-[15px] leading-relaxed text-muted-foreground lg:ml-auto">
-            Pick a layer. The agent, the workspace, and the two surfaces are one system, not a stack
+            Pick a layer. The agent, the workspace, and the agent window are one system, not a stack
             of wrappers.
           </p>
         </div>
@@ -253,7 +244,7 @@ export function Architecture() {
                   ) : layer.id === "workspace" ? (
                     <WorkspacePanel />
                   ) : (
-                    <SurfacesPanel />
+                    <AdePanel />
                   )}
                 </motion.div>
               </AnimatePresence>

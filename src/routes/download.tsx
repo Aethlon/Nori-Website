@@ -359,6 +359,7 @@ function DownloadPage() {
             "No account required",
             "Automatic updates",
             "Built with Rust + Tauri",
+            "HARU open source under MIT — source going live soon",
           ].map((item) => (
             <div key={item} className="flex items-center gap-2.5">
               <div className="size-5 rounded-full bg-accent/10 border border-accent/20 grid place-items-center">
@@ -540,7 +541,10 @@ function DownloadPage() {
           variants={fadeUp}
           className="mt-16 pt-8 border-t border-border/40 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground/60"
         >
-          <p>Nori is in Developer Preview. Expect rough edges.</p>
+          <p>
+            Nori is in Developer Preview. Expect rough edges. HARU is open source under MIT — the
+            source goes live soon.
+          </p>
           <div className="flex gap-6">
             <Link to="/changelog" className="hover:text-foreground transition-colors">
               Changelog

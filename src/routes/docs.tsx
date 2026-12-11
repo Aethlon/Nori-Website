@@ -41,6 +41,10 @@ const faqGroups = [
         q: "Which platforms will it support?",
         a: "Windows 10+, macOS 11+, and Ubuntu 22.04+. The desktop app is Tauri with a WebView2 or WebKit shell; the harness underneath is pure Rust.",
       },
+      {
+        q: "Is Haru open source?",
+        a: "HARU is open source under MIT. The source goes live soon: the repository is being restructured to welcome contributions, and we will link the public repository here when it opens — no date is promised. Nori builds are available under Aethlon on GitHub in the meantime.",
+      },
     ],
   },
   {

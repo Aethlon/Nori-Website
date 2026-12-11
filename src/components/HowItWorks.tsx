@@ -1,4 +1,4 @@
-import { ArrowRight, Check, GitBranch, Layers, Send, ShieldCheck } from "lucide-react";
+import { Check, GitBranch, Layers, Send, ShieldCheck } from "lucide-react";
 
 const steps = [
   {
@@ -160,10 +160,8 @@ export function HowItWorks() {
 
         <div className="mt-10 flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground/50">
           <Layers size={12} strokeWidth={1.7} className="text-cobalt" />
-          one change · four surfaces
-          <span className="ml-auto hidden items-center gap-1.5 sm:flex">
-            ADE <ArrowRight size={10} /> IDE
-          </span>
+          one change · four steps
+          <span className="ml-auto hidden items-center gap-1.5 sm:flex">ADE · agent window</span>
         </div>
 
         <div className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-4">

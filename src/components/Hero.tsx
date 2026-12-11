@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { ArrowRight, Check } from "lucide-react";
-import { TwoViewPreview } from "./TwoViewPreview";
+import { AgentRunPreview } from "./AgentRunPreview";
 import { PixelDivider } from "./PixelMark";
 
 const springStiff = {
@@ -23,7 +23,7 @@ const fadeUp = {
   visible: { opacity: 1, y: 0, transition: springStiff },
 };
 
-const proof = ["Native Rust agent", "ADE + IDE", "Local worktrees", "Official provider APIs"];
+const proof = ["Native Rust agent", "Agent window", "Local worktrees", "Official provider APIs"];
 
 export function Hero() {
   return (
@@ -34,15 +34,16 @@ export function Hero() {
       variants={staggerContainer}
       className="relative min-h-screen overflow-hidden pb-28 pt-32 sm:pb-40 sm:pt-40"
     >
-      {/* Hero atmosphere: a cobalt wash, a faint pixel field, and one clipped
-          pixel stage behind the app window. The clusters stay inside the stage
-          so they frame the mockup instead of crossing the headline. */}
+      {/* Hero atmosphere: a flat cobalt wash, a faint pixel field, and one
+          square pixel stage behind the app window. No curved shapes: linear
+          washes only, and the clusters stay inside the stage so they frame
+          the mockup instead of crossing the headline. */}
       <div aria-hidden className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <div
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(58% 48% at 76% 18%, rgba(36,71,255,0.15), transparent 68%), linear-gradient(to bottom, transparent 56%, rgba(36,71,255,0.055))",
+              "linear-gradient(to bottom, rgba(36,71,255,0.07) 0%, transparent 34%, rgba(36,71,255,0.045) 100%)",
           }}
         />
         <div className="hero-pixel-field hidden lg:block" />
@@ -98,9 +99,8 @@ export function Hero() {
               variants={fadeUp}
               className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl lg:mx-0"
             >
-              One local-first product with two views: an ADE where a native Rust agent runs the
-              session, and an IDE with Monaco, LSP, terminal, and Git. Switch without losing the
-              thread.
+              A local-first agent window: a native Rust agent runs the session, edits in an isolated
+              worktree, and proves the change before it merges.
             </motion.p>
 
             <motion.p
@@ -132,7 +132,7 @@ export function Hero() {
                   transition={springStiff}
                   className="rounded-full border border-ink/25 bg-transparent px-6 py-3.5 text-sm font-medium text-ink"
                 >
-                  See the two views
+                  Meet the ADE
                 </motion.button>
               </a>
             </motion.div>
@@ -164,7 +164,36 @@ export function Hero() {
             variants={fadeUp}
             className="relative mx-auto w-full min-w-0 max-w-[560px] lg:max-w-none"
           >
-            <TwoViewPreview />
+            <div className="relative min-w-0">
+              <div className="mb-3 flex items-center justify-between gap-4">
+                <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground/60">
+                  The agent window
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-ink/15 bg-white/70 px-3 py-1.5 text-[10px] font-medium text-ink">
+                  ADE
+                </span>
+              </div>
+
+              <div className="relative">
+                <div
+                  aria-hidden
+                  className="absolute inset-0 translate-x-3 translate-y-3 bg-cobalt"
+                />
+                <div className="relative min-h-[460px] rounded-2xl">
+                  <AgentRunPreview />
+                </div>
+              </div>
+
+              <div className="relative mt-5 flex flex-col gap-2 border-t border-ink/15 pt-3 sm:flex-row sm:items-center sm:justify-between">
+                <span className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground/70">
+                  <span className="size-1.5 bg-cobalt" aria-hidden />
+                  ADE · native Rust agent
+                </span>
+                <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground/50">
+                  Isolated worktree · reviewed diff
+                </span>
+              </div>
+            </div>
           </motion.div>
         </div>
       </div>

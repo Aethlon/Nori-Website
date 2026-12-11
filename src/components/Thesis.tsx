@@ -8,9 +8,9 @@ const stays = [
 ];
 const changes = [
   "Native Rust agent",
-  "ADE + IDE views",
+  "Agent window (ADE)",
   "Worktrees and safe review",
-  "Shared shell + settings · in development",
+  "Official provider APIs",
 ];
 
 function Item({ label, dark = false }: { label: string; dark?: boolean }) {
@@ -52,7 +52,7 @@ export function Thesis() {
         <div className="mt-6 grid gap-10 border-b border-ink/10 pb-14 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:gap-20">
           <h2 className="max-w-4xl text-balance text-4xl font-medium leading-[1.02] tracking-[-0.045em] text-ink sm:text-5xl lg:text-6xl">
             Nori proved the terminal could be better.
-            <span className="text-cobalt"> Haru asks what happens when the agent lives there.</span>
+            <span className="text-cobalt"> Haru launches in the UI first.</span>
           </h2>
           <div className="lg:ml-auto lg:max-w-sm">
             <p className="text-[15px] leading-relaxed text-muted-foreground">
@@ -60,8 +60,9 @@ export function Thesis() {
               local-first speed, and SSH saved hosts are still here.
             </p>
             <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
-              Haru keeps that foundation and adds one product with two views: a native Rust agent in
-              the ADE, and Monaco, LSP, terminal, and Git in the IDE.
+              Haru keeps that foundation and launches in the UI first — the ADE: a native Rust agent
+              in its own window, with worktrees, checkpoints, and review. While the ADE is polished,
+              the CLI is rolling out soon.
             </p>
           </div>
         </div>
@@ -100,7 +101,7 @@ export function Thesis() {
             />
             <div className="relative flex items-center justify-between gap-4">
               <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-paper/40">
-                02 · Next surface
+                02 · Launching first
               </span>
               <span className="rounded-full border border-paper/15 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-cobalt-bright">
                 In development
@@ -110,7 +111,8 @@ export function Thesis() {
               Haru
             </h3>
             <p className="relative mt-3 max-w-sm text-[14px] leading-relaxed text-paper/50">
-              One local workspace with two views: the agent in the ADE, the code in the IDE.
+              Haru launches in the UI first (ADE). While the ADE is polished, the CLI is rolling out
+              soon.
             </p>
             <ul className="relative mt-8">
               {changes.map((item) => (
@@ -162,7 +164,7 @@ export function Thesis() {
             />
           </a>
           <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground/50">
-            Same foundation. A much larger surface.
+            UI first. CLI rolling out soon.
           </p>
         </div>
       </div>

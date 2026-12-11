@@ -4,8 +4,9 @@ import { PixelWordmark } from "./PixelWordmark";
 
 const status = [
   { label: "Nori terminal", value: "Available now" },
-  { label: "Haru ADE + IDE", value: "In development" },
-  { label: "Shared shell + settings", value: "In development" },
+  { label: "Haru ADE (agent window)", value: "In development" },
+  { label: "Haru CLI", value: "Rolling out soon" },
+  { label: "Source (MIT)", value: "Going live soon" },
   { label: "Official provider APIs", value: "Preview" },
   { label: "ChatGPT OAuth", value: "Not offered" },
   { label: "Cloud agents", value: "Not promised" },
@@ -17,7 +18,7 @@ const columns: { title: string; links: FooterLink[] }[] = [
   {
     title: "Product",
     links: [
-      { label: "Two views", href: "/#product" },
+      { label: "Agent window", href: "/#product" },
       { label: "Architecture", href: "/#architecture" },
       { label: "Capabilities", href: "/#features" },
       { label: "How it works", href: "/#how-it-works" },
@@ -71,8 +72,8 @@ export function CTA() {
               starts <span className="text-cobalt">here.</span>
             </h2>
             <p className="mt-8 max-w-md text-[15px] leading-relaxed text-muted-foreground sm:text-base">
-              Haru is in active development. Join the preview and we will tell you when the next
-              surface is ready.
+              Haru is in active development. Join the preview and we will tell you when the ADE is
+              ready.
             </p>
           </div>
 
@@ -125,6 +126,19 @@ export function CTA() {
                   In active development
                 </span>
               </div>
+              <p className="mt-5 max-w-xs text-[12.5px] leading-relaxed text-muted-foreground/85">
+                HARU is open source under MIT. The source goes live soon. The repository is being
+                restructured to welcome contributions —{" "}
+                <a
+                  href="https://github.com/Aethlon"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-cobalt underline-offset-2 transition-colors hover:underline"
+                >
+                  follow Aethlon on GitHub
+                </a>
+                .
+              </p>
             </div>
 
             {columns.map((column) => (

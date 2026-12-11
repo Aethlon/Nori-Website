@@ -73,7 +73,7 @@ export function Craftsmanship() {
             Built on Nori
           </p>
           <h2 className="reveal mt-4 text-3xl font-medium leading-[1.05] tracking-[-0.035em] text-balance text-foreground md:text-5xl">
-            The foundation under both views.
+            The foundation under the agent window.
           </h2>
           <p className="reveal mt-5 max-w-lg text-base leading-relaxed text-muted-foreground">
             Nori&apos;s engineering is the base Haru runs on: a native core, local-first defaults,

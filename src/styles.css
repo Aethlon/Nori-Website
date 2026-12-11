@@ -267,17 +267,18 @@ html.light {
   -webkit-mask-image: linear-gradient(to left, black 12%, transparent 52%);
 }
 
-/* Hero pixel stage. A single rounded cobalt field sits behind the app window;
+/* Hero pixel stage. A single square cobalt field sits behind the app window;
    the clusters are clipped by it so they frame the window instead of crossing
-   the headline. */
+   the headline. Flat treatment only: no rounded corners, no radial washes —
+   the field fades with a linear mask and the stage fill is one linear wash. */
 .hero-pixel-field {
   position: absolute;
   inset: 0;
   background-image: radial-gradient(circle, rgba(36, 71, 255, 0.2) 1px, transparent 1.35px);
   background-size: 16px 16px;
   opacity: 0.5;
-  mask-image: radial-gradient(52% 54% at 79% 24%, black 0%, transparent 74%);
-  -webkit-mask-image: radial-gradient(52% 54% at 79% 24%, black 0%, transparent 74%);
+  mask-image: linear-gradient(to bottom, black 0%, transparent 72%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 72%);
 }
 
 .hero-stage {
@@ -288,10 +289,13 @@ html.light {
   height: min(56vh, 600px);
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--color-cobalt) 13%, transparent);
-  border-radius: 48px;
-  background:
-    radial-gradient(88% 72% at 100% 0%, rgba(36, 71, 255, 0.17), transparent 62%),
-    linear-gradient(145deg, rgba(36, 71, 255, 0.085), rgba(36, 71, 255, 0.015) 58%, transparent);
+  border-radius: 0;
+  background: linear-gradient(
+    145deg,
+    rgba(36, 71, 255, 0.085),
+    rgba(36, 71, 255, 0.015) 58%,
+    transparent
+  );
   mask-image: linear-gradient(to left, black 76%, transparent 100%);
   -webkit-mask-image: linear-gradient(to left, black 76%, transparent 100%);
 }

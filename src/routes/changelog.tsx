@@ -115,14 +115,39 @@ const released: Entry[] = [
 
 const development: Entry[] = [
   {
+    id: "haru-mit-2026-12-11",
+    kind: "development",
+    date: "December 11, 2026",
+    dateISO: "2026-12-11",
+    title: "Open source under MIT",
+    summary:
+      "HARU is open source under MIT. The source goes live soon; the repository is being restructured to welcome contributions. This is not a downloadable release.",
+    categories: ["Open source", "MIT"],
+    groups: [
+      {
+        title: "Open source",
+        items: [
+          {
+            text: "HARU will be published under the MIT license.",
+            status: "Going live soon",
+          },
+          {
+            text: "The repository is being restructured to welcome contributions. Until it opens, there is nothing to clone and no date is promised.",
+            status: "In restructuring",
+          },
+        ],
+      },
+    ],
+  },
+  {
     id: "haru-2026-12-06",
     kind: "development",
     date: "December 6, 2026",
     dateISO: "2026-12-06",
-    title: "ADE + IDE integration round",
+    title: "Haru ADE development round",
     summary:
-      "The current development log for the two-view Haru workspace. This is not a downloadable release.",
-    categories: ["ADE", "IDE", "Shared shell", "Providers", "Remote"],
+      "The current development log for the Haru agent window. This is not a downloadable release.",
+    categories: ["ADE", "Providers", "Remote"],
     groups: [
       {
         title: "ADE",
@@ -138,32 +163,6 @@ const development: Entry[] = [
           {
             text: "Optional local Whisper dictation for prompts and notes.",
             status: "Optional",
-          },
-        ],
-      },
-      {
-        title: "IDE",
-        items: [
-          {
-            text: "Monaco files and diffs, LSP diagnostics, local terminal, and Git.",
-            status: "In development",
-          },
-          {
-            text: "The ADE → IDE switch is the current integration work.",
-            status: "In development",
-          },
-        ],
-      },
-      {
-        title: "Shared shell + settings",
-        items: [
-          {
-            text: "One switch, one shell, one settings surface across both views.",
-            status: "In development",
-          },
-          {
-            text: "Not shipped until the integration is complete.",
-            status: "Not shipped",
           },
         ],
       },
@@ -376,7 +375,7 @@ function ChangelogPage() {
                     className="text-muted-foreground/40 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-cobalt"
                   />
                 </div>
-                <p className="mt-2 text-[14px] text-ink/75">Haru ADE + IDE · December 6, 2026</p>
+                <p className="mt-2 text-[14px] text-ink/75">Haru ADE · December 6, 2026</p>
                 <p className="mt-1 text-[11.5px] text-muted-foreground/60">
                   Development notes, not a release
                 </p>

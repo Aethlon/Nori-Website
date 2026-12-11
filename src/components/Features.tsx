@@ -5,6 +5,7 @@ type Feature = {
   title: string;
   desc: string;
   details: string[];
+  proof: string;
   status?: string;
 };
 
@@ -17,6 +18,7 @@ const features: Feature[] = [
       "Queue the next request behind the current turn.",
       "Approve, cancel, or stop at the tool boundary.",
     ],
+    proof: "turn 04 · steer · queue · 14k / 200k context",
   },
   {
     title: "Worktree isolation",
@@ -26,6 +28,7 @@ const features: Feature[] = [
       "Checkpoints are git trees, pinned without touching HEAD.",
       "Your checkout and branch stay untouched.",
     ],
+    proof: "feat/webhook-retry — isolated from your checkout",
   },
   {
     title: "Safe review",
@@ -35,33 +38,27 @@ const features: Feature[] = [
       "Merge, rebase, or abort with conflicts still in front of you.",
       "Review notes become the next prompt, not a lost comment.",
     ],
-  },
-  {
-    title: "Editor and diffs",
-    desc: "The IDE is a real Monaco editor: file tabs, diffs, selections, and diagnostics in the same local workspace as the agent.",
-    details: [
-      "Open files, diffs, and review notes in one editor.",
-      "The agent works against the same files you see.",
-      "Jump between the ADE and IDE without reopening the project.",
-    ],
+    proof: "2 files · +60 −8 · checks run in the worktree",
   },
   {
     title: "Language intelligence",
-    desc: "The same language servers serve you and the agent. Diagnostics do not stop at the file you happen to have open.",
+    desc: "Language servers feed the agent directly. Diagnostics land after edits, in every file the run touched, and symbols help the agent choose its route.",
     details: [
       "Managed servers for TypeScript, Rust, Python, Go, and Java.",
       "Diagnostics land after edits, in every file the run touched.",
       "Definitions, references, and symbols feed the agent too.",
     ],
+    proof: "diagnostics in every file the run touched",
   },
   {
     title: "Terminal and Git",
-    desc: "A real PTY, several shells, and Git state that survives the turn. The terminal Nori built, now one surface beside the editor.",
+    desc: "Commands run through a tracked shell job, and Git state survives the turn. A steer moves a running command to the background instead of stranding it.",
     details: [
       "bash, zsh, fish, PowerShell, or your own shell.",
       "A steer moves a running command to the background.",
-      "Branch, worktree, and diff state stay visible.",
+      "Branch, worktree, and diff state stay visible in the thread.",
     ],
+    proof: "$ pnpm test webhooks — 18 passed",
   },
   {
     title: "Local dictation",
@@ -71,17 +68,8 @@ const features: Feature[] = [
       "Works in the composer and project notes.",
       "No account required to use the local path.",
     ],
+    proof: "audio stays on-machine; only the text is sent",
     status: "Optional",
-  },
-  {
-    title: "Shared shell and settings",
-    desc: "One switch, one shell, one settings surface across the ADE and IDE. This is the integration round, not a shipped claim.",
-    details: [
-      "The switch is being wired across both views.",
-      "Shared shell and settings are in development.",
-      "The IDE and ADE stay separate surfaces until integrated.",
-    ],
-    status: "In development",
   },
 ];
 
@@ -118,6 +106,7 @@ export function Features() {
   }, []);
 
   const selected = features[active];
+  const total = String(features.length).padStart(2, "0");
 
   return (
     <section id="features" className="relative scroll-mt-24 border-t border-border py-32 sm:py-44">
@@ -128,14 +117,13 @@ export function Features() {
               Capabilities
             </p>
             <h2 className="mt-5 text-4xl font-medium leading-[1.02] tracking-[-0.045em] text-balance text-ink sm:text-5xl lg:text-6xl">
-              The surfaces
+              The work
               <br />
-              behind the switch.
+              behind the run.
             </h2>
           </div>
           <p className="max-w-md text-[15px] leading-relaxed text-muted-foreground lg:ml-auto">
-            The ADE and IDE share one local workspace. These are the surfaces that carry a change
-            from intent to review.
+            These are the parts of the ADE that carry a change from intent to review.
           </p>
         </div>
       </div>
@@ -175,7 +163,7 @@ export function Features() {
                     {String(active + 1).padStart(2, "0")}
                   </div>
                   <div className="mt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground/50">
-                    / 08
+                    / {total}
                   </div>
                 </div>
 
@@ -240,6 +228,10 @@ export function Features() {
                           </li>
                         ))}
                       </ul>
+                      <p className="mt-5 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-cobalt">
+                        <span className="size-1.5 bg-cobalt" aria-hidden />
+                        {selected.proof}
+                      </p>
                     </motion.div>
                   </AnimatePresence>
                 </div>
@@ -261,7 +253,7 @@ export function Features() {
                 ))}
               </div>
               <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground/50 tabular-nums">
-                {String(active + 1).padStart(2, "0")} / 08
+                {String(active + 1).padStart(2, "0")} / {total}
               </span>
             </div>
           </div>
@@ -283,7 +275,7 @@ export function Features() {
                     </span>
                   ) : null}
                   <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground/50">
-                    / 08
+                    / {total}
                   </span>
                 </div>
               </div>
@@ -303,6 +295,10 @@ export function Features() {
                   </li>
                 ))}
               </ul>
+              <p className="mt-4 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-cobalt">
+                <span className="size-1.5 shrink-0 bg-cobalt" aria-hidden />
+                {feature.proof}
+              </p>
             </article>
           ))}
         </div>

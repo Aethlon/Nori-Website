@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Hero } from "@/components/Hero";
 import { Thesis } from "@/components/Thesis";
-import { TwoViews } from "@/components/TwoViews";
+import { AgentWindow } from "@/components/AgentWindow";
 import { Architecture } from "@/components/Architecture";
 import { Features } from "@/components/Features";
 import { HowItWorks } from "@/components/HowItWorks";
@@ -19,13 +19,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Haru is one local-first product with two views: an ADE where a native Rust agent runs the session, and an IDE with Monaco, LSP, terminal, and Git. Built on Nori's Rust core.",
+          "Haru is a local-first agent window: a native Rust agent runs the session in its own window, edits in an isolated worktree, and proves the change with checks. Built on Nori's Rust core.",
       },
       { property: "og:title", content: "Haru — The Agentic Coding Studio" },
       {
         property: "og:description",
         content:
-          "One product, two views: the ADE runs a native Rust agent; the IDE carries Monaco, LSP, terminal, and Git. Local-first, built on Nori, with official provider APIs and clear development status.",
+          "The ADE is its own agent window: a native Rust agent runs the session, with worktrees, checkpoints, and review. Local-first, built on Nori, with official provider APIs and clear development status.",
       },
     ],
   }),
@@ -36,7 +36,7 @@ function Index() {
     <SiteLayout landingLight footer={false}>
       <Hero />
       <Thesis />
-      <TwoViews />
+      <AgentWindow />
       <Architecture />
       <Features />
       <HowItWorks />
