@@ -165,12 +165,9 @@ export function Hero() {
             className="relative mx-auto w-full min-w-0 max-w-[560px] lg:max-w-none"
           >
             <div className="relative min-w-0">
-              <div className="mb-3 flex items-center justify-between gap-4">
+              <div className="mb-3 flex items-center">
                 <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground/60">
                   The agent window
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-ink/15 bg-white/70 px-3 py-1.5 text-[10px] font-medium text-ink">
-                  ADE
                 </span>
               </div>
 
