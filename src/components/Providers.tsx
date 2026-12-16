@@ -52,7 +52,7 @@ export function Providers() {
             </h2>
           </div>
           <p className="max-w-md text-[15px] leading-relaxed text-muted-foreground lg:ml-auto">
-            Haru runs its own Rust agent loop. Providers supply model access through official or
+            Aleph runs its own Rust agent loop. Providers supply model access through official or
             compatible APIs; they do not bring a second agent runtime.
           </p>
         </div>
@@ -94,7 +94,7 @@ export function Providers() {
             </ul>
 
             <p className="mt-5 border-t border-ink/10 pt-3 text-[11.5px] leading-relaxed text-muted-foreground/65">
-              Haru runs its own loop. A provider supplies model access; it does not replace the
+              Aleph runs its own loop. A provider supplies model access; it does not replace the
               harness, the worktree, or the review step.
             </p>
           </div>
@@ -106,7 +106,7 @@ export function Providers() {
               </span>
               <div>
                 <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground/65">
-                  Not part of Haru
+                  Not part of Aleph
                 </p>
                 <h3 className="mt-1 text-xl font-medium tracking-[-0.03em] text-ink">
                   What this is not

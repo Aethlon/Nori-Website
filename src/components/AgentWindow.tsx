@@ -37,7 +37,7 @@ export function AgentWindow() {
           </div>
           <div className="lg:ml-auto lg:max-w-sm">
             <p className="text-[15px] leading-relaxed text-muted-foreground">
-              The agent gets its own window — the first surface HARU opens. Start a session, steer
+              The agent gets its own window — the first surface ALEPH opens. Start a session, steer
               it mid-run, or queue the next request without opening another app.
             </p>
             <span className="mt-5 inline-flex items-center gap-2 rounded-full border border-cobalt/20 bg-cobalt/[0.055] px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-cobalt">

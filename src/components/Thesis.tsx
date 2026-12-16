@@ -52,7 +52,7 @@ export function Thesis() {
         <div className="mt-6 grid gap-10 border-b border-ink/10 pb-14 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:gap-20">
           <h2 className="max-w-4xl text-balance text-4xl font-medium leading-[1.02] tracking-[-0.045em] text-ink sm:text-5xl lg:text-6xl">
             Nori proved the terminal could be better.
-            <span className="text-cobalt"> Haru launches in the UI first.</span>
+            <span className="text-cobalt"> Aleph launches in the UI first.</span>
           </h2>
           <div className="lg:ml-auto lg:max-w-sm">
             <p className="text-[15px] leading-relaxed text-muted-foreground">
@@ -60,7 +60,7 @@ export function Thesis() {
               local-first speed, and SSH saved hosts are still here.
             </p>
             <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
-              Haru keeps that foundation and launches in the UI first — the ADE: a native Rust agent
+              Aleph keeps that foundation and launches in the UI first — the ADE: a native Rust agent
               in its own window, with worktrees, checkpoints, and review. While the ADE is polished,
               the CLI is rolling out soon.
             </p>
@@ -108,10 +108,10 @@ export function Thesis() {
               </span>
             </div>
             <h3 className="relative mt-10 text-3xl font-medium tracking-[-0.04em] text-paper">
-              Haru
+              Aleph
             </h3>
             <p className="relative mt-3 max-w-sm text-[14px] leading-relaxed text-paper/50">
-              Haru launches in the UI first (ADE). While the ADE is polished, the CLI is rolling out
+              Aleph launches in the UI first (ADE). While the ADE is polished, the CLI is rolling out
               soon.
             </p>
             <ul className="relative mt-8">

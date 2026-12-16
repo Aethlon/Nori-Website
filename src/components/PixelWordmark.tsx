@@ -4,13 +4,14 @@
  * size, in the footer, and when it is exported as an app icon.
  */
 const GLYPHS: Record<string, string[]> = {
-  H: ["101", "101", "111", "101", "101"],
   A: ["010", "101", "111", "101", "101"],
-  R: ["110", "101", "110", "101", "101"],
-  U: ["101", "101", "101", "101", "111"],
+  L: ["100", "100", "100", "100", "111"],
+  E: ["111", "100", "111", "100", "111"],
+  P: ["110", "101", "110", "100", "100"],
+  H: ["101", "101", "111", "101", "101"],
 };
 
-const LETTERS = ["H", "A", "R", "U"];
+const LETTERS = ["A", "L", "E", "P", "H"];
 const GLYPH_WIDTH = 3;
 const GLYPH_HEIGHT = 5;
 const LETTER_GAP = 1;
@@ -25,7 +26,7 @@ export function PixelWordmark({
 }) {
   return (
     <svg
-      aria-label="HARU"
+      aria-label="ALEPH"
       role="img"
       viewBox={`0 0 ${WORD_WIDTH} ${GLYPH_HEIGHT}`}
       width={(WORD_WIDTH / GLYPH_HEIGHT) * size}

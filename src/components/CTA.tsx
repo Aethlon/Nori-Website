@@ -1,11 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { PixelWordmark } from "./PixelWordmark";
+import { dashboardUrl } from "@/lib/dashboard";
 
 const status = [
   { label: "Nori terminal", value: "Available now" },
-  { label: "Haru ADE (agent window)", value: "In development" },
-  { label: "Haru CLI", value: "Rolling out soon" },
+  { label: "Aleph ADE (agent window)", value: "In development" },
+  { label: "Aleph CLI", value: "Rolling out soon" },
   { label: "Source (MIT)", value: "Going live soon" },
   { label: "Official provider APIs", value: "Preview" },
   { label: "ChatGPT OAuth", value: "Not offered" },
@@ -30,6 +31,8 @@ const columns: { title: string; links: FooterLink[] }[] = [
   {
     title: "Resources",
     links: [
+      { label: "Sign in", href: dashboardUrl("/login") },
+      { label: "Dashboard", href: dashboardUrl("/dashboard") },
       { label: "Docs", href: "/docs" },
       { label: "Changelog", href: "/changelog" },
       { label: "Feedback", href: "/feedback" },
@@ -72,7 +75,7 @@ export function CTA() {
               starts <span className="text-cobalt">here.</span>
             </h2>
             <p className="mt-8 max-w-md text-[15px] leading-relaxed text-muted-foreground sm:text-base">
-              Haru is in active development. Join the preview and we will tell you when the ADE is
+              Aleph is in active development. Join the preview and we will tell you when the ADE is
               ready.
             </p>
           </div>
@@ -92,15 +95,20 @@ export function CTA() {
               ))}
             </dl>
 
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Link to="/feedback" className="sm:flex-1">
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <a href={dashboardUrl("/login")} className="sm:flex-1">
                 <button className="group flex w-full items-center justify-center gap-2 rounded-full bg-cobalt px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-[#1738e8]">
-                  Join the preview
+                  Sign in to dashboard
                   <ArrowRight
                     size={15}
                     strokeWidth={1.6}
                     className="transition-transform group-hover:translate-x-0.5"
                   />
+                </button>
+              </a>
+              <Link to="/feedback" className="sm:flex-1">
+                <button className="w-full rounded-full border border-ink/20 px-6 py-3.5 text-sm font-medium text-ink transition-colors hover:border-ink/40 hover:bg-white/50">
+                  Join the preview
                 </button>
               </Link>
               <Link to="/download" className="sm:flex-1">
@@ -127,7 +135,7 @@ export function CTA() {
                 </span>
               </div>
               <p className="mt-5 max-w-xs text-[12.5px] leading-relaxed text-muted-foreground/85">
-                HARU is open source under MIT. The source goes live soon. The repository is being
+                ALEPH is open source under MIT. The source goes live soon. The repository is being
                 restructured to welcome contributions —{" "}
                 <a
                   href="https://github.com/Aethlon"

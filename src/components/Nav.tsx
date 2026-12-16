@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ThemeToggle } from "./ThemeToggle";
 import { PixelWordmark } from "./PixelWordmark";
+import { dashboardUrl } from "@/lib/dashboard";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -133,7 +134,7 @@ export function Nav({ showThemeToggle = true }: { showThemeToggle?: boolean }) {
         <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12">
           <div className="flex h-[64px] items-center justify-between">
             {/* Brand */}
-            <Link to="/" aria-label="HARU" className="nav-brand">
+            <Link to="/" aria-label="ALEPH" className="nav-brand">
               <PixelWordmark size={18} className="text-cobalt" />
             </Link>
 
@@ -167,6 +168,12 @@ export function Nav({ showThemeToggle = true }: { showThemeToggle?: boolean }) {
                   <ThemeToggle />
                 </div>
               )}
+              <a
+                href={dashboardUrl("/login")}
+                className="hidden items-center justify-center rounded-full border border-ink/20 px-4 py-1.5 text-xs font-normal text-ink transition-colors hover:border-ink/40 hover:bg-white/50 md:inline-flex"
+              >
+                Sign in
+              </a>
               <Link to="/feedback">
                 <motion.button
                   whileHover={{ scale: 1.02 }}
@@ -183,7 +190,7 @@ export function Nav({ showThemeToggle = true }: { showThemeToggle?: boolean }) {
                 aria-label={open ? "Close menu" : "Open menu"}
                 aria-haspopup="dialog"
                 aria-expanded={open}
-                aria-controls="haru-mobile-menu"
+                aria-controls="aleph-mobile-menu"
                 onClick={() => setOpen((value) => !value)}
                 className="grid size-10 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-ink/[0.05] hover:text-foreground md:hidden"
               >
@@ -200,7 +207,7 @@ export function Nav({ showThemeToggle = true }: { showThemeToggle?: boolean }) {
         {open && (
           <motion.div
             ref={menuRef}
-            id="haru-mobile-menu"
+            id="aleph-mobile-menu"
             role="dialog"
             aria-modal="true"
             aria-label="Site menu"
@@ -216,7 +223,7 @@ export function Nav({ showThemeToggle = true }: { showThemeToggle?: boolean }) {
             }}
           >
             <div className="flex h-16 shrink-0 items-center justify-between border-b border-border px-5">
-              <Link to="/" aria-label="HARU" className="nav-brand" onClick={() => setOpen(false)}>
+              <Link to="/" aria-label="ALEPH" className="nav-brand" onClick={() => setOpen(false)}>
                 <PixelWordmark size={18} className="text-cobalt" />
               </Link>
               <button
@@ -257,17 +264,24 @@ export function Nav({ showThemeToggle = true }: { showThemeToggle?: boolean }) {
                 );
               })}
 
-              <div className="mt-auto pb-8 pt-10">
+              <div className="mt-auto flex flex-col gap-3 pb-8 pt-10">
+                <a
+                  href={dashboardUrl("/login")}
+                  onClick={() => setOpen(false)}
+                  className="flex min-h-[52px] w-full items-center justify-center rounded-full bg-cobalt text-sm font-medium text-white"
+                >
+                  Sign in to dashboard
+                </a>
                 <Link to="/feedback" onClick={() => setOpen(false)}>
                   <button
                     type="button"
-                    className="flex min-h-[52px] w-full items-center justify-center rounded-full bg-cobalt text-sm font-medium text-white"
+                    className="flex min-h-[52px] w-full items-center justify-center rounded-full border border-ink/20 text-sm font-medium text-ink"
                   >
                     Join the preview
                   </button>
                 </Link>
-                <p className="mt-6 text-center font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground/50">
-                  Nori → Haru · Developer preview
+                <p className="mt-3 text-center font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground/50">
+                  Nori → Aleph · Developer preview
                 </p>
               </div>
             </nav>

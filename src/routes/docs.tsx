@@ -9,17 +9,17 @@ export const Route = createFileRoute("/docs")({
   component: DocsPage,
   head: () => ({
     meta: [
-      { title: "Docs — Haru" },
+      { title: "Docs — Aleph" },
       {
         name: "description",
         content:
-          "Answers about Haru: the agent runtime, worktrees, model providers, project memory, and the Nori foundation.",
+          "Answers about Aleph: the agent runtime, worktrees, model providers, project memory, and the Nori foundation.",
       },
-      { property: "og:title", content: "Docs — Haru" },
+      { property: "og:title", content: "Docs — Aleph" },
       {
         property: "og:description",
         content:
-          "Answers about Haru: the agent runtime, worktrees, model providers, project memory, and the Nori foundation.",
+          "Answers about Aleph: the agent runtime, worktrees, model providers, project memory, and the Nori foundation.",
       },
     ],
   }),
@@ -30,20 +30,20 @@ const faqGroups = [
     category: "General",
     items: [
       {
-        q: "What is Haru?",
-        a: "Haru is a local-first coding workspace with a native Rust agent at its centre. The agent plans, edits, runs commands, and reviews the change in the same place as your editor, terminal, git, and project memory.",
+        q: "What is Aleph?",
+        a: "Aleph is a local-first coding workspace with a native Rust agent at its centre. The agent plans, edits, runs commands, and reviews the change in the same place as your editor, terminal, git, and project memory.",
       },
       {
-        q: "Is Haru available yet?",
-        a: "Haru is in active development. Nori, the terminal it grew out of, is available now. The preview list gets the next surface first, and this page is updated when a build is ready.",
+        q: "Is Aleph available yet?",
+        a: "Aleph is in active development. Nori, the terminal it grew out of, is available now. The preview list gets the next surface first, and this page is updated when a build is ready.",
       },
       {
         q: "Which platforms will it support?",
         a: "Windows 10+, macOS 11+, and Ubuntu 22.04+. The desktop app is Tauri with a WebView2 or WebKit shell; the harness underneath is pure Rust.",
       },
       {
-        q: "Is Haru open source?",
-        a: "HARU is open source under MIT. The source goes live soon: the repository is being restructured to welcome contributions, and we will link the public repository here when it opens — no date is promised. Nori builds are available under Aethlon on GitHub in the meantime.",
+        q: "Is Aleph open source?",
+        a: "ALEPH is open source under MIT. The source goes live soon: the repository is being restructured to welcome contributions, and we will link the public repository here when it opens — no date is promised. Nori builds are available under Aethlon on GitHub in the meantime.",
       },
     ],
   },
@@ -52,7 +52,7 @@ const faqGroups = [
     items: [
       {
         q: "How do I install it?",
-        a: "Download Nori today for the terminal. Haru builds go to preview members first; the install flow will be published here when it opens. There is no account requirement.",
+        a: "Download Nori today for the terminal. Aleph builds go to preview members first; the install flow will be published here when it opens. There is no account requirement.",
       },
       {
         q: "The build isn't signed — how do I run it?",
@@ -73,11 +73,11 @@ const faqGroups = [
       },
       {
         q: "Which models can I use?",
-        a: "OpenCode Go and OpenAI-compatible API keys today. ChatGPT integration is coming soon. We deliberately do not wrap Claude Code, Codex, or similar CLIs: they are agent harnesses with their own loops, and Haru runs its own Rust harness. A model API is all it needs.",
+        a: "OpenCode Go and OpenAI-compatible API keys today. ChatGPT integration is coming soon. We deliberately do not wrap Claude Code, Codex, or similar CLIs: they are agent harnesses with their own loops, and Aleph runs its own Rust harness. A model API is all it needs.",
       },
       {
         q: "What is Vanta?",
-        a: "Vanta is Haru's project memory: scoped notes and code knowledge attached to the repository, with provenance and file links. The next thread starts with the context the last one left.",
+        a: "Vanta is Aleph's project memory: scoped notes and code knowledge attached to the repository, with provenance and file links. The next thread starts with the context the last one left.",
       },
     ],
   },

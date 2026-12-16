@@ -76,7 +76,7 @@ export function Craftsmanship() {
             The foundation under the agent window.
           </h2>
           <p className="reveal mt-5 max-w-lg text-base leading-relaxed text-muted-foreground">
-            Nori&apos;s engineering is the base Haru runs on: a native core, local-first defaults,
+            Nori&apos;s engineering is the base Aleph runs on: a native core, local-first defaults,
             and honest edges around providers and remote work.
           </p>
         </div>

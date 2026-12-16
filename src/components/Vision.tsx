@@ -99,7 +99,7 @@ export function Vision() {
             </h2>
             <p className="mt-7 max-w-md text-[15px] leading-relaxed text-muted-foreground">
               Today, intent is copied from your head into a terminal, a browser, a ticket, and a
-              review. Each tool keeps its own context. Haru&apos;s bet is that one local agent
+              review. Each tool keeps its own context. Aleph&apos;s bet is that one local agent
               window should carry the intent, execute it, and prove the result.
             </p>
             <blockquote className="mt-10 max-w-sm border-l-2 border-cobalt/40 pl-5 text-[15px] leading-relaxed text-ink/70">
@@ -157,7 +157,7 @@ export function Vision() {
         </div>
 
         <p className="mt-20 max-w-2xl border-t border-ink/10 pt-5 font-mono text-[10px] leading-relaxed tracking-[0.04em] text-muted-foreground/60">
-          Haru is in active development. Nori&apos;s terminal is available now. The ADE runs
+          Aleph is in active development. Nori&apos;s terminal is available now. The ADE runs
           locally; no cloud-agent promise is attached to this round.
         </p>
       </div>

@@ -60,9 +60,9 @@ export function AgentRunPreview() {
             <span className="size-2 rounded-full bg-white/15" />
           </div>
           <span className="ml-1 grid size-5 place-items-center bg-cobalt font-mono text-[10px] font-bold text-white">
-            H
+            A
           </span>
-          <span className="text-[11.5px] font-medium text-white/80">haru</span>
+          <span className="text-[11.5px] font-medium text-white/80">aleph</span>
           <span className="text-white/20">/</span>
           <span className="truncate text-[11.5px] text-white/40">Retry webhooks</span>
           <div className="ml-auto flex items-center gap-2">
@@ -147,7 +147,7 @@ export function AgentRunPreview() {
                   <span className="grid size-4 place-items-center bg-cobalt/20">
                     <span className="size-1 bg-cobalt-bright" />
                   </span>
-                  haru
+                  aleph
                   <span className="text-white/15">·</span>
                   <span className="text-white/25">2m ago</span>
                 </div>

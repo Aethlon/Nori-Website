@@ -37,7 +37,7 @@ export function Principles() {
             </h2>
           </div>
           <p className="max-w-md text-[15px] leading-relaxed text-muted-foreground lg:ml-auto">
-            Most AI coding tools add a conversation beside your editor. Haru puts the agent inside
+            Most AI coding tools add a conversation beside your editor. Aleph puts the agent inside
             the work: it has the repository, the tools, the checkpoints, and the review loop.
           </p>
         </div>

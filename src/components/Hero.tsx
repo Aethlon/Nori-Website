@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Check } from "lucide-react";
 import { AgentRunPreview } from "./AgentRunPreview";
 import { PixelDivider } from "./PixelMark";
+import { dashboardUrl } from "@/lib/dashboard";
 
 const springStiff = {
   type: "spring" as const,
@@ -72,7 +73,7 @@ export function Hero() {
                 className="group inline-flex items-center gap-2 rounded-full border border-cobalt/30 bg-cobalt/[0.06] px-3 py-1.5 transition-colors hover:border-cobalt/60 hover:bg-cobalt/[0.1]"
               >
                 <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-cobalt">
-                  Nori → Haru
+                  Nori → Aleph
                 </span>
                 <span className="h-3 w-px bg-cobalt/25" aria-hidden />
                 <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-cobalt/70">
@@ -136,6 +137,19 @@ export function Hero() {
                 </motion.button>
               </a>
             </motion.div>
+
+            <motion.p
+              variants={fadeUp}
+              className="mt-5 text-[12px] text-muted-foreground"
+            >
+              Already have an account?{" "}
+              <a
+                href={dashboardUrl("/login")}
+                className="font-medium text-cobalt underline-offset-4 transition-colors hover:underline"
+              >
+                Sign in to your dashboard
+              </a>
+            </motion.p>
 
             <motion.ul
               variants={fadeUp}

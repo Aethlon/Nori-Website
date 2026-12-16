@@ -15,13 +15,13 @@ export const Route = createFileRoute("/")({
   component: Index,
   head: () => ({
     meta: [
-      { title: "Haru — The Agentic Coding Studio" },
+      { title: "Aleph — The Agentic Coding Studio" },
       {
         name: "description",
         content:
-          "Haru is a local-first agent window: a native Rust agent runs the session in its own window, edits in an isolated worktree, and proves the change with checks. Built on Nori's Rust core.",
+          "Aleph is a local-first agent window: a native Rust agent runs the session in its own window, edits in an isolated worktree, and proves the change with checks. Built on Nori's Rust core.",
       },
-      { property: "og:title", content: "Haru — The Agentic Coding Studio" },
+      { property: "og:title", content: "Aleph — The Agentic Coding Studio" },
       {
         property: "og:description",
         content:

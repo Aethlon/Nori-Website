@@ -29,7 +29,7 @@ const layers: Layer[] = [
     id: "ade",
     label: "The agent window",
     status: "ADE",
-    copy: "HARU opens the agent window first. Threads, steer, queue, worktrees, and review live there, so a run keeps its diff and its checks in one place.",
+    copy: "ALEPH opens the agent window first. Threads, steer, queue, worktrees, and review live there, so a run keeps its diff and its checks in one place.",
     points: ["Own window at startup", "Threads, steer, and queue", "Review and checkpoints"],
   },
 ];

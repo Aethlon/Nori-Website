@@ -8,17 +8,17 @@ export const Route = createFileRoute("/feedback")({
   component: FeedbackPage,
   head: () => ({
     meta: [
-      { title: "Send Feedback — Haru" },
+      { title: "Send Feedback — Aleph" },
       {
         name: "description",
         content:
-          "Send feedback for Haru and Nori. Report bugs, suggest features, or share what your workflow needs next.",
+          "Send feedback for Aleph and Nori. Report bugs, suggest features, or share what your workflow needs next.",
       },
-      { property: "og:title", content: "Send Feedback — Haru" },
+      { property: "og:title", content: "Send Feedback — Aleph" },
       {
         property: "og:description",
         content:
-          "Send feedback for Haru and Nori. Report bugs, suggest features, or share what your workflow needs next.",
+          "Send feedback for Aleph and Nori. Report bugs, suggest features, or share what your workflow needs next.",
       },
     ],
   }),
@@ -106,7 +106,7 @@ function FeedbackPage() {
               <div className="reveal">
                 <p className="text-lg text-foreground/90 leading-relaxed max-w-sm">
                   Tell us what's working, what isn't, and what's missing. Short answers are fine.
-                  Every note reaches the team that builds Haru and Nori.
+                  Every note reaches the team that builds Aleph and Nori.
                 </p>
               </div>
 
@@ -121,7 +121,7 @@ function FeedbackPage() {
               </Meta>
 
               <Meta label="Latest build">
-                <span className="font-mono">Haru ? preview wave 01</span>
+                <span className="font-mono">Aleph ? preview wave 01</span>
               </Meta>
 
               <Meta label="What lands fastest">

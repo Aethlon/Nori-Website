@@ -32,13 +32,13 @@ export const Route = createFileRoute("/download")({
   component: DownloadPage,
   head: () => ({
     meta: [
-      { title: "Download Nori — Haru" },
+      { title: "Download Nori — Aleph" },
       {
         name: "description",
         content:
-          "Download Nori for free, or join the Haru preview. A studio-grade terminal built in Rust + Tauri for Windows, macOS, and Linux. Free early access with no account required.",
+          "Download Nori for free, or join the Aleph preview. A studio-grade terminal built in Rust + Tauri for Windows, macOS, and Linux. Free early access with no account required.",
       },
-      { property: "og:title", content: "Download Nori — Haru" },
+      { property: "og:title", content: "Download Nori — Aleph" },
       { property: "og:url", content: "https://nori-terminal.pages.dev/download" },
       {
         property: "og:description",
@@ -295,7 +295,7 @@ function DownloadPage() {
             variants={fadeUp}
             className="text-lg sm:text-xl text-muted-foreground max-w-lg mx-auto leading-relaxed"
           >
-            Nori is available now. Haru is in development.
+            Nori is available now. Aleph is in development.
             <br className="hidden sm:block" />
             No account required. Choose your platform and start in seconds.
           </motion.p>
@@ -359,7 +359,7 @@ function DownloadPage() {
             "No account required",
             "Automatic updates",
             "Built with Rust + Tauri",
-            "HARU open source under MIT — source going live soon",
+            "ALEPH open source under MIT — source going live soon",
           ].map((item) => (
             <div key={item} className="flex items-center gap-2.5">
               <div className="size-5 rounded-full bg-accent/10 border border-accent/20 grid place-items-center">
@@ -542,7 +542,7 @@ function DownloadPage() {
           className="mt-16 pt-8 border-t border-border/40 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground/60"
         >
           <p>
-            Nori is in Developer Preview. Expect rough edges. HARU is open source under MIT — the
+            Nori is in Developer Preview. Expect rough edges. ALEPH is open source under MIT — the
             source goes live soon.
           </p>
           <div className="flex gap-6">

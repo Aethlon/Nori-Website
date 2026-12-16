@@ -139,9 +139,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:image:alt", content: "Nori terminal emulator workspace screenshot" },
     ],
     links: [
-      { rel: "icon", type: "image/svg+xml", href: "/haru-icon.svg" },
-      { rel: "icon", type: "image/png", sizes: "192x192", href: "/haru-icon-192.png" },
-      { rel: "apple-touch-icon", href: "/haru-icon-192.png" },
+      { rel: "icon", type: "image/svg+xml", href: "/aleph-icon.svg" },
+      { rel: "icon", type: "image/png", sizes: "192x192", href: "/aleph-icon-192.png" },
+      { rel: "apple-touch-icon", href: "/aleph-icon-192.png" },
       { rel: "canonical", href: SITE_URL },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
