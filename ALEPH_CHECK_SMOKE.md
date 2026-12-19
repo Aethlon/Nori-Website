@@ -1,1 +1,1 @@
-Status: draft
+Status: check-run-verified
