@@ -31,7 +31,12 @@ export function Vision() {
     const list = listRef.current;
     if (!section || !list) return;
 
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     const ctx = gsap.context(() => {
+      if (prefersReduced) return;
       gsap.fromTo(
         ".vision-line-fill",
         { scaleY: 0 },
@@ -49,35 +54,14 @@ export function Vision() {
       );
     }, sectionRef);
 
-    const targets = gsap.utils.toArray<HTMLElement>(".vision-copy, .vision-card", section);
-    gsap.set(targets, { opacity: 0, y: 26 });
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return;
-        observer.disconnect();
-        gsap.to(targets, {
-          opacity: 1,
-          y: 0,
-          duration: 0.8,
-          stagger: 0.09,
-          ease: "expo.out",
-        });
-      },
-      { threshold: 0.12 },
-    );
-    observer.observe(section);
-
-    return () => {
-      observer.disconnect();
-      ctx.revert();
-    };
+    return () => ctx.revert();
   }, []);
 
   return (
     <section
       ref={sectionRef}
       id="vision"
-      className="relative scroll-mt-24 overflow-hidden border-t border-border py-32 sm:py-44"
+      className="relative scroll-mt-24 overflow-hidden border-t border-border py-24 sm:py-32"
     >
       <div
         aria-hidden
@@ -88,13 +72,11 @@ export function Vision() {
         }}
       />
 
-      <div className="relative z-10 mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12">
+      <div className="relative z-10 mx-auto max-w-[1200px] px-5 sm:px-8">
         <div className="grid gap-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
-          <div className="vision-copy lg:sticky lg:top-28 lg:self-start">
-            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-muted-foreground">
-              What we&apos;re building toward
-            </p>
-            <h2 className="mt-5 max-w-xl text-balance text-4xl font-medium leading-[1.02] tracking-[-0.045em] text-ink sm:text-5xl lg:text-6xl">
+          <div className="reveal vision-copy lg:sticky lg:top-28 lg:self-start">
+            <p className="eyebrow">What we&apos;re building toward</p>
+            <h2 className="mt-5 max-w-xl text-balance text-4xl font-medium leading-[1.02] tracking-[-0.045em] text-foreground sm:text-5xl lg:text-[3.4rem]">
               Software work should move at the speed of intent.
             </h2>
             <p className="mt-7 max-w-md text-[15px] leading-relaxed text-muted-foreground">
@@ -102,17 +84,17 @@ export function Vision() {
               review. Each tool keeps its own context. Aleph&apos;s bet is that one local agent
               window should carry the intent, execute it, and prove the result.
             </p>
-            <blockquote className="mt-10 max-w-sm border-l-2 border-cobalt/40 pl-5 text-[15px] leading-relaxed text-ink/70">
+            <blockquote className="mt-10 max-w-sm border-l-2 border-cobalt/40 pl-5 text-[15px] leading-relaxed text-foreground/70">
               We are not building a faster autocomplete. We are building the place where the work
               happens.
             </blockquote>
             <p className="mt-10 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground/50">
-              2026 → the next surface
+              2026 â†’ the next surface
             </p>
           </div>
 
           <div ref={listRef} className="relative">
-            <span aria-hidden className="absolute bottom-8 left-[11px] top-8 w-px bg-ink/10">
+            <span aria-hidden className="absolute bottom-8 left-[11px] top-8 w-px bg-border">
               <span className="vision-line-fill block h-full w-px bg-cobalt" />
             </span>
 
@@ -120,10 +102,10 @@ export function Vision() {
               {horizons.map((horizon, index) => (
                 <article
                   key={horizon.label}
-                  className={`vision-card group relative ml-8 rounded-[24px] border p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-cobalt/30 hover:bg-white sm:p-8 ${
+                  className={`reveal vision-card group relative ml-8 rounded-[24px] border p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-cobalt/30 hover:bg-white/[0.06] sm:p-8 ${
                     index === 0
-                      ? "border-cobalt/20 bg-white shadow-[0_30px_70px_-55px_rgba(36,71,255,0.45)]"
-                      : "border-ink/10 bg-white/55"
+                      ? "border-cobalt/20 bg-white/[0.04] shadow-[0_30px_70px_-55px_rgba(36,71,255,0.45)]"
+                      : "border-border bg-white/[0.03]"
                   }`}
                 >
                   <span
@@ -131,7 +113,7 @@ export function Vision() {
                     className={`absolute -left-8 top-7 grid size-[22px] place-items-center rounded-full border font-mono text-[9px] ${
                       index === 0
                         ? "border-cobalt bg-cobalt text-white"
-                        : "border-ink/20 bg-paper text-muted-foreground"
+                        : "border-border bg-white/[0.02] text-muted-foreground"
                     }`}
                   >
                     {String(index + 1).padStart(2, "0")}
@@ -144,7 +126,7 @@ export function Vision() {
                       {String(index + 1).padStart(2, "0")} / 03
                     </span>
                   </div>
-                  <h3 className="mt-6 text-2xl font-medium tracking-[-0.03em] text-ink">
+                  <h3 className="mt-6 text-2xl font-medium tracking-[-0.03em] text-foreground">
                     {horizon.title}
                   </h3>
                   <p className="mt-2.5 max-w-lg text-[14px] leading-relaxed text-muted-foreground">
@@ -156,9 +138,9 @@ export function Vision() {
           </div>
         </div>
 
-        <p className="mt-20 max-w-2xl border-t border-ink/10 pt-5 font-mono text-[10px] leading-relaxed tracking-[0.04em] text-muted-foreground/60">
-          Aleph is in active development. Nori&apos;s terminal is available now. The ADE runs
-          locally; no cloud-agent promise is attached to this round.
+        <p className="mt-20 max-w-2xl border-t border-border pt-5 font-mono text-[10px] leading-relaxed tracking-[0.04em] text-muted-foreground/60">
+          Aleph is in active development. The terminal is available now. The ADE runs locally; cloud
+          agents are coming on a paid plan.
         </p>
       </div>
     </section>

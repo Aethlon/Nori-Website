@@ -109,14 +109,12 @@ export function Features() {
   const total = String(features.length).padStart(2, "0");
 
   return (
-    <section id="features" className="relative scroll-mt-24 border-t border-border py-32 sm:py-44">
-      <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12">
+    <section id="features" className="relative scroll-mt-24 border-t border-border py-24 sm:py-32">
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
         <div className="grid gap-10 border-b border-border pb-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-16">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-muted-foreground">
-              Capabilities
-            </p>
-            <h2 className="mt-5 text-4xl font-medium leading-[1.02] tracking-[-0.045em] text-balance text-ink sm:text-5xl lg:text-6xl">
+            <p className="eyebrow">Capabilities</p>
+            <h2 className="mt-5 text-4xl font-medium leading-[1.02] tracking-[-0.045em] text-balance text-foreground sm:text-5xl lg:text-[3.4rem]">
               The work
               <br />
               behind the run.
@@ -131,7 +129,7 @@ export function Features() {
       <div
         ref={trackRef}
         className="relative hidden lg:block"
-        style={{ height: `${features.length * 68}vh` }}
+        style={{ height: `${features.length * 42}vh` }}
       >
         <div className="sticky top-0 flex h-screen items-center">
           <div
@@ -189,7 +187,7 @@ export function Features() {
                         animate={{ y: "0%", opacity: 1 }}
                         exit={reducedMotion ? { opacity: 0 } : { y: "-110%", opacity: 0.4 }}
                         transition={{ duration: 0.55, ease }}
-                        className="relative z-10 col-start-1 row-start-1 w-full pb-[0.14em] text-[clamp(2.45rem,3vw,3.35rem)] font-medium leading-[1.06] tracking-[-0.055em] text-ink"
+                        className="relative z-10 col-start-1 row-start-1 w-full pb-[0.14em] text-[clamp(2.45rem,3vw,3.35rem)] font-medium leading-[1.06] tracking-[-0.055em] text-foreground"
                       >
                         {selected.title}
                       </motion.h3>
@@ -211,7 +209,7 @@ export function Features() {
                           {selected.status}
                         </span>
                       ) : null}
-                      <p className="text-pretty text-[clamp(1.15rem,1.6vw,1.45rem)] leading-[1.55] text-ink/70">
+                      <p className="text-pretty text-[clamp(1.15rem,1.6vw,1.45rem)] leading-[1.55] text-foreground/70">
                         {selected.desc}
                       </p>
 
@@ -219,7 +217,7 @@ export function Features() {
                         {selected.details.map((detail, index) => (
                           <li
                             key={detail}
-                            className="flex gap-4 border-t border-ink/10 py-4 text-[14.5px] leading-relaxed text-ink/65"
+                            className="flex gap-4 border-t border-border py-4 text-[14.5px] leading-relaxed text-foreground/65"
                           >
                             <span className="mt-0.5 font-mono text-[10px] tracking-[0.1em] text-cobalt">
                               {String(index + 1).padStart(2, "0")}
@@ -238,7 +236,7 @@ export function Features() {
               </div>
             </div>
 
-            <div className="mt-6 flex shrink-0 items-center gap-5 border-t border-ink/10 pt-4">
+            <div className="mt-6 flex shrink-0 items-center gap-5 border-t border-border pt-4">
               <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground/60">
                 The loop
               </span>
@@ -263,7 +261,10 @@ export function Features() {
       <div className="mx-auto mt-16 max-w-[1600px] px-5 sm:px-8 lg:hidden">
         <div className="flex flex-col gap-5">
           {features.map((feature, index) => (
-            <article key={feature.title} className="rounded-2xl border border-ink/10 bg-white p-6">
+            <article
+              key={feature.title}
+              className="rounded-2xl border border-border bg-white/[0.04] p-6"
+            >
               <div className="flex items-center justify-between">
                 <span className="font-mono text-[10px] tracking-[0.14em] text-cobalt">
                   {String(index + 1).padStart(2, "0")}
@@ -279,7 +280,7 @@ export function Features() {
                   </span>
                 </div>
               </div>
-              <h3 className="mt-6 text-2xl font-semibold leading-[1.05] tracking-[-0.035em] text-ink">
+              <h3 className="mt-6 text-2xl font-semibold leading-[1.05] tracking-[-0.035em] text-foreground">
                 {feature.title}
               </h3>
               <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground">
@@ -289,7 +290,7 @@ export function Features() {
                 {feature.details.map((detail) => (
                   <li
                     key={detail}
-                    className="border-t border-ink/10 py-2.5 text-[13px] leading-relaxed text-ink/65"
+                    className="border-t border-border py-2.5 text-[13px] leading-relaxed text-foreground/65"
                   >
                     {detail}
                   </li>

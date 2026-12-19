@@ -18,13 +18,13 @@ export const Route = createFileRoute("/changelog")({
       {
         name: "description",
         content:
-          "Released Nori builds and the current Aleph development log. Development entries are not downloadable releases.",
+          "Released builds and the current Aleph development log. Development entries are not downloadable releases.",
       },
       { property: "og:title", content: "Changelog — Aleph" },
       {
         property: "og:description",
         content:
-          "Released Nori builds and the current Aleph development log. Development entries are clearly marked and not downloadable releases.",
+          "Released builds and the current Aleph development log. Development entries are clearly marked and not downloadable releases.",
       },
     ],
   }),
@@ -53,15 +53,15 @@ type Entry = {
 
 const released: Entry[] = [
   {
-    id: "nori-v1-0-1",
+    id: "aleph-v1-0-1",
     kind: "released",
     date: "July 7, 2026",
     dateISO: "2026-07-07",
-    title: "Nori terminal",
+    title: "Aleph terminal",
     version: "1.0.1",
     summary:
-      "The first public Nori build: a studio-grade terminal in Rust + Tauri for Windows, macOS, and Linux.",
-    categories: ["Nori", "Terminal", "Released"],
+      "The first public Aleph build: a studio-grade terminal in Rust + Tauri for Windows, macOS, and Linux.",
+    categories: ["Aleph", "Terminal", "Released"],
     htmlUrl: "https://github.com/Aethlon/Nori/releases/tag/v1.0.1",
     groups: [
       {
@@ -338,7 +338,7 @@ function ChangelogPage() {
                 Changelog
               </h1>
               <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-muted-foreground">
-                Released Nori builds and the current Aleph development log. Development entries are
+                Released builds and the current Aleph development log. Development entries are
                 clearly marked; they are not downloadable releases.
               </p>
             </div>
@@ -357,7 +357,7 @@ function ChangelogPage() {
                     className="text-muted-foreground/40 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-cobalt"
                   />
                 </div>
-                <p className="mt-2 text-[14px] text-ink/75">Nori v1.0.1 · July 7, 2026</p>
+                <p className="mt-2 text-[14px] text-ink/75">v1.0.1 · July 7, 2026</p>
                 <p className="mt-1 text-[11.5px] text-muted-foreground/60">
                   Downloadable terminal build
                 </p>
@@ -396,7 +396,7 @@ function ChangelogPage() {
                 </h2>
               </div>
               <p className="max-w-sm text-[12.5px] leading-relaxed text-muted-foreground/70">
-                Only released Nori builds appear here. Aleph preview notes live in the development
+                Only released builds appear here. Aleph preview notes live in the development
                 section.
               </p>
             </div>
@@ -436,15 +436,15 @@ function ChangelogPage() {
         <section className="border-t border-ink/10 py-10">
           <div className="mx-auto flex max-w-[1280px] flex-col gap-4 px-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
             <p className="max-w-xl font-mono text-[9.5px] leading-relaxed tracking-[0.04em] text-muted-foreground/55">
-              Nori v1.0.1 is the released build in this log. Aleph development entries are notes on
-              work in progress, not downloads.
+              v1.0.1 is the released build in this log. Aleph development entries are notes on work
+              in progress, not downloads.
             </p>
             <div className="flex flex-wrap items-center gap-4">
               <Link
                 to="/download"
                 className="group inline-flex items-center gap-1.5 text-[12px] text-muted-foreground transition-colors hover:text-cobalt"
               >
-                Download Nori
+                Download Aleph
                 <ArrowUpRight
                   size={12}
                   className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"

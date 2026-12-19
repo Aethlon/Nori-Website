@@ -6,7 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 if (typeof window !== "undefined") gsap.registerPlugin(ScrollTrigger);
 
 /**
- * Workflow section — visually demonstrates how Nori integrates
+ * Workflow section — visually demonstrates how Aleph integrates
  * shell, Git, Docker, and files into a unified workspace.
  * Full-width layout with a multi-pane terminal mockup as the focal point.
  */
@@ -95,7 +95,7 @@ export function Workflow() {
                   <span className="size-2.5 rounded-full bg-[#28c840]/70" />
                 </div>
                 <span className="text-[12px] font-mono text-white/80 font-medium ml-1">
-                  nori — ~/project
+                  aleph — ~/project
                 </span>
               </div>
               <div className="flex items-center gap-3 text-[10px] font-mono uppercase tracking-[0.08em] text-muted-foreground/60">
@@ -251,9 +251,9 @@ export function Workflow() {
         {/* Narrative text */}
         <div className="reveal mt-12 sm:mt-14 max-w-lg">
           <p className="text-muted-foreground leading-relaxed">
-            Traditional terminals force you to context-switch between tools. Nori treats your shell,
-            version control, containers, and file system as a single integrated environment — each
-            pane aware of the others, each action flowing naturally into the next.
+            Traditional terminals force you to context-switch between tools. Aleph treats your
+            shell, version control, containers, and file system as a single integrated environment —
+            each pane aware of the others, each action flowing naturally into the next.
           </p>
         </div>
       </div>

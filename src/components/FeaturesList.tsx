@@ -103,7 +103,7 @@ export function FeaturesList() {
             One terminal. Every workflow.
           </h2>
           <p className="reveal mt-5 text-neutral-400 leading-relaxed max-w-lg text-base">
-            Nori combines the tools you already use into a single, fast surface.
+            Aleph combines the tools you already use into a single, fast surface.
           </p>
         </div>
 

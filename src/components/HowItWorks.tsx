@@ -7,7 +7,7 @@ const steps = [
     title: "Say what should be true",
     copy: "Attach the error, file, or screenshot. State the outcome, not the steps.",
     surface: (
-      <div className="rounded-xl border border-ink/10 bg-white p-3">
+      <div className="rounded-xl border border-border bg-white/[0.04] p-3">
         <div className="flex items-center justify-between gap-2">
           <span className="font-mono text-[8.5px] uppercase tracking-[0.12em] text-muted-foreground/55">
             new session
@@ -17,20 +17,20 @@ const steps = [
             preview
           </span>
         </div>
-        <p className="mt-3 text-[11.5px] leading-relaxed text-ink/75">
+        <p className="mt-3 text-[11.5px] leading-relaxed text-foreground/75">
           Add retry with backoff to the webhook sender. Keep the existing signature.
         </p>
         <div className="mt-3 flex flex-wrap gap-1.5">
           {["@ sender.ts", "# issue", "screenshot"].map((chip) => (
             <span
               key={chip}
-              className="rounded-md border border-ink/10 bg-paper/70 px-1.5 py-1 font-mono text-[8px] text-muted-foreground/70"
+              className="rounded-md border border-border bg-white/[0.04]/[0.03] px-1.5 py-1 font-mono text-[8px] text-muted-foreground/70"
             >
               {chip}
             </span>
           ))}
         </div>
-        <div className="mt-3 flex items-center justify-between border-t border-ink/10 pt-2">
+        <div className="mt-3 flex items-center justify-between border-t border-border pt-2">
           <span className="font-mono text-[8px] uppercase tracking-[0.1em] text-muted-foreground/45">
             plan · work
           </span>
@@ -78,7 +78,7 @@ const steps = [
     title: "Work stays in its own checkout",
     copy: "The change lands in a worktree with a live diff and a checkpoint. Your checkout and branch stay untouched.",
     surface: (
-      <div className="rounded-xl border border-ink/10 bg-white p-3">
+      <div className="rounded-xl border border-border bg-white/[0.04] p-3">
         <div className="flex items-center justify-between gap-2">
           <span className="flex items-center gap-1.5 font-mono text-[8.5px] uppercase tracking-[0.1em] text-muted-foreground/55">
             <GitBranch size={10} strokeWidth={1.8} />
@@ -88,11 +88,11 @@ const steps = [
             isolated
           </span>
         </div>
-        <p className="mt-2 font-mono text-[10px] text-ink/75">feat/webhook-retry</p>
-        <div className="mt-3 space-y-1.5 border-t border-ink/10 pt-2">
+        <p className="mt-2 font-mono text-[10px] text-foreground/75">feat/webhook-retry</p>
+        <div className="mt-3 space-y-1.5 border-t border-border pt-2">
           <div className="flex items-center justify-between font-mono text-[8.5px] text-muted-foreground/60">
             <span>checkpoint</span>
-            <span className="text-ink/55">before edit</span>
+            <span className="text-foreground/55">before edit</span>
           </div>
           <div className="flex items-center justify-between font-mono text-[8.5px] text-muted-foreground/60">
             <span>diff</span>
@@ -139,15 +139,13 @@ export function HowItWorks() {
   return (
     <section
       id="how-it-works"
-      className="relative scroll-mt-24 border-t border-border py-28 sm:py-36"
+      className="relative scroll-mt-24 border-t border-border py-20 sm:py-28"
     >
-      <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12">
-        <div className="grid gap-8 border-b border-ink/10 pb-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-end lg:gap-16">
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+        <div className="grid gap-8 border-b border-border pb-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-end lg:gap-16">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-muted-foreground">
-              How it works
-            </p>
-            <h2 className="mt-4 max-w-2xl text-balance text-4xl font-medium leading-[1.02] tracking-[-0.045em] text-ink sm:text-5xl lg:text-6xl">
+            <p className="eyebrow">How it works</p>
+            <h2 className="mt-4 max-w-2xl text-balance text-4xl font-medium leading-[1.02] tracking-[-0.045em] text-foreground sm:text-5xl lg:text-[3.4rem]">
               From intent to
               <br />
               verified change.
@@ -168,7 +166,7 @@ export function HowItWorks() {
           {steps.map((step) => (
             <article
               key={step.number}
-              className="group relative flex flex-col rounded-[22px] border border-ink/10 bg-white/55 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-cobalt/25 hover:bg-white sm:p-5"
+              className="group relative flex flex-col rounded-[22px] border border-border bg-white/[0.02] p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-cobalt/25 hover:bg-white/[0.04] sm:p-5"
             >
               <div className="flex items-center justify-between gap-3">
                 <span className="font-mono text-[10px] tracking-[0.12em] text-cobalt">
@@ -181,7 +179,7 @@ export function HowItWorks() {
 
               <div className="mt-4">{step.surface}</div>
 
-              <h3 className="mt-5 text-[17px] font-semibold leading-[1.15] tracking-[-0.025em] text-ink">
+              <h3 className="mt-5 text-[17px] font-semibold leading-[1.15] tracking-[-0.025em] text-foreground">
                 {step.title}
               </h3>
               <p className="mt-2 text-[12.5px] leading-relaxed text-muted-foreground">

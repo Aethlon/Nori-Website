@@ -16,17 +16,17 @@ const SITE_URL = "https://nori-terminal.pages.dev";
 const JSON_LD = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: "Nori",
+  name: "Aleph",
   operatingSystem: "Windows, macOS, Linux",
   applicationCategory: "DeveloperApplication",
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   description:
-    "Nori is a fast, context-aware developer terminal built in Rust. A modern terminal emulator with Git, Docker, SSH, and system metrics integration. Free developer preview for Windows, macOS, and Linux.",
+    "Aleph is a local-first agentic coding studio built in Rust: a native agent window with isolated worktrees, checkpoints, review, and a terminal-grade workspace.",
   url: SITE_URL,
-  applicationSubCategory: "Terminal Emulator",
+  applicationSubCategory: "Developer Tools",
   downloadUrl: `${SITE_URL}/download`,
   featureList:
-    "Git integration, Docker management, SSH sessions, Multiple shells, System monitoring, Custom themes",
+    "Agent window, isolated worktrees, checkpoints, code review, language intelligence, terminal and Git",
   screenshot: `${SITE_URL}/preview.png`,
 });
 
@@ -92,51 +92,48 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      { title: "Nori — A Modern Terminal Emulator for Developers | Fast, Rust-Powered" },
+      { title: "Aleph — The Agentic Coding Studio" },
       {
         name: "description",
         content:
-          "Nori is a fast, context-aware terminal emulator built in Rust. Git, Docker, SSH, multi-shell support, and system monitoring in one studio-grade workspace. Free developer preview for Windows, macOS, and Linux.",
+          "Aleph is a local-first agentic coding studio built in Rust. The agent runs the session in its own window, edits in an isolated worktree, and proves the change with checks. Developer preview for Windows, macOS, and Linux.",
       },
       {
         name: "keywords",
         content:
-          "terminal, terminal emulator, developer terminal, rust terminal, modern terminal, git terminal, developer tools, nori, command line, CLI, terminal app, mac terminal alternative, windows terminal alternative, linux terminal, ssh terminal, docker terminal",
+          "aleph, agentic coding, ai coding agent, agent window, rust, developer tools, worktree, code review, terminal, developer preview",
       },
-      { name: "author", content: "Nori" },
+      { name: "author", content: "Aleph" },
       { name: "robots", content: "index, follow" },
       { name: "theme-color", content: "#0A0A0A" },
       // Open Graph
       { property: "og:type", content: "website" },
       { property: "og:url", content: SITE_URL },
-      { property: "og:site_name", content: "Nori" },
-      { property: "og:title", content: "Nori — A Modern Terminal Emulator for Developers" },
+      { property: "og:site_name", content: "Aleph" },
+      { property: "og:title", content: "Aleph — The Agentic Coding Studio" },
       {
         property: "og:description",
         content:
-          "Nori is a fast, context-aware terminal emulator built in Rust. Studio-grade workspace with Git, Docker, SSH, and system metrics. Free preview for Windows, macOS, and Linux.",
+          "A local-first agent window: a native Rust agent runs the session, edits in an isolated worktree, and proves the change before it merges.",
       },
       { property: "og:image", content: `${SITE_URL}/preview.png` },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       {
         property: "og:image:alt",
-        content:
-          "Nori terminal emulator — a modern, dark developer terminal with Git, Docker, and SSH integration",
+        content: "Aleph agentic coding studio — the agent window",
       },
       { property: "og:locale", content: "en_US" },
       // Twitter / X
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@nori_terminal" },
-      { name: "twitter:creator", content: "@nori_terminal" },
-      { name: "twitter:title", content: "Nori — A Modern Terminal Emulator for Developers" },
+      { name: "twitter:title", content: "Aleph — The Agentic Coding Studio" },
       {
         name: "twitter:description",
         content:
-          "Nori is a fast, context-aware terminal emulator built in Rust. Studio-grade workspace with Git, Docker, SSH, and system metrics. Free preview.",
+          "A local-first agent window: a native Rust agent runs the session, edits in an isolated worktree, and proves the change before it merges.",
       },
       { name: "twitter:image", content: `${SITE_URL}/preview.png` },
-      { name: "twitter:image:alt", content: "Nori terminal emulator workspace screenshot" },
+      { name: "twitter:image:alt", content: "Aleph agent window" },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/aleph-icon.svg" },

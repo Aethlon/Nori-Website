@@ -32,18 +32,18 @@ export const Route = createFileRoute("/download")({
   component: DownloadPage,
   head: () => ({
     meta: [
-      { title: "Download Nori — Aleph" },
+      { title: "Download Aleph — Aleph" },
       {
         name: "description",
         content:
-          "Download Nori for free, or join the Aleph preview. A studio-grade terminal built in Rust + Tauri for Windows, macOS, and Linux. Free early access with no account required.",
+          "Download Aleph for free, or join the Aleph preview. A studio-grade terminal built in Rust + Tauri for Windows, macOS, and Linux. Free early access with no account required.",
       },
-      { property: "og:title", content: "Download Nori — Aleph" },
+      { property: "og:title", content: "Download Aleph — Aleph" },
       { property: "og:url", content: "https://nori-terminal.pages.dev/download" },
       {
         property: "og:description",
         content:
-          "Download Nori for free. Studio-grade terminal emulator built in Rust + Tauri for Windows, macOS, and Linux. No account required.",
+          "Download Aleph for free. Studio-grade terminal emulator built in Rust + Tauri for Windows, macOS, and Linux. No account required.",
       },
       { name: "robots", content: "index, follow" },
     ],
@@ -288,14 +288,14 @@ function DownloadPage() {
           >
             Download{" "}
             <span className="bg-gradient-to-r from-foreground via-foreground to-muted-foreground bg-clip-text">
-              Nori
+              Aleph
             </span>
           </motion.h1>
           <motion.p
             variants={fadeUp}
             className="text-lg sm:text-xl text-muted-foreground max-w-lg mx-auto leading-relaxed"
           >
-            Nori is available now. Aleph is in development.
+            The terminal is available now. Aleph is in development.
             <br className="hidden sm:block" />
             No account required. Choose your platform and start in seconds.
           </motion.p>
@@ -311,7 +311,7 @@ function DownloadPage() {
             <div>
               <p className="text-sm font-medium text-cobalt">iPadOS detected</p>
               <p className="text-sm text-muted-foreground mt-0.5">
-                Nori is a native desktop app and is not compatible with iPadOS.
+                Aleph is a native desktop app and is not compatible with iPadOS.
               </p>
             </div>
           </motion.div>
@@ -542,7 +542,7 @@ function DownloadPage() {
           className="mt-16 pt-8 border-t border-border/40 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground/60"
         >
           <p>
-            Nori is in Developer Preview. Expect rough edges. ALEPH is open source under MIT — the
+            Aleph is in Developer Preview. Expect rough edges. ALEPH is open source under MIT — the
             source goes live soon.
           </p>
           <div className="flex gap-6">

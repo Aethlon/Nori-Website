@@ -48,7 +48,7 @@ export function DownloadModal({ onClose }: { onClose: () => void }) {
                 Early Access
               </span>
             </div>
-            <h2 className="text-2xl font-medium tracking-tight text-foreground">Download Nori</h2>
+            <h2 className="text-2xl font-medium tracking-tight text-foreground">Download Aleph</h2>
             <p className="mt-1 text-[13px] text-muted-foreground">
               Studio-grade terminal · v{VERSION}
             </p>

@@ -174,7 +174,7 @@ export function Statement() {
 
         {/* Subtitle */}
         <p className="mt-10 text-[15px] sm:text-[16px] text-muted-foreground/60 text-center max-w-md leading-relaxed font-light">
-          We built Nori because developers deserve a workspace that respects their focus.
+          We built Aleph because developers deserve a workspace that respects their focus.
         </p>
       </div>
     </section>

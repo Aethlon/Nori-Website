@@ -48,6 +48,32 @@
   --color-accent-foreground: #ffffff;
 }
 
+/* The marketing landing runs dark, in the Linear/ServerOS register: near-black
+   canvas, hairline borders, one electric accent. Scoped so the dashboard, docs
+   and app surfaces keep their own identity. */
+.landing-dark {
+  --color-background: #050505;
+  --color-foreground: #f4f4f2;
+  --color-muted: #101014;
+  --color-muted-foreground: #8b8b93;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.16);
+  --color-card: #0b0b0f;
+  --color-card-hover: #111117;
+  --color-accent: #5b76ff;
+  --color-accent-foreground: #ffffff;
+  --color-ink: #f4f4f2;
+  --color-paper: #07070a;
+  --color-cobalt: #5b76ff;
+  --color-cobalt-bright: #9db0ff;
+
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  font-family: "Geist", ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "ss01", "cv01";
+}
+
 /* Paint the document itself for the light landing so overscroll and browser
    chrome stay on paper rather than flashing the dark app default. */
 html.landing-light-page {
@@ -58,6 +84,180 @@ html.landing-light-page {
 html.landing-light-page body {
   background-color: #f3f3ee;
   color: #0b0b0c;
+}
+
+html.landing-dark-page {
+  background-color: #07070a;
+  color-scheme: dark;
+}
+
+html.landing-dark-page body {
+  background-color: #07070a;
+  color: #f4f4f2;
+}
+
+/* Landing atmosphere ------------------------------------------------------ */
+
+.landing-hero-glow {
+  background: radial-gradient(
+    62% 58% at 50% 0%,
+    rgba(91, 118, 255, 0.24) 0%,
+    rgba(91, 118, 255, 0.07) 38%,
+    transparent 72%
+  );
+}
+
+.landing-hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(70% 62% at 50% 0%, black 0%, transparent 78%);
+  -webkit-mask-image: radial-gradient(70% 62% at 50% 0%, black 0%, transparent 78%);
+}
+
+/* A dither square field, the texture both references use at the frame edge. */
+.landing-dither {
+  background-image: repeating-conic-gradient(
+    rgba(91, 118, 255, 0.5) 0% 25%,
+    transparent 0% 50%
+  );
+  background-size: 8px 8px;
+  opacity: 0.4;
+  mask-image: linear-gradient(to bottom right, black 0%, transparent 62%);
+  -webkit-mask-image: linear-gradient(to bottom right, black 0%, transparent 62%);
+}
+
+.landing-rule {
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255, 255, 255, 0.14) 24%,
+    rgba(255, 255, 255, 0.14) 76%,
+    transparent
+  );
+  height: 1px;
+}
+
+/* Terminal card ------------------------------------------------------------ */
+
+.terminal-shell {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background:
+    radial-gradient(120% 140% at 12% 0%, rgba(91, 118, 255, 0.09), transparent 52%),
+    #0a0a0e;
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.04) inset,
+    0 40px 120px -60px rgba(91, 118, 255, 0.5);
+}
+
+.terminal-shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.03), transparent 30%);
+}
+
+/* Product frame ------------------------------------------------------------ */
+
+.product-frame {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #0a0a0e;
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.05) inset,
+    0 60px 160px -70px rgba(0, 0, 0, 0.95),
+    0 24px 80px -40px rgba(0, 0, 0, 0.85);
+}
+
+.product-frame::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.12),
+    transparent 18%,
+    transparent 82%,
+    rgba(255, 255, 255, 0.08)
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  padding: 1px;
+}
+
+/* Nav ---------------------------------------------------------------------- */
+
+.landing-dark .nav-shell {
+  background: linear-gradient(to bottom, rgba(5, 5, 5, 0.94) 55%, rgba(5, 5, 5, 0));
+  backdrop-filter: blur(14px) saturate(1.15);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  mask-image: linear-gradient(to bottom, black 72%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 72%, transparent 100%);
+}
+
+.pill-primary {
+  background: #f4f4f2;
+  color: #08080a;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.18) inset,
+    0 12px 32px -18px rgba(255, 255, 255, 0.35);
+}
+
+.pill-primary:hover {
+  background: #ffffff;
+}
+
+.pill-primary:active {
+  transform: translateY(1px);
+}
+
+.pill-ghost {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.03);
+  color: #f4f4f2;
+}
+
+.pill-ghost:hover {
+  border-color: rgba(255, 255, 255, 0.26);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Section eyebrow ---------------------------------------------------------- */
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  background: var(--color-muted-foreground);
+}
+
+/* Provider marquee --------------------------------------------------------- */
+
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
 }
 
 html.light {
@@ -150,6 +350,9 @@ html.light {
   .font-mono {
     font-family: var(--font-mono);
   }
+  .font-serif {
+    font-family: "Instrument Serif", ui-serif, Georgia, serif;
+  }
   .text-balance {
     text-wrap: balance;
   }
@@ -173,6 +376,48 @@ html.light {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* One visible focus treatment across the landing. */
+:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.45);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Hero entrance: CSS-only so the copy never waits on a JS animation frame. */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-rise {
+  animation: hero-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-rise-1 {
+  animation-delay: 0.06s;
+}
+.hero-rise-2 {
+  animation-delay: 0.12s;
+}
+.hero-rise-3 {
+  animation-delay: 0.18s;
+}
+.hero-rise-4 {
+  animation-delay: 0.24s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise {
+    animation: none;
   }
 }
 

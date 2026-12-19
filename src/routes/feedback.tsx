@@ -12,13 +12,13 @@ export const Route = createFileRoute("/feedback")({
       {
         name: "description",
         content:
-          "Send feedback for Aleph and Nori. Report bugs, suggest features, or share what your workflow needs next.",
+          "Send feedback for Aleph. Report bugs, suggest features, or share what your workflow needs next.",
       },
       { property: "og:title", content: "Send Feedback — Aleph" },
       {
         property: "og:description",
         content:
-          "Send feedback for Aleph and Nori. Report bugs, suggest features, or share what your workflow needs next.",
+          "Send feedback for Aleph. Report bugs, suggest features, or share what your workflow needs next.",
       },
     ],
   }),
@@ -106,7 +106,7 @@ function FeedbackPage() {
               <div className="reveal">
                 <p className="text-lg text-foreground/90 leading-relaxed max-w-sm">
                   Tell us what's working, what isn't, and what's missing. Short answers are fine.
-                  Every note reaches the team that builds Aleph and Nori.
+                  Every note reaches the team that builds Aleph.
                 </p>
               </div>
 

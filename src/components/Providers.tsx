@@ -38,14 +38,12 @@ const notOffered = [
 
 export function Providers() {
   return (
-    <section id="providers" className="relative scroll-mt-24 border-t border-border py-28 sm:py-36">
-      <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12">
-        <div className="grid gap-10 border-b border-ink/10 pb-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-end lg:gap-20">
+    <section id="providers" className="relative scroll-mt-24 border-t border-border py-20 sm:py-28">
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+        <div className="grid gap-10 border-b border-border pb-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-end lg:gap-20">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-muted-foreground">
-              Model access
-            </p>
-            <h2 className="mt-5 max-w-3xl text-balance text-4xl font-medium leading-[1.02] tracking-[-0.045em] text-ink sm:text-5xl lg:text-6xl">
+            <p className="eyebrow">Model access</p>
+            <h2 className="mt-5 max-w-3xl text-balance text-4xl font-medium leading-[1.02] tracking-[-0.045em] text-foreground sm:text-5xl lg:text-[3.4rem]">
               Connections,
               <br />
               not another harness.
@@ -58,7 +56,7 @@ export function Providers() {
         </div>
 
         <div className="mt-10 grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
-          <div className="rounded-[26px] border border-ink/10 bg-white/65 p-5 sm:p-7">
+          <div className="rounded-[26px] border border-border bg-white/[0.03] p-5 sm:p-7">
             <div className="flex items-center gap-3">
               <span className="grid size-9 place-items-center rounded-xl border border-cobalt/20 bg-cobalt/[0.055] text-cobalt">
                 <Plug size={16} strokeWidth={1.7} />
@@ -67,7 +65,7 @@ export function Providers() {
                 <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-cobalt">
                   Official connections
                 </p>
-                <h3 className="mt-1 text-xl font-medium tracking-[-0.03em] text-ink">
+                <h3 className="mt-1 text-xl font-medium tracking-[-0.03em] text-foreground">
                   Model access you bring
                 </h3>
               </div>
@@ -77,10 +75,10 @@ export function Providers() {
               {connections.map((item) => (
                 <li
                   key={item.name}
-                  className="grid gap-2 border-t border-ink/10 py-4 sm:grid-cols-[1fr_auto] sm:items-center"
+                  className="grid gap-2 border-t border-border py-4 sm:grid-cols-[1fr_auto] sm:items-center"
                 >
                   <div>
-                    <p className="text-[14px] font-medium text-ink">{item.name}</p>
+                    <p className="text-[14px] font-medium text-foreground">{item.name}</p>
                     <p className="mt-1 text-[12.5px] leading-relaxed text-muted-foreground">
                       {item.detail}
                     </p>
@@ -93,22 +91,22 @@ export function Providers() {
               ))}
             </ul>
 
-            <p className="mt-5 border-t border-ink/10 pt-3 text-[11.5px] leading-relaxed text-muted-foreground/65">
+            <p className="mt-5 border-t border-border pt-3 text-[11.5px] leading-relaxed text-muted-foreground/65">
               Aleph runs its own loop. A provider supplies model access; it does not replace the
               harness, the worktree, or the review step.
             </p>
           </div>
 
-          <div className="rounded-[26px] border border-ink/10 bg-paper/55 p-5 sm:p-7">
+          <div className="rounded-[26px] border border-border bg-white/[0.02] p-5 sm:p-7">
             <div className="flex items-center gap-3">
-              <span className="grid size-9 place-items-center rounded-xl border border-ink/10 bg-white text-muted-foreground">
+              <span className="grid size-9 place-items-center rounded-xl border border-border bg-white/[0.04] text-muted-foreground">
                 <ShieldAlert size={16} strokeWidth={1.7} />
               </span>
               <div>
                 <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground/65">
                   Not part of Aleph
                 </p>
-                <h3 className="mt-1 text-xl font-medium tracking-[-0.03em] text-ink">
+                <h3 className="mt-1 text-xl font-medium tracking-[-0.03em] text-foreground">
                   What this is not
                 </h3>
               </div>
@@ -116,10 +114,10 @@ export function Providers() {
 
             <ul className="mt-6">
               {notOffered.map((item) => (
-                <li key={item.name} className="border-t border-ink/10 py-4">
+                <li key={item.name} className="border-t border-border py-4">
                   <div className="flex items-center justify-between gap-3">
-                    <p className="text-[14px] font-medium text-ink/75">{item.name}</p>
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-ink/10 px-2.5 py-1 font-mono text-[8.5px] uppercase tracking-[0.11em] text-muted-foreground/60">
+                    <p className="text-[14px] font-medium text-foreground/75">{item.name}</p>
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-border px-2.5 py-1 font-mono text-[8.5px] uppercase tracking-[0.11em] text-muted-foreground/60">
                       <Minus size={10} strokeWidth={2.2} />
                       {item.status}
                     </span>
@@ -133,7 +131,7 @@ export function Providers() {
 
             <a
               href="/docs"
-              className="mt-5 inline-flex items-center gap-1.5 text-[12.5px] text-ink/65 transition-colors hover:text-cobalt"
+              className="mt-5 inline-flex items-center gap-1.5 text-[12.5px] text-foreground/65 transition-colors hover:text-cobalt"
             >
               Read the provider notes
               <ArrowUpRight size={13} strokeWidth={1.6} />

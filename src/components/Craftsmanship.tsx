@@ -70,13 +70,13 @@ export function Craftsmanship() {
       <div className="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12">
         <div className="mb-16 max-w-2xl select-none sm:mb-20">
           <p className="reveal mb-4 font-mono text-xs uppercase tracking-[0.22em] text-muted-foreground">
-            Built on Nori
+            Built on Aleph
           </p>
           <h2 className="reveal mt-4 text-3xl font-medium leading-[1.05] tracking-[-0.035em] text-balance text-foreground md:text-5xl">
             The foundation under the agent window.
           </h2>
           <p className="reveal mt-5 max-w-lg text-base leading-relaxed text-muted-foreground">
-            Nori&apos;s engineering is the base Aleph runs on: a native core, local-first defaults,
+            Aleph&apos;s engineering is the base Aleph runs on: a native core, local-first defaults,
             and honest edges around providers and remote work.
           </p>
         </div>
@@ -93,7 +93,7 @@ export function Craftsmanship() {
 
 function PrincipleCard({ principle, index }: { principle: (typeof principles)[0]; index: number }) {
   return (
-    <article className="craft-card group relative overflow-hidden rounded-2xl border border-border bg-card p-7 transition-all duration-300 hover:-translate-y-1 hover:border-ink/20 hover:bg-muted hover:shadow-[0_24px_60px_-40px_rgba(36,71,255,0.35)] sm:p-8">
+    <article className="craft-card group relative overflow-hidden rounded-2xl border border-border bg-card p-7 transition-all duration-300 hover:-translate-y-1 hover:border-border hover:bg-muted hover:shadow-[0_24px_60px_-40px_rgba(36,71,255,0.35)] sm:p-8">
       <span aria-hidden className="craft-card-pixels" />
       <div className="relative z-10 flex items-center justify-between mb-8">
         <span className="text-xs font-mono uppercase tracking-[0.22em] text-muted-foreground/70">

@@ -116,8 +116,8 @@ export function Performance() {
               you can feel.
             </h2>
             <p className="reveal mt-5 text-muted-foreground leading-relaxed max-w-md text-[14.5px]">
-              Nori is written in Rust with a RAM-only session cache and async-first execution model.
-              The result is a terminal that disappears into your flow.
+              Aleph is written in Rust with a RAM-only session cache and async-first execution
+              model. The result is a terminal that disappears into your flow.
             </p>
 
             <div ref={specListRef} className="mt-10 space-y-3.5 text-[13px] font-mono">

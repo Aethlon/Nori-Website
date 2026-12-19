@@ -51,7 +51,7 @@ const blocks = [
   },
   {
     prompt: "~/acme/web",
-    command: "nori jump api",
+    command: "aleph jump api",
     duration: "4ms",
     status: "ok" as const,
     output: (
@@ -115,8 +115,8 @@ export function Experience() {
               Context-aware.
             </h2>
             <p className="reveal mt-5 text-muted-foreground leading-relaxed max-w-md">
-              Every interaction is intentional. Nori organizes work into structured blocks, surfaces
-              the right context at the right time, and stays out of your way otherwise.
+              Every interaction is intentional. Aleph organizes work into structured blocks,
+              surfaces the right context at the right time, and stays out of your way otherwise.
             </p>
 
             <ul ref={listRef} className="mt-8 space-y-4 text-sm">

@@ -45,7 +45,7 @@ export function OverviewSection() {
     {
       icon: GitBranch,
       title: "Deep Git Integration",
-      body: "Live branch status, inline diffs, stage/unstage/discard per-file, commit, branch switching, stash management — all without leaving Nori.",
+      body: "Live branch status, inline diffs, stage/unstage/discard per-file, commit, branch switching, stash management — all without leaving Aleph.",
       details: [
         {
           label: "Status Polling",
@@ -83,7 +83,7 @@ export function OverviewSection() {
       title: "Keyboard-First Design",
       body: "Everything from panel switching to container management is reachable without touching the mouse.",
       details: [
-        { label: "Config", value: "Declarative keymap bindings in ~/.nori/keybindings.toml" },
+        { label: "Config", value: "Declarative keymap bindings in ~/.aleph/keybindings.toml" },
         { label: "Combos", value: "Vim-friendly modes and quick prompt shortcuts" },
         {
           label: "Mouse Override",
@@ -96,13 +96,13 @@ export function OverviewSection() {
   return (
     <>
       <p>
-        Nori is a high-performance terminal workspace built entirely in{" "}
+        Aleph is a high-performance terminal workspace built entirely in{" "}
         <span className="text-white/90 font-normal">Rust</span>. It combines your shell, Git,
         Docker, file system, and system monitoring into a single TUI application — designed for
         developers who live in the terminal but want the organizational power of a modern IDE.
       </p>
       <p>
-        Every interaction is keyboard-first. Every panel is one shortcut away. Nori minimizes
+        Every interaction is keyboard-first. Every panel is one shortcut away. Aleph minimizes
         context switching and maximizes speed — cold start in under 50ms, sub-millisecond block
         rendering, and 14MB memory at rest.
       </p>
@@ -187,7 +187,7 @@ export function TroubleshootingSection() {
   const items = [
     {
       issue: "Glyphs render as boxes or question marks",
-      fix: "You don't have a Nerd Font installed. Download JetBrainsMono Nerd Font from the Fonts section and set it as your terminal font. On Windows, Nori attempts auto-installation on first launch, but if your terminal emulator captures fonts or permissions restrict it, manual installation is required.",
+      fix: "You don't have a Nerd Font installed. Download JetBrainsMono Nerd Font from the Fonts section and set it as your terminal font. On Windows, Aleph attempts auto-installation on first launch, but if your terminal emulator captures fonts or permissions restrict it, manual installation is required.",
     },
     {
       issue: "Slow first launch (several seconds)",
@@ -195,7 +195,7 @@ export function TroubleshootingSection() {
     },
     {
       issue: "Docker panel shows nothing",
-      fix: "Ensure the Docker daemon is running before launching Nori. On Windows, start Docker Desktop first. Verify your Docker socket permissions (e.g. check /var/run/docker.sock path or group ownership on Linux).",
+      fix: "Ensure the Docker daemon is running before launching Aleph. On Windows, start Docker Desktop first. Verify your Docker socket permissions (e.g. check /var/run/docker.sock path or group ownership on Linux).",
     },
     {
       issue: "Git panel shows no files",
@@ -203,7 +203,7 @@ export function TroubleshootingSection() {
     },
     {
       issue: "Ctrl+C doesn't interrupt the process",
-      fix: "Nori handles Ctrl+C internally. If a process is running, it sends SIGINT. If nothing is running, it clears input. If a selection is active, it copies to clipboard.",
+      fix: "Aleph handles Ctrl+C internally. If a process is running, it sends SIGINT. If nothing is running, it clears input. If a selection is active, it copies to clipboard.",
     },
     {
       issue: "Alt shortcuts don't work",
@@ -218,8 +218,8 @@ export function TroubleshootingSection() {
       fix: "This happens with commands that buffer their output. Most interactive commands stream correctly. Built-in commands (ls, cat) execute synchronously by design.",
     },
     {
-      issue: "Can't exit Nori",
-      fix: "Press Ctrl+D with empty input, or type 'exit'. Nori saves history and kills all child processes on exit.",
+      issue: "Can't exit Aleph",
+      fix: "Press Ctrl+D with empty input, or type 'exit'. Aleph saves history and kills all child processes on exit.",
     },
     {
       issue: "Mouse selection doesn't work",

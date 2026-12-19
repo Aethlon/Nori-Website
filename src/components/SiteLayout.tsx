@@ -14,11 +14,13 @@ export function SiteLayout({
   children,
   forceDark = false,
   landingLight = false,
+  landingDark = false,
   footer = true,
 }: {
   children: React.ReactNode;
   forceDark?: boolean;
   landingLight?: boolean;
+  landingDark?: boolean;
   footer?: boolean;
 }) {
   const mainRef = useRef<HTMLDivElement>(null);
@@ -33,6 +35,15 @@ export function SiteLayout({
     root.classList.add("landing-light-page");
     return () => root.classList.remove("landing-light-page");
   }, [landingLight]);
+
+  // The marketing landing now runs dark; paint the document too so overscroll
+  // and browser chrome match the near-black canvas.
+  useEffect(() => {
+    if (!landingDark || typeof document === "undefined") return;
+    const root = document.documentElement;
+    root.classList.add("landing-dark-page");
+    return () => root.classList.remove("landing-dark-page");
+  }, [landingDark]);
 
   // Page entrance animation
   useEffect(() => {
@@ -65,11 +76,11 @@ export function SiteLayout({
   return (
     <div
       ref={mainRef}
-      className={`relative min-h-screen overflow-x-clip bg-background text-foreground antialiased selection:bg-muted-foreground/30 selection:text-background ${forceDark ? "force-dark" : ""} ${landingLight ? "landing-light" : ""}`}
+      className={`relative min-h-screen overflow-x-clip bg-background text-foreground antialiased selection:bg-muted-foreground/30 selection:text-background ${forceDark ? "force-dark" : ""} ${landingLight ? "landing-light" : ""} ${landingDark ? "landing-dark" : ""}`}
     >
-      {/* The app and docs keep the grid backdrop; the light landing page is
-          intentionally paper-clean. */}
-      {!landingLight && (
+      {/* The app and docs keep the grid backdrop; the landing pages are
+          intentionally clean surfaces. */}
+      {!landingLight && !landingDark && !forceDark && (
         <div
           aria-hidden
           className="pointer-events-none fixed inset-0 z-0 opacity-[0.4]"
@@ -92,7 +103,7 @@ export function SiteLayout({
         </div>
       ) : null}
 
-      {!landingLight ? (
+      {!landingLight && !landingDark ? (
         <div
           aria-hidden
           className="pointer-events-none fixed inset-x-0 top-0 z-0 h-[80vh]"
@@ -104,8 +115,19 @@ export function SiteLayout({
       ) : null}
 
       <SmoothScroll />
-      <Nav showThemeToggle={!forceDark && !landingLight} />
-      <main className="relative z-10">{children}</main>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-foreground focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-background"
+      >
+        Skip to content
+      </a>
+      <Nav
+        showThemeToggle={!forceDark && !landingLight && !landingDark}
+        announcement={landingDark}
+      />
+      <main id="main-content" className="relative z-10">
+        {children}
+      </main>
       {footer && <Footer />}
     </div>
   );
